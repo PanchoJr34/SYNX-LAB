@@ -1,5 +1,6 @@
 import NexoLogo from './NexoLogo'
 import { useAppSettings } from '../context/AppSettings'
+import { Link, navigateToHash } from '../router'
 
 const COPY = {
   es: {
@@ -11,6 +12,10 @@ const COPY = {
       { label: 'Nosotros', href: '#about' },
       { label: 'Contacto', href: '#contact' },
     ],
+    legalLinks: [
+      { label: 'Términos y Condiciones', to: '/terminos' },
+      { label: 'Aviso de Privacidad', to: '/privacidad' },
+    ],
     location: 'Morelos, México',
   },
   en: {
@@ -21,6 +26,10 @@ const COPY = {
       { label: 'Technology', href: '#technology' },
       { label: 'About', href: '#about' },
       { label: 'Contact', href: '#contact' },
+    ],
+    legalLinks: [
+      { label: 'Terms and Conditions', to: '/terminos' },
+      { label: 'Privacy Notice', to: '/privacidad' },
     ],
     location: 'Morelos, Mexico',
   },
@@ -49,6 +58,7 @@ export default function Footer() {
               <li key={link.href}>
                 <a
                   href={link.href}
+                  onClick={navigateToHash(link.href)}
                   className="text-sm text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                 >
                   {link.label}
@@ -58,8 +68,19 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-slate-100 pt-6 text-xs text-slate-400 dark:border-white/5 dark:text-slate-500 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-slate-100 pt-6 text-xs text-slate-400 dark:border-white/5 dark:text-slate-500 sm:flex-row">
           <span>Nexo<span className="text-cyan-500 dark:text-cyan-400">Core</span> © {new Date().getFullYear()}</span>
+          <div className="flex items-center gap-4">
+            {t.legalLinks.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className="transition-colors hover:text-slate-900 dark:hover:text-white"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
           <span>{t.location}</span>
         </div>
       </div>

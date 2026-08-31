@@ -1,6 +1,10 @@
+import { useRoute } from './router'
 import GlowBackground from './components/GlowBackground'
+import ParticleField from './components/ParticleField'
 import ScrollProgress from './components/ScrollProgress'
 import Navbar from './components/Navbar'
+import TermsPage from './components/TermsPage'
+import PrivacyPage from './components/PrivacyPage'
 import Hero from './components/Hero'
 import TechStack from './components/TechStack'
 import About from './components/About'
@@ -11,14 +15,22 @@ import WhyNexoCore from './components/WhyNexoCore'
 import CaseStudies from './components/CaseStudies'
 import Process from './components/Process'
 import Pricing from './components/Pricing'
+import CapstoneAdvisory from './components/CapstoneAdvisory'
+import OnSiteInfrastructure from './components/OnSiteInfrastructure'
 import CallToAction from './components/CallToAction'
 import Connect from './components/Connect'
 import Footer from './components/Footer'
 
 export default function App() {
+  const path = useRoute()
+
+  if (path === '/terminos') return <TermsPage />
+  if (path === '/privacidad') return <PrivacyPage />
+
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-white transition-colors duration-300 dark:bg-[#050505]">
       <GlowBackground />
+      <ParticleField />
       <ScrollProgress />
       <Navbar />
       <main>
@@ -32,6 +44,8 @@ export default function App() {
         <CaseStudies />
         <Process />
         <Pricing />
+        <CapstoneAdvisory />
+        <OnSiteInfrastructure />
         <CallToAction />
         <Connect />
       </main>

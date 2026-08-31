@@ -6,6 +6,7 @@
   --font-sans: "Montserrat", "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
   --font-display: "Space Grotesk", "Montserrat", system-ui, sans-serif;
   --font-mono: "Space Mono", "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font-body: "Avenir Next", "Century Gothic", "Montserrat", "Segoe UI", sans-serif;
 
   --animate-marquee: marquee 30s linear infinite;
   --animate-breathe: breathe 6s ease-in-out infinite;

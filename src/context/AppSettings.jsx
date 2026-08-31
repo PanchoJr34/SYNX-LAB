@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useState } from 'react'
 const AppSettingsContext = createContext(null)
 
 export function AppSettingsProvider({ children }) {
-  const [isDarkMode, setIsDarkMode] = useState(true)
+  const [isDarkMode, setIsDarkMode] = useState(false)
   const [language, setLanguage] = useState('es')
 
   useEffect(() => {

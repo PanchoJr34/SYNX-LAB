@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Sun, Moon } from 'lucide-react'
 import NexoLogo from './NexoLogo'
 import { useAppSettings } from '../context/AppSettings'
+import { Link, navigateToHash } from '../router'
 
 const COPY = {
   en: {
@@ -10,6 +11,8 @@ const COPY = {
       { label: 'Solutions', href: '#services' },
       { label: 'Industries', href: '#industries' },
       { label: 'About', href: '#about' },
+      { label: 'Terms', href: '/terminos', route: true },
+      { label: 'Privacy', href: '/privacidad', route: true },
     ],
     cta: 'Start a Project',
     openMenu: 'Open menu',
@@ -19,6 +22,8 @@ const COPY = {
       { label: 'Soluciones', href: '#services' },
       { label: 'Industrias', href: '#industries' },
       { label: 'Nosotros', href: '#about' },
+      { label: 'Términos', href: '/terminos', route: true },
+      { label: 'Privacidad', href: '/privacidad', route: true },
     ],
     cta: 'Comenzar Proyecto',
     openMenu: 'Abrir menú',
@@ -38,6 +43,7 @@ export default function Navbar() {
   }, [])
 
   const t = COPY[language]
+  const handleHashNav = navigateToHash
 
   return (
     <motion.header
@@ -54,7 +60,7 @@ export default function Navbar() {
         }`}
       >
         {/* Left: logo */}
-        <a href="#top" className="flex items-center gap-2">
+        <a href="#top" onClick={handleHashNav('#top')} className="flex items-center gap-2">
           <NexoLogo size={34} />
           <span className="text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
             Nexo<span className="text-blue-600 dark:text-[#00E5FF]">Core</span>
@@ -63,16 +69,28 @@ export default function Navbar() {
 
         {/* Center: nav links */}
         <ul className="hidden items-center gap-8 md:flex">
-          {t.links.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {t.links.map((link) =>
+            link.route ? (
+              <li key={link.href}>
+                <Link
+                  to={link.href}
+                  className="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ) : (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  onClick={handleHashNav(link.href)}
+                  className="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                >
+                  {link.label}
+                </a>
+              </li>
+            )
+          )}
         </ul>
 
         {/* Right: theme/language pill + CTA */}
@@ -134,6 +152,7 @@ export default function Navbar() {
 
           <a
             href="#contact"
+            onClick={handleHashNav('#contact')}
             className="hidden rounded-full bg-gradient-to-r from-[#00E5FF] to-blue-600 px-5 py-2 text-sm font-semibold text-slate-950 shadow-sm transition-shadow duration-300 hover:shadow-md hover:shadow-blue-500/20 md:inline-flex"
           >
             {t.cta}
@@ -158,21 +177,39 @@ export default function Navbar() {
             className="absolute top-20 w-[calc(100%-2rem)] max-w-6xl rounded-2xl border border-slate-200 bg-white/95 p-5 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/95 md:hidden"
           >
             <ul className="flex flex-col gap-4">
-              {t.links.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    onClick={() => setOpen(false)}
-                    className="block text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
+              {t.links.map((link) =>
+                link.route ? (
+                  <li key={link.href}>
+                    <Link
+                      to={link.href}
+                      onClick={() => setOpen(false)}
+                      className="block text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ) : (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      onClick={(e) => {
+                        handleHashNav(link.href)(e)
+                        setOpen(false)
+                      }}
+                      className="block text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                )
+              )}
               <li>
                 <a
                   href="#contact"
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => {
+                    handleHashNav('#contact')(e)
+                    setOpen(false)
+                  }}
                   className="mt-2 block rounded-full bg-gradient-to-r from-[#00E5FF] to-blue-600 px-4 py-2 text-center text-sm font-semibold text-slate-950"
                 >
                   {t.cta}
