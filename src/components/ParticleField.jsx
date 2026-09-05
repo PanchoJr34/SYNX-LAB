@@ -23,15 +23,17 @@ export default function ParticleField() {
 
     const makeParticles = () => {
       const area = width * height
-      const count = Math.min(PARTICLE_COUNT, Math.round(area / 18000))
+      const count = Math.min(150, Math.round(area / 9000))
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: Math.random() * 1.6 + 0.9,
-        vx: (Math.random() - 0.5) * 0.18,
-        vy: (Math.random() - 0.5) * 0.18,
+        size: Math.random() * 2 + 1,
+        vx: (Math.random() - 0.5) * 0.2,
+        vy: -Math.random() * 0.4 - 0.1, // Float up
         color: Math.random() > 0.5 ? cyan : emerald,
-        alpha: Math.random() * 0.3 + 0.25,
+        blinkRate: Math.random() * 0.002 + 0.001,
+        blinkOffset: Math.random() * Math.PI * 2,
+        type: Math.random() > 0.7 ? 'plus' : Math.random() > 0.4 ? 'square' : 'circle',
       }))
     }
 
@@ -61,6 +63,7 @@ export default function ParticleField() {
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height)
+      const now = Date.now()
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i]
@@ -69,41 +72,41 @@ export default function ParticleField() {
         const dxMouse = p.x - mouse.x
         const dyMouse = p.y - mouse.y
         const distMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse)
-        if (distMouse < 120) {
-          const force = (120 - distMouse) / 120
-          p.x += (dxMouse / distMouse) * force * 2
-          p.y += (dyMouse / distMouse) * force * 2
+        if (distMouse < 100) {
+          const force = (100 - distMouse) / 100
+          p.x += (dxMouse / distMouse) * force * 1.5
+          p.y += (dyMouse / distMouse) * force * 1.5
         }
 
         p.x += p.vx
         p.y += p.vy
         
+        // Wrap around
         if (p.x < 0) p.x = width
         if (p.x > width) p.x = 0
         if (p.y < 0) p.y = height
         if (p.y > height) p.y = 0
 
-        for (let j = i + 1; j < particles.length; j++) {
-          const q = particles[j]
-          const dx = p.x - q.x
-          const dy = p.y - q.y
-          const dist = Math.sqrt(dx * dx + dy * dy)
-          if (dist < LINK_DISTANCE) {
-            ctx.strokeStyle = `rgba(${lineColor}, ${0.14 * (1 - dist / LINK_DISTANCE)})`
-            ctx.lineWidth = 1
-            ctx.beginPath()
-            ctx.moveTo(p.x, p.y)
-            ctx.lineTo(q.x, q.y)
-            ctx.stroke()
-          }
-        }
-      }
+        // Blink effect
+        const alpha = (Math.sin(now * p.blinkRate + p.blinkOffset) * 0.5 + 0.5) * 0.6
+        ctx.fillStyle = `rgba(${p.color}, ${alpha})`
+        ctx.strokeStyle = `rgba(${p.color}, ${alpha})`
+        ctx.lineWidth = 1
 
-      for (const p of particles) {
-        ctx.beginPath()
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`
-        ctx.fill()
+        if (p.type === 'circle') {
+          ctx.beginPath()
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2)
+          ctx.fill()
+        } else if (p.type === 'square') {
+          ctx.fillRect(p.x - p.size, p.y - p.size, p.size * 2, p.size * 2)
+        } else if (p.type === 'plus') {
+          ctx.beginPath()
+          ctx.moveTo(p.x - p.size * 1.5, p.y)
+          ctx.lineTo(p.x + p.size * 1.5, p.y)
+          ctx.moveTo(p.x, p.y - p.size * 1.5)
+          ctx.lineTo(p.x, p.y + p.size * 1.5)
+          ctx.stroke()
+        }
       }
 
       animationId = requestAnimationFrame(draw)
