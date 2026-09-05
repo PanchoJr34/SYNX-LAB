@@ -2,6 +2,7 @@ import { useRoute } from './router'
 import GlowBackground from './components/GlowBackground'
 import ParticleField from './components/ParticleField'
 import ScrollProgress from './components/ScrollProgress'
+import ScrollToTop from './components/ScrollToTop'
 import Navbar from './components/Navbar'
 import TermsPage from './components/TermsPage'
 import PrivacyPage from './components/PrivacyPage'
@@ -32,20 +33,21 @@ export default function App() {
       <GlowBackground />
       <ParticleField />
       <ScrollProgress />
+      <ScrollToTop />
       <Navbar />
       <main>
         <Hero />
         <TechStack />
         <About />
-        <Services />
-        <QuoteBar />
-        <IndustriesCompliance />
         <WhyNexoCore />
-        <CaseStudies />
-        <Process />
-        <Pricing />
+        <Services />
         <CapstoneAdvisory />
         <OnSiteInfrastructure />
+        <IndustriesCompliance />
+        <Process />
+        <CaseStudies />
+        <QuoteBar />
+        <Pricing />
         <CallToAction />
         <Connect />
       </main>

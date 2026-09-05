@@ -93,9 +93,10 @@ export default function IndustriesCompliance() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.6 }}
-        className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04] dark:shadow-none sm:p-10"
+        className="relative overflow-hidden rounded-[2.5rem] border border-slate-200/60 bg-white/60 p-8 shadow-lg backdrop-blur-2xl dark:border-slate-700/50 dark:bg-slate-800/60 sm:p-10"
       >
-        <div className="pointer-events-none absolute -top-20 right-0 h-64 w-64 rounded-full bg-emerald-500/15 blur-3xl" />
+        <div className="pointer-events-none absolute -top-20 right-0 h-64 w-64 rounded-full bg-emerald-500/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 left-0 h-64 w-64 rounded-full bg-cyan-400/10 blur-3xl" />
 
         <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-md">

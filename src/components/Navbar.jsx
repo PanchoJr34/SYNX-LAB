@@ -53,10 +53,10 @@ export default function Navbar() {
       className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4"
     >
       <nav
-        className={`flex w-full max-w-6xl items-center justify-between rounded-2xl border px-5 py-3 backdrop-blur-xl transition-colors duration-300 ${
+        className={`flex w-full max-w-5xl items-center justify-between rounded-full border px-6 py-2.5 backdrop-blur-2xl transition-all duration-300 ${
           scrolled
-            ? 'border-slate-200 bg-white/90 shadow-lg shadow-slate-900/5 dark:border-white/10 dark:bg-white/[0.06] dark:shadow-black/40'
-            : 'border-slate-200/60 bg-white/60 dark:border-white/5 dark:bg-white/[0.03]'
+            ? 'border-slate-200/80 bg-white/70 shadow-lg shadow-slate-900/5 dark:border-slate-700/60 dark:bg-slate-900/70 dark:shadow-black/40'
+            : 'border-slate-200/40 bg-white/40 dark:border-white/10 dark:bg-white/[0.02]'
         }`}
       >
         {/* Left: logo */}

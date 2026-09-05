@@ -39,9 +39,11 @@ const TECHS = [
 function TechBadge({ tech }) {
   const Icon = tech.icon
   return (
-    <div className="flex shrink-0 items-center gap-2.5 rounded-full border border-slate-200 bg-white px-5 py-2.5 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.04]">
-      <Icon size={16} strokeWidth={1.75} className={tech.color} />
-      <span className="text-sm font-medium text-slate-600 dark:text-slate-300">{tech.name}</span>
+    <div className="group flex shrink-0 items-center gap-3 rounded-2xl border border-slate-200/60 bg-white/40 px-6 py-3 shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-cyan-500/10 dark:border-slate-700/50 dark:bg-slate-800/40">
+      <div className={`rounded-xl bg-white p-2 shadow-sm dark:bg-slate-800 ${tech.color} transition-transform duration-300 group-hover:scale-110`}>
+        <Icon size={18} strokeWidth={2} />
+      </div>
+      <span className="font-display text-sm font-semibold tracking-wide text-slate-700 dark:text-slate-300">{tech.name}</span>
     </div>
   )
 }
@@ -50,9 +52,10 @@ export default function TechStack() {
   const items = [...TECHS, ...TECHS]
 
   return (
-    <section className="border-y border-slate-100 bg-slate-50 py-8 dark:border-white/5 dark:bg-white/[0.015]">
-      <div className="mask-fade relative overflow-hidden">
-        <div className="animate-marquee flex w-max gap-4">
+    <section className="relative overflow-hidden border-y border-slate-200/50 bg-slate-50/50 py-12 dark:border-slate-800/50 dark:bg-slate-900/50">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,229,255,0.03)_0%,transparent_100%)]"></div>
+      <div className="mask-fade relative z-10 mx-auto max-w-7xl px-4">
+        <div className="animate-marquee flex w-max gap-6">
           {items.map((tech, i) => (
             <TechBadge key={`${tech.name}-${i}`} tech={tech} />
           ))}
@@ -61,8 +64,8 @@ export default function TechStack() {
 
       <style>{`
         .mask-fade {
-          -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-          mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+          -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+          mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
         }
       `}</style>
     </section>

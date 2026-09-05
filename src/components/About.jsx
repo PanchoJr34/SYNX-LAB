@@ -57,8 +57,11 @@ export default function About() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.5 }}
         transition={{ duration: 0.6 }}
-        className="rounded-3xl border border-slate-200 bg-white p-10 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04] dark:shadow-none sm:p-16"
+        className="relative overflow-hidden rounded-[2.5rem] border border-slate-200/60 bg-white/60 p-10 shadow-lg backdrop-blur-2xl dark:border-slate-700/50 dark:bg-slate-800/60 sm:p-16"
       >
+        <div className="absolute -left-32 -top-32 h-64 w-64 rounded-full bg-cyan-400/20 blur-3xl" />
+        <div className="absolute -bottom-32 -right-32 h-64 w-64 rounded-full bg-blue-600/20 blur-3xl" />
+
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2">
           <div>
             <div className="mb-5 flex items-center gap-4">

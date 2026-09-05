@@ -139,18 +139,24 @@ export default function ServiceTile({
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -6, transition: { duration: 0.25 } }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.5, delay }}
-      className={`group flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm backdrop-blur-xl transition-colors duration-300 hover:border-cyan-400/50 hover:shadow-lg dark:border-white/10 dark:bg-white/[0.04] dark:shadow-none dark:hover:border-cyan-400/30 dark:hover:shadow-cyan-500/10 ${className}`}
+      initial={{ opacity: 0, scale: 0.9, y: 30 }}
+      whileInView={{ opacity: 1, scale: 1, y: 0 }}
+      whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{
+        type: 'spring',
+        stiffness: 100,
+        damping: 20,
+        delay,
+      }}
+      className={`group relative flex flex-col overflow-hidden rounded-[2rem] border border-slate-200/60 bg-white/50 p-7 shadow-sm backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/50 hover:shadow-xl hover:shadow-cyan-500/10 dark:border-slate-700/50 dark:bg-slate-800/50 dark:hover:border-cyan-400/30 ${className}`}
     >
-      <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400/15 to-emerald-500/15 text-cyan-600 ring-1 ring-cyan-400/20 transition-transform duration-300 group-hover:scale-110 dark:text-cyan-300">
-        <Icon size={18} strokeWidth={1.75} />
+      <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-cyan-400/10 blur-2xl transition-all duration-500 group-hover:bg-cyan-400/20"></div>
+      <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400/15 to-emerald-500/15 text-cyan-600 ring-1 ring-inset ring-cyan-400/20 transition-transform duration-300 group-hover:scale-110 dark:text-cyan-300">
+        <Icon size={20} strokeWidth={2} />
       </div>
-      <h3 className="text-sm font-semibold text-slate-900 dark:text-white">{title}</h3>
-      <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{description}</p>
+      <h3 className="text-base font-bold tracking-tight text-slate-900 dark:text-white">{title}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{description}</p>
       {checklist ? (
         <ChecklistVisual items={checklist} />
       ) : metrics ? (

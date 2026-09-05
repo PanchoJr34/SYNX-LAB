@@ -47,21 +47,29 @@ export default function WhyNexoCore() {
           return (
             <motion.div
               key={p.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              whileHover={{ y: -6, transition: { duration: 0.25 } }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-lg dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none dark:hover:shadow-cyan-500/10"
+              initial={{ opacity: 0, scale: 0.9, y: 30 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                type: 'spring',
+                stiffness: 100,
+                damping: 20,
+                delay: i * 0.15,
+              }}
+              className="group relative overflow-hidden rounded-[2rem] border border-slate-200/60 bg-white/50 p-7 shadow-sm backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/50 hover:shadow-xl hover:shadow-cyan-500/10 dark:border-slate-700/50 dark:bg-slate-800/50 dark:hover:border-cyan-400/30"
             >
-              <span className="font-stat text-xs font-semibold text-cyan-600 dark:text-[#00E5FF]">
+              <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-cyan-400/10 blur-xl transition-all duration-500 group-hover:bg-cyan-400/20"></div>
+              <span className="font-stat text-xs font-bold text-cyan-600 dark:text-cyan-400">
                 0{i + 1}
               </span>
-              <Icon size={20} className="my-3 text-slate-700 dark:text-slate-300" strokeWidth={1.5} />
-              <h3 className="mb-1.5 text-sm font-semibold uppercase tracking-wide text-slate-900 dark:text-white">
+              <div className="my-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400/15 to-blue-500/15 text-cyan-600 ring-1 ring-inset ring-cyan-400/20 transition-transform duration-300 group-hover:scale-110 dark:text-cyan-300">
+                <Icon size={20} strokeWidth={2} />
+              </div>
+              <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-900 dark:text-white">
                 {p.title}
               </h3>
-              <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">{p.text}</p>
+              <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">{p.text}</p>
             </motion.div>
           )
         })}

@@ -3,78 +3,93 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Montserrat", "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Space Grotesk", "Montserrat", system-ui, sans-serif;
-  --font-mono: "Space Mono", "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
-  --font-body: "Avenir Next", "Century Gothic", "Montserrat", "Segoe UI", sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-body: "Manrope", system-ui, sans-serif;
 
-  --animate-marquee: marquee 30s linear infinite;
-  --animate-breathe: breathe 6s ease-in-out infinite;
-  --animate-breathe-slow: breathe 9s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-breathe: breathe 8s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse-slow 4s ease-in-out infinite;
 
   @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
 
   @keyframes breathe {
-    0%,
-    100% {
-      opacity: 0.35;
-      transform: scale(1);
-    }
-    50% {
-      opacity: 0.6;
-      transform: scale(1.08);
-    }
+    0%, 100% { opacity: 0.3; transform: scale(1) translate(0, 0); }
+    33% { opacity: 0.6; transform: scale(1.05) translate(2%, 2%); }
+    66% { opacity: 0.4; transform: scale(0.95) translate(-2%, -1%); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 0.4; }
   }
 }
 
 html {
   scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
 }
 
 body {
   margin: 0;
-  background: #ffffff;
+  background: #f8fafc;
   color: #0f172a;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 .dark body {
-  background: #050505;
-  color: #e2e8f0;
+  background: #020617; /* Slate 950 */
+  color: #f1f5f9; /* Slate 100 */
 }
 
-h1, h2, h3, h4 {
+h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.04em;
 }
 
 .font-stat {
   font-family: var(--font-mono);
   font-feature-settings: "tnum";
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 ::selection {
-  background: rgba(56, 189, 248, 0.25);
+  background: rgba(0, 229, 255, 0.3);
+  color: inherit;
+}
+
+.dark ::selection {
+  background: rgba(0, 229, 255, 0.4);
   color: #fff;
 }
 
-/* Native scrollbar hidden — replaced by the custom ScrollProgress indicator */
-html {
-  scrollbar-width: none;
+/* Glassmorphism utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
-::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-  display: none;
+
+.dark .glass {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }

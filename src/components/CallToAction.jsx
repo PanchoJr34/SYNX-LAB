@@ -95,10 +95,12 @@ function MagneticSubmit({ children, sent, disabled }) {
       onMouseLeave={reset}
       style={{ x: springX, y: springY }}
       animate={{ scale: sent ? 1.03 : 1 }}
-      className={`group inline-flex w-full items-center justify-center gap-2 rounded-full px-8 py-3.5 text-sm font-semibold shadow-sm transition-[box-shadow,background,opacity] duration-300 disabled:cursor-not-allowed disabled:opacity-40 ${
-        sent
-          ? 'bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/25'
-          : 'bg-gradient-to-r from-[#00E5FF] to-blue-600 text-slate-950 hover:shadow-lg hover:shadow-cyan-500/25'
+      className={`group inline-flex w-full items-center justify-center gap-2 rounded-full px-8 py-4 text-sm font-semibold shadow-sm transition-[box-shadow,background,transform] duration-300 ${
+        disabled
+          ? 'cursor-not-allowed bg-white/5 text-slate-500'
+          : sent
+            ? 'bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/25'
+            : 'bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 hover:scale-[1.02] hover:shadow-lg hover:shadow-cyan-500/25'
       }`}
     >
       {children}
@@ -155,41 +157,45 @@ export default function CallToAction() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.6 }}
-        className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#020617] shadow-2xl"
+        className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#040816] shadow-2xl"
       >
         <FloatingShapes />
-        <div className="animate-breathe pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-cyan-500/20 blur-3xl" />
+        <div className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-[100px]" />
+        <div className="pointer-events-none absolute -bottom-24 left-0 h-96 w-96 rounded-full bg-blue-600/10 blur-[100px]" />
 
         <div className="relative grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr]">
-          {/* Left: intro + trust */}
-          <div className="border-b border-white/10 p-8 sm:p-12 lg:border-b-0 lg:border-r">
-            <Logo3D size={72} />
-            <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-[11px] font-medium uppercase tracking-wide text-cyan-300">
-              {t.eyebrow}
-            </span>
-            <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white sm:text-4xl">{t.heading}</h2>
-            <p className="mt-2 text-lg font-medium text-cyan-300">{t.subheading}</p>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">{t.description}</p>
+          <div className="flex flex-col justify-between border-b border-white/10 p-8 sm:p-12 lg:border-b-0 lg:border-r">
+            <div>
+              <div className="mb-8 flex items-center gap-4">
+                <Logo3D size={64} />
+                <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-cyan-400">
+                  {t.eyebrow}
+                </span>
+              </div>
+              <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">{t.heading}</h2>
+              <p className="mt-3 text-lg font-medium text-cyan-300">{t.subheading}</p>
+              <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">{t.description}</p>
 
-            <ul className="mt-8 space-y-4">
-              {t.trust.map((item) => {
-                const Icon = item.icon
-                return (
-                  <li key={item.text} className="flex items-center gap-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5">
-                      <Icon size={14} className="text-[#00E5FF]" />
-                    </span>
-                    <span className="text-sm text-slate-300">{item.text}</span>
-                  </li>
-                )
-              })}
-            </ul>
+              <ul className="mt-10 space-y-5">
+                {t.trust.map((item) => {
+                  const Icon = item.icon
+                  return (
+                    <li key={item.text} className="flex items-center gap-4">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/5 shadow-inner">
+                        <Icon size={16} className="text-cyan-400" />
+                      </span>
+                      <span className="text-sm font-medium text-slate-300">{item.text}</span>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
 
-            <div className="mt-10 border-t border-white/10 pt-6">
-              <p className="text-[11px] uppercase tracking-widest text-slate-500">{t.directLabel}</p>
+            <div className="mt-12 border-t border-white/10 pt-8">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">{t.directLabel}</p>
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="mt-1.5 inline-block font-mono text-sm text-cyan-300 hover:text-cyan-200"
+                className="mt-2 inline-block font-mono text-base text-cyan-400 transition-colors hover:text-cyan-300"
               >
                 {CONTACT_EMAIL}
               </a>
@@ -198,8 +204,21 @@ export default function CallToAction() {
 
           {/* Right: form */}
           <div className="p-8 sm:p-12">
-            <form onSubmit={handleSubmit} className="grid gap-5">
-              <div className="grid gap-4 sm:grid-cols-2">
+            <motion.form 
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={{
+                hidden: { opacity: 0 },
+                visible: {
+                  opacity: 1,
+                  transition: { staggerChildren: 0.1 },
+                },
+              }}
+              onSubmit={handleSubmit} 
+              className="grid gap-5"
+            >
+              <motion.div variants={{ hidden: { opacity: 0, x: 20 }, visible: { opacity: 1, x: 0 } }} className="grid gap-4 sm:grid-cols-2">
                 <Field
                   icon={User}
                   required
@@ -216,10 +235,10 @@ export default function CallToAction() {
                   value={form.email}
                   onChange={handleChange('email')}
                 />
-              </div>
+              </motion.div>
 
               {/* Budget — segmented pill picker */}
-              <div>
+              <motion.div variants={{ hidden: { opacity: 0, x: 20 }, visible: { opacity: 1, x: 0 } }}>
                 <p className="mb-2.5 text-[10px] font-medium uppercase tracking-widest text-slate-500">
                   {t.budgetLabel}
                 </p>
@@ -239,10 +258,10 @@ export default function CallToAction() {
                     </button>
                   ))}
                 </div>
-              </div>
+              </motion.div>
 
               {/* Project type — interactive glass badges */}
-              <div>
+              <motion.div variants={{ hidden: { opacity: 0, x: 20 }, visible: { opacity: 1, x: 0 } }}>
                 <p className="mb-2.5 text-[10px] font-medium uppercase tracking-widest text-slate-500">
                   {t.typeLabel}
                 </p>
@@ -266,9 +285,9 @@ export default function CallToAction() {
                     )
                   })}
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="relative">
+              <motion.div variants={{ hidden: { opacity: 0, x: 20 }, visible: { opacity: 1, x: 0 } }} className="relative">
                 <MessageSquare size={16} className="pointer-events-none absolute left-4 top-4 text-slate-500" />
                 <textarea
                   required
@@ -278,9 +297,9 @@ export default function CallToAction() {
                   onChange={handleChange('message')}
                   className="w-full resize-none rounded-xl border border-white/10 bg-black/30 py-3 pl-11 pr-4 text-sm text-white outline-none transition-all placeholder:text-slate-500 focus:border-cyan-400/50 focus:shadow-[0_0_0_3px_rgba(0,229,255,0.1)]"
                 />
-              </div>
+              </motion.div>
 
-              <label className="flex items-start gap-2.5 text-xs text-slate-400">
+              <motion.label variants={{ hidden: { opacity: 0, x: 20 }, visible: { opacity: 1, x: 0 } }} className="flex items-start gap-2.5 text-xs text-slate-400">
                 <input
                   required
                   type="checkbox"
@@ -299,36 +318,38 @@ export default function CallToAction() {
                   </Link>
                   .
                 </span>
-              </label>
+              </motion.label>
 
-              <MagneticSubmit sent={sent} disabled={!agreed}>
-                <AnimatePresence mode="wait" initial={false}>
-                  {sent ? (
-                    <motion.span
-                      key="sent"
-                      initial={{ opacity: 0, y: 4 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -4 }}
-                      className="flex items-center gap-2"
-                    >
-                      <CheckCircle2 size={16} />
-                      {t.sent}
-                    </motion.span>
-                  ) : (
-                    <motion.span
-                      key="idle"
-                      initial={{ opacity: 0, y: 4 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -4 }}
-                      className="flex items-center gap-2"
-                    >
-                      {t.send}
-                      <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-              </MagneticSubmit>
-            </form>
+              <motion.div variants={{ hidden: { opacity: 0, x: 20 }, visible: { opacity: 1, x: 0 } }}>
+                <MagneticSubmit sent={sent} disabled={!agreed}>
+                  <AnimatePresence mode="wait" initial={false}>
+                    {sent ? (
+                      <motion.span
+                        key="sent"
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        className="flex items-center gap-2"
+                      >
+                        <CheckCircle2 size={16} />
+                        {t.sent}
+                      </motion.span>
+                    ) : (
+                      <motion.span
+                        key="idle"
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        className="flex items-center gap-2"
+                      >
+                        {t.send}
+                        <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </MagneticSubmit>
+              </motion.div>
+            </motion.form>
           </div>
         </div>
       </motion.div>

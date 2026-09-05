@@ -128,34 +128,39 @@ export default function Pricing() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className={`relative flex h-full flex-col rounded-3xl border bg-white p-8 shadow-sm backdrop-blur-xl dark:bg-white/[0.04] dark:shadow-none ${
+              className={`group relative flex h-full flex-col overflow-hidden rounded-[2rem] border p-8 shadow-md backdrop-blur-2xl transition-all duration-300 hover:-translate-y-2 hover:shadow-xl dark:shadow-none ${
                 plan.highlighted
-                  ? 'border-cyan-400/60 shadow-xl shadow-cyan-500/10 dark:border-cyan-400/40 dark:shadow-cyan-500/10 lg:-translate-y-4'
-                  : 'border-slate-200 dark:border-white/10'
+                  ? 'border-cyan-400/60 bg-white/90 shadow-cyan-500/10 dark:border-cyan-400/50 dark:bg-slate-900/90 lg:-translate-y-4 hover:shadow-cyan-500/20'
+                  : 'border-slate-200/80 bg-white/70 dark:border-slate-700/60 dark:bg-slate-900/60'
               }`}
             >
               {plan.highlighted && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-500 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-950">
-                  {t.mostPopular}
-                </span>
+                <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(0,229,255,0.1)_0%,transparent_70%)]" />
+              )}
+              {plan.highlighted && (
+                <div className="absolute top-0 left-0 right-0 flex justify-center">
+                  <span className="rounded-b-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest text-white shadow-md">
+                    {t.mostPopular}
+                  </span>
+                </div>
               )}
 
-              <div className="mb-5 flex items-center justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400/15 to-emerald-500/15 text-cyan-600 ring-1 ring-cyan-400/20 dark:text-cyan-300">
-                  <Icon size={20} strokeWidth={1.75} />
+              <div className={`flex items-center justify-between ${plan.highlighted ? 'mb-6 mt-6' : 'mb-6 mt-1'}`}>
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400/15 to-blue-500/15 text-cyan-600 ring-1 ring-inset ring-cyan-400/20 transition-transform duration-300 group-hover:scale-110 dark:text-cyan-300">
+                  <Icon size={20} strokeWidth={2} />
                 </div>
                 <span className="font-stat text-[10px] tracking-widest text-slate-500">
                   {plan.code}
                 </span>
               </div>
 
-              <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{plan.name}</h3>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{plan.tagline}</p>
+              <h3 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">{plan.name}</h3>
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{plan.tagline}</p>
 
-              <ul className="mt-6 flex-1 space-y-3">
+              <ul className="mt-8 flex-1 space-y-4">
                 {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300">
-                    <Check size={16} className="mt-0.5 shrink-0 text-emerald-500 dark:text-emerald-400" />
+                  <li key={f} className="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300">
+                    <Check size={16} className="mt-0.5 shrink-0 text-cyan-500 dark:text-cyan-400" />
                     {f}
                   </li>
                 ))}
@@ -163,10 +168,10 @@ export default function Pricing() {
 
               <a
                 href="#contact"
-                className={`mt-8 inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 ${
+                className={`mt-10 inline-flex items-center justify-center rounded-full px-6 py-4 text-sm font-semibold transition-all duration-300 ${
                   plan.highlighted
-                    ? 'bg-gradient-to-r from-cyan-400 to-emerald-500 text-slate-950 hover:shadow-lg hover:shadow-cyan-500/30'
-                    : 'border border-slate-300 text-slate-700 hover:border-cyan-400/50 hover:bg-slate-50 dark:border-white/15 dark:text-slate-200 dark:hover:border-cyan-400/40 dark:hover:bg-white/5'
+                    ? 'bg-slate-900 text-white shadow-lg hover:scale-105 hover:bg-slate-800 hover:shadow-cyan-500/25 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100'
+                    : 'border border-slate-300 text-slate-700 hover:border-slate-400 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:border-slate-500 dark:hover:bg-slate-800'
                 }`}
               >
                 {t.cta}

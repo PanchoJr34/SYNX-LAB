@@ -47,13 +47,37 @@ export default function ParticleField() {
       makeParticles()
     }
 
+    const mouse = { x: -1000, y: -1000 }
+    const handleMouseMove = (e) => {
+      mouse.x = e.clientX
+      mouse.y = e.clientY
+    }
+    const handleMouseLeave = () => {
+      mouse.x = -1000
+      mouse.y = -1000
+    }
+    window.addEventListener('mousemove', handleMouseMove)
+    window.addEventListener('mouseleave', handleMouseLeave)
+
     const draw = () => {
       ctx.clearRect(0, 0, width, height)
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i]
+        
+        // Mouse repulsion
+        const dxMouse = p.x - mouse.x
+        const dyMouse = p.y - mouse.y
+        const distMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse)
+        if (distMouse < 120) {
+          const force = (120 - distMouse) / 120
+          p.x += (dxMouse / distMouse) * force * 2
+          p.y += (dyMouse / distMouse) * force * 2
+        }
+
         p.x += p.vx
         p.y += p.vy
+        
         if (p.x < 0) p.x = width
         if (p.x > width) p.x = 0
         if (p.y < 0) p.y = height
@@ -101,7 +125,10 @@ export default function ParticleField() {
     return () => {
       cancelAnimationFrame(animationId)
       window.removeEventListener('resize', resize)
+      window.removeEventListener('mousemove', handleMouseMove)
+      window.removeEventListener('mouseleave', handleMouseLeave)
       document.removeEventListener('visibilitychange', handleVisibility)
+
     }
   }, [isDarkMode])
 

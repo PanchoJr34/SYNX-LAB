@@ -30,20 +30,20 @@ export default function GlowBackground() {
     <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-white dark:bg-[#050505]">
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#0000000a_1px,transparent_1px),linear-gradient(to_bottom,#0000000a_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_90%_70%_at_50%_0%,#000_35%,transparent_100%)] dark:bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)]" />
 
-      <div className="hidden dark:block">
+      <div className="absolute inset-0">
         {orbs.map((orb, i) => (
           <motion.div
             key={i}
             animate={orb.animate}
             transition={{ duration: orb.duration, repeat: Infinity, ease: 'easeInOut' }}
-            className={`absolute rounded-full opacity-20 blur-3xl ${orb.className}`}
+            className={`absolute rounded-full opacity-[0.08] dark:opacity-20 blur-3xl ${orb.className}`}
           />
         ))}
 
         <FloatingShapes />
         <NoiseOverlay />
 
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/50" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-slate-50/50 dark:to-black/50" />
       </div>
     </div>
   )
