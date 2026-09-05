@@ -50,12 +50,12 @@ export default function Hero() {
       {/* Background glow effects */}
       <div className="absolute top-0 left-1/2 -z-10 -translate-x-1/2 w-full max-w-7xl h-[500px] opacity-40 dark:opacity-20 pointer-events-none">
         <div 
-          className="absolute top-0 left-1/4 w-96 h-96 rounded-full mix-blend-multiply animate-float"
-          style={{ backgroundImage: 'radial-gradient(circle at center, rgba(34,211,238,1) 0%, transparent 70%)', willChange: 'transform' }}
+          className="absolute top-0 left-1/4 w-96 h-96 rounded-full mix-blend-multiply"
+          style={{ backgroundImage: 'radial-gradient(circle at center, rgba(34,211,238,1) 0%, transparent 70%)' }}
         ></div>
         <div 
-          className="absolute top-0 right-1/4 w-96 h-96 rounded-full mix-blend-multiply animate-float" 
-          style={{ animationDelay: '2s', backgroundImage: 'radial-gradient(circle at center, rgba(59,130,246,1) 0%, transparent 70%)', willChange: 'transform' }}
+          className="absolute top-0 right-1/4 w-96 h-96 rounded-full mix-blend-multiply" 
+          style={{ backgroundImage: 'radial-gradient(circle at center, rgba(59,130,246,1) 0%, transparent 70%)' }}
         ></div>
       </div>
 

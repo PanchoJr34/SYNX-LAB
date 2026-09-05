@@ -36,11 +36,9 @@ export default function GlowBackground() {
 
       <div className="absolute inset-0">
         {orbs.map((orb, i) => (
-          <motion.div
+          <div
             key={i}
-            animate={orb.animate}
-            transition={{ duration: orb.duration, repeat: Infinity, ease: 'easeInOut' }}
-            style={{ ...orb.style, willChange: 'transform' }}
+            style={orb.style}
             className={`absolute rounded-full opacity-10 dark:opacity-20 ${orb.className}`}
           />
         ))}

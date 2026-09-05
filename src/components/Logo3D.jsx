@@ -33,8 +33,8 @@ export default function Logo3D({ size = 140 }) {
         className="relative"
       >
         <div 
-          className="animate-breathe absolute -inset-10 -z-10 rounded-full" 
-          style={{ backgroundImage: 'radial-gradient(circle at center, rgba(6,182,212,0.4) 0%, rgba(16,185,129,0.2) 40%, transparent 70%)', willChange: 'transform' }}
+          className="absolute -inset-10 -z-10 rounded-full" 
+          style={{ backgroundImage: 'radial-gradient(circle at center, rgba(6,182,212,0.4) 0%, rgba(16,185,129,0.2) 40%, transparent 70%)' }}
         />
         <div style={{ transform: 'translateZ(30px)' }} className="drop-shadow-[0_20px_40px_rgba(0,229,255,0.35)]">
           <NexoLogo size={size} />
