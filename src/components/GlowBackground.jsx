@@ -4,22 +4,26 @@ import FloatingShapes from './FloatingShapes'
 
 const orbs = [
   {
-    className: 'left-[5%] top-[-8%] h-[36rem] w-[36rem] bg-cyan-500',
+    className: 'left-[5%] top-[-8%] h-[36rem] w-[36rem]',
+    style: { backgroundImage: 'radial-gradient(circle at center, rgba(6,182,212,1) 0%, transparent 60%)' },
     animate: { x: [0, 40, -20, 0], y: [0, 30, 60, 0] },
     duration: 24,
   },
   {
-    className: 'right-[-10%] top-[18%] h-[32rem] w-[32rem] bg-emerald-500',
+    className: 'right-[-10%] top-[18%] h-[32rem] w-[32rem]',
+    style: { backgroundImage: 'radial-gradient(circle at center, rgba(16,185,129,1) 0%, transparent 60%)' },
     animate: { x: [0, -50, 20, 0], y: [0, 50, -20, 0] },
     duration: 28,
   },
   {
-    className: 'left-[20%] bottom-[10%] h-[28rem] w-[28rem] bg-blue-600',
+    className: 'left-[20%] bottom-[10%] h-[28rem] w-[28rem]',
+    style: { backgroundImage: 'radial-gradient(circle at center, rgba(37,99,235,1) 0%, transparent 60%)' },
     animate: { x: [0, 40, -40, 0], y: [0, -40, 20, 0] },
     duration: 30,
   },
   {
-    className: 'right-[8%] bottom-[-6%] h-[24rem] w-[24rem] bg-emerald-400',
+    className: 'right-[8%] bottom-[-6%] h-[24rem] w-[24rem]',
+    style: { backgroundImage: 'radial-gradient(circle at center, rgba(52,211,153,1) 0%, transparent 60%)' },
     animate: { x: [0, -30, 30, 0], y: [0, -20, 10, 0] },
     duration: 20,
   },
@@ -36,7 +40,8 @@ export default function GlowBackground() {
             key={i}
             animate={orb.animate}
             transition={{ duration: orb.duration, repeat: Infinity, ease: 'easeInOut' }}
-            className={`absolute rounded-full opacity-[0.08] dark:opacity-20 blur-3xl ${orb.className}`}
+            style={{ ...orb.style, willChange: 'transform' }}
+            className={`absolute rounded-full opacity-10 dark:opacity-20 ${orb.className}`}
           />
         ))}
 

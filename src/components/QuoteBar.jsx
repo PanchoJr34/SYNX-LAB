@@ -61,8 +61,14 @@ export default function QuoteBar() {
         transition={{ duration: 0.6 }}
         className="relative overflow-hidden rounded-3xl border border-cyan-400/20 bg-gradient-to-br from-white to-cyan-50 p-8 shadow-sm dark:border-white/10 dark:from-white/[0.04] dark:to-cyan-500/[0.06] dark:shadow-none sm:p-10"
       >
-        <div className="animate-breathe pointer-events-none absolute -right-16 -top-16 -z-10 h-64 w-64 rounded-full bg-cyan-400/20 blur-3xl" />
-        <div className="animate-breathe-slow pointer-events-none absolute -bottom-16 -left-16 -z-10 h-64 w-64 rounded-full bg-emerald-400/20 blur-3xl" />
+        <div 
+          className="animate-breathe pointer-events-none absolute -right-16 -top-16 -z-10 h-64 w-64 rounded-full" 
+          style={{ backgroundImage: 'radial-gradient(circle at center, rgba(34,211,238,0.3) 0%, transparent 70%)', willChange: 'transform' }}
+        />
+        <div 
+          className="animate-breathe-slow pointer-events-none absolute -bottom-16 -left-16 -z-10 h-64 w-64 rounded-full" 
+          style={{ backgroundImage: 'radial-gradient(circle at center, rgba(52,211,153,0.3) 0%, transparent 70%)', willChange: 'transform' }}
+        />
 
         <div className="flex flex-col items-center gap-2 text-center">
           <motion.span

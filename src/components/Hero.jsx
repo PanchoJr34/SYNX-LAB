@@ -49,8 +49,14 @@ export default function Hero() {
     <section id="top" className="relative overflow-hidden px-6 pb-28 pt-40 sm:pt-48 lg:pt-56">
       {/* Background glow effects */}
       <div className="absolute top-0 left-1/2 -z-10 -translate-x-1/2 w-full max-w-7xl h-[500px] opacity-40 dark:opacity-20 pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-cyan-400 rounded-full mix-blend-multiply filter blur-3xl animate-float"></div>
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
+        <div 
+          className="absolute top-0 left-1/4 w-96 h-96 rounded-full mix-blend-multiply animate-float"
+          style={{ backgroundImage: 'radial-gradient(circle at center, rgba(34,211,238,1) 0%, transparent 70%)', willChange: 'transform' }}
+        ></div>
+        <div 
+          className="absolute top-0 right-1/4 w-96 h-96 rounded-full mix-blend-multiply animate-float" 
+          style={{ animationDelay: '2s', backgroundImage: 'radial-gradient(circle at center, rgba(59,130,246,1) 0%, transparent 70%)', willChange: 'transform' }}
+        ></div>
       </div>
 
       <div className="mx-auto max-w-7xl">
