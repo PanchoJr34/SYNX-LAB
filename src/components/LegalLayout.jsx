@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { ArrowLeft } from 'lucide-react'
 import GlowBackground from './GlowBackground'
-import ParticleField from './ParticleField'
+import NetworkBackground from './NetworkBackground'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import { Link } from '../router'
@@ -15,7 +15,7 @@ export default function LegalLayout({ title, updated, children }) {
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-white transition-colors duration-300 dark:bg-[#050505]">
       <GlowBackground />
-      <ParticleField />
+      <NetworkBackground />
       <Navbar />
 
       <main className="relative px-6 pb-24 pt-40 sm:pt-48">

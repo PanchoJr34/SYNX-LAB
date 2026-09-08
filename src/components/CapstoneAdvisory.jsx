@@ -131,10 +131,8 @@ export default function CapstoneAdvisory() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
-          className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/5 dark:shadow-2xl dark:shadow-black/40 sm:p-16"
+          className="relative rounded-2xl border border-slate-200 bg-white p-8 dark:border-white/10 dark:bg-white/[0.02] sm:p-16"
         >
-          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-cyan-500/10 blur-3xl" />
 
           <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-[1.15fr_1fr]">
             {/* Left: copy */}
@@ -186,7 +184,7 @@ export default function CapstoneAdvisory() {
 
               <a
                 href="#contact"
-                className="group mt-10 inline-flex items-center gap-2 rounded-full border border-cyan-500/40 bg-transparent px-7 py-3.5 text-sm font-semibold text-slate-900 transition-all duration-300 hover:border-cyan-500 hover:shadow-[0_0_30px_-5px_rgba(0,229,255,0.35)] dark:border-cyan-400/40 dark:text-white dark:hover:border-cyan-300 dark:hover:shadow-[0_0_30px_-5px_rgba(0,229,255,0.45)]"
+                className="group mt-10 inline-flex items-center gap-2 rounded-md border border-slate-300 px-7 py-3.5 text-sm font-semibold text-slate-900 transition-colors duration-200 hover:border-cyan-500 dark:border-white/15 dark:text-white dark:hover:border-cyan-400"
               >
                 {t.cta}
                 <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -213,26 +211,52 @@ export default function CapstoneAdvisory() {
                 </span>
               </div>
 
-              <div className="overflow-x-auto p-4 font-mono text-[11px] leading-relaxed">
+              <motion.div
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.3 }}
+                variants={{ visible: { transition: { staggerChildren: 0.06, delayChildren: 0.2 } } }}
+                className="overflow-x-auto p-4 font-mono text-[11px] leading-relaxed"
+              >
                 {t.lines.map((line, i) => (
-                  <div key={i} className="flex gap-3">
+                  <motion.div
+                    key={i}
+                    variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
+                    className="flex gap-3"
+                  >
                     <span className="w-4 shrink-0 select-none text-right text-slate-700">{i + 1}</span>
                     <p className="whitespace-nowrap">
                       <CodeLine line={line} />
                     </p>
-                  </div>
+                  </motion.div>
                 ))}
-              </div>
+                <motion.span
+                  variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
+                  animate={{ opacity: [0, 1, 1, 0] }}
+                  transition={{ duration: 1, repeat: Infinity, repeatDelay: 0.2 }}
+                  className="ml-7 mt-1 inline-block h-3 w-1.5 bg-cyan-400/80"
+                />
+              </motion.div>
 
               <div className="border-t border-white/10 bg-white/[0.02] p-4">
-                <ul className="space-y-1.5">
+                <motion.ul
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.3 }}
+                  variants={{ visible: { transition: { staggerChildren: 0.1, delayChildren: 0.5 } } }}
+                  className="space-y-1.5"
+                >
                   {t.checklist.map((item) => (
-                    <li key={item} className="flex items-center gap-2 font-mono text-[10.5px] text-slate-400">
+                    <motion.li
+                      key={item}
+                      variants={{ hidden: { opacity: 0, x: -8 }, visible: { opacity: 1, x: 0 } }}
+                      className="flex items-center gap-2 font-mono text-[10.5px] text-slate-400"
+                    >
                       <CheckCircle2 size={12} className="shrink-0 text-emerald-400" />
                       {item}
-                    </li>
+                    </motion.li>
                   ))}
-                </ul>
+                </motion.ul>
 
                 <div className="mt-4 flex items-center justify-between border-t border-white/5 pt-3">
                   <span className="font-mono text-[10px] text-slate-500">{t.reviewedBy}</span>

@@ -30,7 +30,7 @@ const COPY = {
         tagline: 'Proyectos a la medida, de cero a cien',
         features: [
           'ERPs, sistemas 3D y plataformas a la medida',
-          'Arquitectura cloud y ciberseguridad incluidas',
+          'Arquitectura cloud sobre Firebase / GCP',
           'Equipo dedicado durante todo el proyecto',
           'Documentación técnica completa',
           'Entregas incrementales verificables',
@@ -39,13 +39,13 @@ const COPY = {
       },
       {
         code: 'TIER_03',
-        name: 'Soporte de Misión Crítica',
-        tagline: 'Pólizas mensuales de mantenimiento y monitoreo',
+        name: 'Soporte y Mantenimiento',
+        tagline: 'Pólizas de mantenimiento correctivo y evolutivo',
         features: [
-          'Monitoreo continuo de infraestructura',
-          'SLA de respuesta garantizado',
-          'Parches de seguridad y actualizaciones',
-          'Soporte prioritario 24/7',
+          'Monitoreo de infraestructura',
+          'Tiempo de respuesta acordado por contrato',
+          'Actualizaciones y correcciones',
+          'Canal directo de soporte',
         ],
         highlighted: false,
       },
@@ -76,7 +76,7 @@ const COPY = {
         tagline: 'Custom projects, from zero to a hundred',
         features: [
           'ERPs, 3D systems, and custom platforms',
-          'Cloud architecture & cybersecurity included',
+          'Cloud architecture on Firebase / GCP',
           'Dedicated team for the full project',
           'Complete technical documentation',
           'Verifiable incremental delivery',
@@ -85,13 +85,13 @@ const COPY = {
       },
       {
         code: 'TIER_03',
-        name: 'Mission-Critical Support',
-        tagline: 'Monthly maintenance & monitoring policies',
+        name: 'Support & Maintenance',
+        tagline: 'Corrective and evolutive maintenance plans',
         features: [
-          'Continuous infrastructure monitoring',
-          'Guaranteed response SLA',
-          'Security patches and updates',
-          'Priority 24/7 support',
+          'Infrastructure monitoring',
+          'Response time agreed by contract',
+          'Updates and fixes',
+          'Direct support channel',
         ],
         highlighted: false,
       },
@@ -124,29 +124,27 @@ export default function Pricing() {
           return (
             <motion.div
               key={plan.name}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -4 }}
               viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className={`group relative flex h-full flex-col overflow-hidden rounded-[2rem] border p-8 shadow-md backdrop-blur-2xl transition-all duration-300 hover:-translate-y-2 hover:shadow-xl dark:shadow-none ${
+              transition={{ duration: 0.4, delay: i * 0.08 }}
+              className={`group relative flex h-full flex-col rounded-xl border p-8 transition-colors duration-200 ${
                 plan.highlighted
-                  ? 'border-cyan-400/60 bg-white/90 shadow-cyan-500/10 dark:border-cyan-400/50 dark:bg-slate-900/90 lg:-translate-y-4 hover:shadow-cyan-500/20'
-                  : 'border-slate-200/80 bg-white/70 dark:border-slate-700/60 dark:bg-slate-900/60'
+                  ? 'border-cyan-500/50 bg-white hover:border-cyan-500 dark:border-cyan-400/40 dark:bg-white/[0.03]'
+                  : 'border-slate-200 bg-white hover:border-cyan-500/40 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-cyan-400/30'
               }`}
             >
               {plan.highlighted && (
-                <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(0,229,255,0.1)_0%,transparent_70%)]" />
-              )}
-              {plan.highlighted && (
                 <div className="absolute top-0 left-0 right-0 flex justify-center">
-                  <span className="rounded-b-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest text-white shadow-md">
+                  <span className="rounded-b-lg bg-cyan-500 px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest text-white">
                     {t.mostPopular}
                   </span>
                 </div>
               )}
 
               <div className={`flex items-center justify-between ${plan.highlighted ? 'mb-6 mt-6' : 'mb-6 mt-1'}`}>
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400/15 to-blue-500/15 text-cyan-600 ring-1 ring-inset ring-cyan-400/20 transition-transform duration-300 group-hover:scale-110 dark:text-cyan-300">
+                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-cyan-50 text-cyan-600 dark:bg-cyan-400/10 dark:text-cyan-300">
                   <Icon size={20} strokeWidth={2} />
                 </div>
                 <span className="font-stat text-[10px] tracking-widest text-slate-500">
@@ -170,7 +168,7 @@ export default function Pricing() {
                 href="#contact"
                 className={`mt-10 inline-flex items-center justify-center rounded-full px-6 py-4 text-sm font-semibold transition-all duration-300 ${
                   plan.highlighted
-                    ? 'bg-slate-900 text-white shadow-lg hover:scale-105 hover:bg-slate-800 hover:shadow-cyan-500/25 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100'
+                    ? 'bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100'
                     : 'border border-slate-300 text-slate-700 hover:border-slate-400 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:border-slate-500 dark:hover:bg-slate-800'
                 }`}
               >

@@ -47,25 +47,34 @@ export default function Process() {
       </motion.div>
 
       <div className="relative grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="absolute left-0 right-0 top-6 hidden h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent dark:via-white/10 lg:block" />
+        <div className="pointer-events-none absolute left-0 right-0 top-6 hidden lg:block">
+          <div className="h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent dark:via-white/10" />
+          <div className="absolute inset-0 flex items-center justify-around">
+            {t.steps.map((step, i) => (
+              <motion.span
+                key={step.title}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: [0.3, 1, 0.3] }}
+                viewport={{ once: true }}
+                transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.3 }}
+                className="h-1.5 w-1.5 rounded-full bg-cyan-400"
+              />
+            ))}
+          </div>
+        </div>
         {t.steps.map((step, i) => {
           const Icon = ICONS[i]
           return (
             <motion.div
               key={step.title}
-              initial={{ opacity: 0, scale: 0.9, y: 30 }}
-              whileInView={{ opacity: 1, scale: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                type: 'spring',
-                stiffness: 100,
-                damping: 20,
-                delay: i * 0.15,
-              }}
-              className="group relative flex flex-col items-center overflow-hidden rounded-2xl border border-slate-200/60 bg-white/50 p-7 text-center shadow-sm backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/50 hover:shadow-xl hover:shadow-cyan-500/10 dark:border-slate-700/50 dark:bg-slate-800/50 dark:hover:border-cyan-400/30 lg:items-start lg:text-left"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -4, transition: { duration: 0.2 } }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.4, delay: i * 0.08 }}
+              className="group relative flex flex-col items-center rounded-xl border border-slate-200 bg-white p-7 text-center transition-colors duration-200 hover:border-cyan-500/40 hover:shadow-[0_0_0_1px_rgba(0,229,255,0.15)] dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-cyan-400/30 lg:items-start lg:text-left"
             >
-              <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-cyan-400/10 blur-xl transition-all duration-500 group-hover:bg-cyan-400/20"></div>
-              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400/15 to-blue-500/15 text-cyan-600 ring-1 ring-inset ring-cyan-400/20 transition-transform duration-300 group-hover:scale-110 dark:text-cyan-300">
+              <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-lg bg-cyan-50 text-cyan-600 dark:bg-cyan-400/10 dark:text-cyan-300">
                 <Icon size={20} strokeWidth={2} />
               </div>
               <span className="font-stat mb-2 text-xs font-bold text-cyan-600 dark:text-cyan-400">

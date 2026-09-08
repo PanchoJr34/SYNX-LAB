@@ -1,0 +1,13 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Visit counter: publicly readable, but only the Cloud Function
+    // (running with admin privileges) can write to it. No client-side
+    // writes are ever allowed, so the count cannot be forged.
+    match /stats/visits {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

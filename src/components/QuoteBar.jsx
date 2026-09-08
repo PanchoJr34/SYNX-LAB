@@ -76,7 +76,7 @@ export default function QuoteBar() {
             whileInView={{ scale: 1 }}
             viewport={{ once: true }}
             transition={{ type: 'spring', stiffness: 200, damping: 12 }}
-            className="mb-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-emerald-500 text-white shadow-lg shadow-cyan-500/30"
+            className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500 text-white"
           >
             <Clock size={22} />
           </motion.span>

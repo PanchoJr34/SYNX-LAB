@@ -1,10 +1,12 @@
 import NexoLogo from './NexoLogo'
 import { useAppSettings } from '../context/AppSettings'
 import { Link, navigateToHash } from '../router'
+import { WHATSAPP_NUMBERS } from '../whatsapp'
+import VisitCounter from './VisitCounter'
 
 const COPY = {
   es: {
-    tagline: 'Tecnología diseñada en Morelos. Construida para el mundo.',
+    tagline: 'Ingeniería de software B2B. Morelos, México.',
     links: [
       { label: 'Soluciones', href: '#services' },
       { label: 'Industrias', href: '#industries' },
@@ -19,7 +21,7 @@ const COPY = {
     location: 'Morelos, México',
   },
   en: {
-    tagline: 'Technology engineered in Morelos. Built for the world.',
+    tagline: 'B2B software engineering. Morelos, Mexico.',
     links: [
       { label: 'Solutions', href: '#services' },
       { label: 'Industries', href: '#industries' },
@@ -51,6 +53,19 @@ export default function Footer() {
               </span>
             </div>
             <p className="mt-2 max-w-xs text-sm text-slate-500 dark:text-slate-400">{t.tagline}</p>
+            <div className="mt-3 flex flex-col items-center gap-1 sm:items-start">
+              {WHATSAPP_NUMBERS.map((num) => (
+                <a
+                  key={num.href}
+                  href={num.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-slate-500 transition-colors hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400"
+                >
+                  {num.label}
+                </a>
+              ))}
+            </div>
           </div>
 
           <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
@@ -81,7 +96,10 @@ export default function Footer() {
               </Link>
             ))}
           </div>
-          <span>{t.location}</span>
+          <div className="flex items-center gap-4">
+            <VisitCounter />
+            <span>{t.location}</span>
+          </div>
         </div>
       </div>
     </footer>

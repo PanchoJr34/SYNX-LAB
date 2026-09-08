@@ -3,10 +3,8 @@ import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motio
 import { ArrowRight, Check, User, Mail, MessageSquare, CheckCircle2, Clock, ShieldCheck, MapPin } from 'lucide-react'
 import { useAppSettings } from '../context/AppSettings'
 import { Link } from '../router'
-import FloatingShapes from './FloatingShapes'
-import Logo3D from './Logo3D'
-
-const CONTACT_EMAIL = 'hola@nexocore.dev'
+import NexoLogo from './NexoLogo'
+import { PRIMARY_WHATSAPP, WHATSAPP_NUMBERS } from '../whatsapp'
 
 const BUDGETS = ['$5K – 15K', '$15K – 50K', '$50K – 150K', '$150K+']
 
@@ -36,8 +34,8 @@ const COPY = {
     termsLink: 'Términos y Condiciones',
     and: 'y el',
     privacyLink: 'Aviso de Privacidad',
-    send: 'Enviar Consulta',
-    sent: '¡Listo! Se abrió tu correo',
+    send: 'Enviar por WhatsApp',
+    sent: '¡Listo! Se abrió WhatsApp',
     subject: 'Consulta de proyecto',
     newContact: 'Nuevo contacto',
   },
@@ -61,8 +59,8 @@ const COPY = {
     termsLink: 'Terms and Conditions',
     and: 'and the',
     privacyLink: 'Privacy Notice',
-    send: 'Submit Inquiry',
-    sent: "Done! We've opened your email",
+    send: 'Send via WhatsApp',
+    sent: "Done! We've opened WhatsApp",
     subject: 'Project inquiry',
     newContact: 'New contact',
   },
@@ -95,12 +93,13 @@ function MagneticSubmit({ children, sent, disabled }) {
       onMouseLeave={reset}
       style={{ x: springX, y: springY }}
       animate={{ scale: sent ? 1.03 : 1 }}
+      whileTap={disabled ? undefined : { scale: 0.97 }}
       className={`group inline-flex w-full items-center justify-center gap-2 rounded-full px-8 py-4 text-sm font-semibold shadow-sm transition-[box-shadow,background,transform] duration-300 ${
         disabled
           ? 'cursor-not-allowed bg-white/5 text-slate-500'
           : sent
-            ? 'bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/25'
-            : 'bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 hover:scale-[1.02] hover:shadow-lg hover:shadow-cyan-500/25'
+            ? 'bg-emerald-500 text-white'
+            : 'bg-cyan-500 text-slate-950 hover:bg-cyan-400'
       }`}
     >
       {children}
@@ -124,7 +123,7 @@ export default function CallToAction() {
   const { language } = useAppSettings()
   const t = COPY[language]
   const types = PROJECT_TYPES[language]
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', message: '', company: '' })
   const [budget, setBudget] = useState(1)
   const [selectedTypes, setSelectedTypes] = useState([])
   const [agreed, setAgreed] = useState(false)
@@ -138,14 +137,23 @@ export default function CallToAction() {
       prev.includes(type) ? prev.filter((x) => x !== type) : [...prev, type]
     )
 
+  const sanitize = (value) => value.replace(/[<>]/g, '').trim()
+
   const handleSubmit = (e) => {
     e.preventDefault()
     if (!agreed) return
-    const subject = encodeURIComponent(`${t.subject} — ${form.name || t.newContact}`)
-    const body = encodeURIComponent(
-      `${t.name}: ${form.name}\n${t.email}: ${form.email}\n${t.budgetLabel}: ${BUDGETS[budget]}\n${t.typeLabel}: ${selectedTypes.join(', ') || '—'}\n\n${form.message}`
-    )
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`
+    if (form.company) return // honeypot: bots fill hidden fields, humans never see them
+
+    const message = [
+      `${t.subject}: ${sanitize(form.name) || t.newContact}`,
+      `${t.email}: ${sanitize(form.email)}`,
+      `${t.budgetLabel}: ${BUDGETS[budget]}`,
+      `${t.typeLabel}: ${selectedTypes.join(', ') || '—'}`,
+      '',
+      sanitize(form.message),
+    ].join('\n')
+
+    window.open(`${PRIMARY_WHATSAPP.href}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
     setSent(true)
     setTimeout(() => setSent(false), 4000)
   }
@@ -159,15 +167,12 @@ export default function CallToAction() {
         transition={{ duration: 0.6 }}
         className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#040816] shadow-2xl"
       >
-        <FloatingShapes />
-        <div className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-[100px]" />
-        <div className="pointer-events-none absolute -bottom-24 left-0 h-96 w-96 rounded-full bg-blue-600/10 blur-[100px]" />
 
         <div className="relative grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="flex flex-col justify-between border-b border-white/10 p-8 sm:p-12 lg:border-b-0 lg:border-r">
             <div>
               <div className="mb-8 flex items-center gap-4">
-                <Logo3D size={64} />
+                <NexoLogo size={40} className="text-white" />
                 <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-cyan-400">
                   {t.eyebrow}
                 </span>
@@ -193,12 +198,19 @@ export default function CallToAction() {
 
             <div className="mt-12 border-t border-white/10 pt-8">
               <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">{t.directLabel}</p>
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="mt-2 inline-block font-mono text-base text-cyan-400 transition-colors hover:text-cyan-300"
-              >
-                {CONTACT_EMAIL}
-              </a>
+              <div className="mt-2 flex flex-col gap-1">
+                {WHATSAPP_NUMBERS.map((num) => (
+                  <a
+                    key={num.href}
+                    href={num.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block font-mono text-base text-cyan-400 transition-colors hover:text-cyan-300"
+                  >
+                    {num.label}
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -215,9 +227,20 @@ export default function CallToAction() {
                   transition: { staggerChildren: 0.1 },
                 },
               }}
-              onSubmit={handleSubmit} 
+              onSubmit={handleSubmit}
               className="grid gap-5"
             >
+              <input
+                type="text"
+                name="company"
+                value={form.company}
+                onChange={handleChange('company')}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="absolute left-[-9999px] h-0 w-0 opacity-0"
+              />
+
               <motion.div variants={{ hidden: { opacity: 0, x: 20 }, visible: { opacity: 1, x: 0 } }} className="grid gap-4 sm:grid-cols-2">
                 <Field
                   icon={User}

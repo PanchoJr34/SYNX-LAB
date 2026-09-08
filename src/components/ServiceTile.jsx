@@ -139,20 +139,14 @@ export default function ServiceTile({
 
   return (
     <motion.article
-      initial={{ opacity: 0, scale: 0.9, y: 30 }}
-      whileInView={{ opacity: 1, scale: 1, y: 0 }}
-      whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{
-        type: 'spring',
-        stiffness: 100,
-        damping: 20,
-        delay,
-      }}
-      className={`group relative flex flex-col overflow-hidden rounded-[2rem] border border-slate-200/60 bg-white/50 p-7 shadow-sm backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/50 hover:shadow-xl hover:shadow-cyan-500/10 dark:border-slate-700/50 dark:bg-slate-800/50 dark:hover:border-cyan-400/30 ${className}`}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -4, transition: { duration: 0.2 } }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.4, delay }}
+      className={`group relative flex flex-col rounded-xl border border-slate-200 bg-white p-7 transition-colors duration-200 hover:border-cyan-500/40 hover:shadow-[0_0_0_1px_rgba(0,229,255,0.15)] dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-cyan-400/30 ${className}`}
     >
-      <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-cyan-400/10 blur-2xl transition-all duration-500 group-hover:bg-cyan-400/20"></div>
-      <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400/15 to-emerald-500/15 text-cyan-600 ring-1 ring-inset ring-cyan-400/20 transition-transform duration-300 group-hover:scale-110 dark:text-cyan-300">
+      <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-lg bg-cyan-50 text-cyan-600 dark:bg-cyan-400/10 dark:text-cyan-300">
         <Icon size={20} strokeWidth={2} />
       </div>
       <h3 className="text-base font-bold tracking-tight text-slate-900 dark:text-white">{title}</h3>

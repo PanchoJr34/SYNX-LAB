@@ -24,7 +24,7 @@ const COPY = {
       },
       {
         h: '5. Derechos ARCO',
-        p: 'Tienes derecho a Acceder, Rectificar, Cancelar u Oponerte (derechos ARCO) al tratamiento de tus datos personales, así como a revocar tu consentimiento en cualquier momento. Para ejercer estos derechos, escríbenos a hola@nexocore.dev especificando tu solicitud; responderemos en un plazo máximo de 20 días hábiles conforme a la ley aplicable.',
+        p: 'Tienes derecho a Acceder, Rectificar, Cancelar u Oponerte (derechos ARCO) al tratamiento de tus datos personales, así como a revocar tu consentimiento en cualquier momento. Para ejercer estos derechos, contáctanos por WhatsApp usando los botones disponibles en esta página, especificando tu solicitud; responderemos en un plazo máximo de 20 días hábiles conforme a la ley aplicable.',
       },
       {
         h: '6. Uso de Cookies y Almacenamiento Local',
@@ -40,7 +40,7 @@ const COPY = {
       },
       {
         h: '9. Contacto',
-        p: 'Para dudas, solicitudes ARCO o cualquier tema relacionado con tus datos personales, contáctanos en hola@nexocore.dev.',
+        p: 'Para dudas, solicitudes ARCO o cualquier tema relacionado con tus datos personales, contáctanos por WhatsApp usando los botones disponibles en esta página.',
       },
     ],
   },
@@ -66,7 +66,7 @@ const COPY = {
       },
       {
         h: '5. Data Subject Rights (ARCO)',
-        p: 'You have the right to Access, Rectify, Cancel, or Object (ARCO rights) to the processing of your personal data, and to revoke your consent at any time. To exercise these rights, email us at hola@nexocore.dev specifying your request; we will respond within 20 business days as required by applicable law.',
+        p: 'You have the right to Access, Rectify, Cancel, or Object (ARCO rights) to the processing of your personal data, and to revoke your consent at any time. To exercise these rights, reach us on WhatsApp using the buttons available on this page, specifying your request; we will respond within 20 business days as required by applicable law.',
       },
       {
         h: '6. Cookies and Local Storage',
@@ -82,7 +82,7 @@ const COPY = {
       },
       {
         h: '9. Contact',
-        p: 'For questions, ARCO requests, or anything related to your personal data, reach us at hola@nexocore.dev.',
+        p: 'For questions, ARCO requests, or anything related to your personal data, reach us on WhatsApp using the buttons available on this page.',
       },
     ],
   },

@@ -4,15 +4,15 @@ import { useAppSettings } from '../context/AppSettings'
 import NexoLogo from './NexoLogo'
 
 const METRICS_ES = [
-  { value: '9+', label: 'Años Prom.' },
-  { value: '14', label: 'Certificaciones' },
-  { value: '100%', label: 'Morelense' },
+  { value: 'Morelos', label: 'Sede' },
+  { value: 'B2B', label: 'Enfoque' },
+  { value: 'Firebase / GCP', label: 'Infraestructura' },
 ]
 
 const METRICS_EN = [
-  { value: '9+', label: 'Avg. Yrs Exp.' },
-  { value: '14', label: 'Certifications' },
-  { value: '100%', label: 'Morelense' },
+  { value: 'Morelos', label: 'Based in' },
+  { value: 'B2B', label: 'Focus' },
+  { value: 'Firebase / GCP', label: 'Infrastructure' },
 ]
 
 const HIGHLIGHTS_ES = [
@@ -57,10 +57,8 @@ export default function About() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.5 }}
         transition={{ duration: 0.6 }}
-        className="relative overflow-hidden rounded-[2.5rem] border border-slate-200/60 bg-white/60 p-10 shadow-lg backdrop-blur-2xl dark:border-slate-700/50 dark:bg-slate-800/60 sm:p-16"
+        className="relative rounded-2xl border border-slate-200 bg-white p-10 dark:border-white/10 dark:bg-white/[0.02] sm:p-16"
       >
-        <div className="absolute -left-32 -top-32 h-64 w-64 rounded-full bg-cyan-400/20 blur-3xl" />
-        <div className="absolute -bottom-32 -right-32 h-64 w-64 rounded-full bg-blue-600/20 blur-3xl" />
 
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2">
           <div>
@@ -105,24 +103,7 @@ export default function About() {
             {t.panelTitle}
           </p>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="mx-auto flex aspect-video w-full max-w-4xl items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-black shadow-xl"
-          >
-            <video
-              src="/haz_un_video_de_este_logo_fina.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="h-full w-full object-contain"
-            />
-          </motion.div>
-
-          <div className="mx-auto mt-6 grid max-w-md grid-cols-3 gap-3 border-t border-slate-200 pt-5 dark:border-white/5">
+          <div className="mx-auto grid max-w-md grid-cols-3 gap-3">
             {t.metrics.map((m) => (
               <div key={m.label} className="text-center">
                 <p className="font-stat text-xl font-semibold text-slate-900 dark:text-white">{m.value}</p>

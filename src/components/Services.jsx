@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Database, Factory, Cloud, Box, Globe, Gamepad2, PartyPopper } from 'lucide-react'
+import { Database, Factory, Cloud, Box, Globe, Megaphone, Bug, Gamepad2, PartyPopper } from 'lucide-react'
 import MobileDevCard from './capabilities/MobileDevCard'
 import ITInfraCard from './capabilities/ITInfraCard'
 import ServiceTile from './ServiceTile'
@@ -8,8 +8,8 @@ import { useAppSettings } from '../context/AppSettings'
 
 const COPY = {
   es: {
-    heading: 'Lo que Ingeniería.',
-    subheading: 'Nueve disciplinas de ingeniería. Un solo socio tecnológico.',
+    heading: 'Lo que Construimos.',
+    subheading: 'Múltiples disciplinas de ingeniería. Un solo socio tecnológico.',
     tiles: [
       {
         title: 'Sistemas Empresariales a la Medida',
@@ -26,9 +26,9 @@ const COPY = {
         },
       },
       {
-        title: 'Cloud y Ciberseguridad',
-        description: 'Arquitecturas en AWS y GCP diseñadas para resiliencia, seguridad, escalabilidad y alta disponibilidad.',
-        layers: ['Balanceador de Carga', 'Capa de Aplicación', 'Base de Datos', 'Capa de Seguridad', 'Monitoreo'],
+        title: 'Infraestructura Cloud',
+        description: 'Arquitecturas sobre Firebase y Google Cloud Platform, diseñadas para escalar junto con la operación del negocio.',
+        layers: ['Autenticación', 'Capa de Aplicación', 'Base de Datos', 'Almacenamiento', 'Monitoreo'],
       },
       {
         title: '3D, Simulación y XR',
@@ -39,6 +39,16 @@ const COPY = {
         title: 'Desarrollo Web',
         description: 'Sitios y plataformas web de alto rendimiento, construidos a la medida con arquitecturas modernas y escalables.',
         visual: 'lines',
+      },
+      {
+        title: 'Marketing Digital con IA',
+        description: 'Generación de contenido, copys y automatización de publicaciones usando modelos de IA (Gemini, Claude, ChatGPT) integrados a tu operación.',
+        checklist: ['Generación de contenido con IA', 'Automatización de publicaciones', 'Copys y SEO asistidos por IA'],
+      },
+      {
+        title: 'Testing de Software y Sistemas',
+        description: 'Pruebas funcionales, de regresión y de carga para software, sistemas internos y páginas web antes de salir a producción.',
+        checklist: ['Pruebas funcionales y de regresión', 'Pruebas en sitios y sistemas web', 'Reporte de bugs y validación de fixes'],
       },
       {
         title: 'Desarrollo de Videojuegos',
@@ -53,8 +63,8 @@ const COPY = {
     ],
   },
   en: {
-    heading: 'What We Engineer.',
-    subheading: 'Nine engineering disciplines. One technology partner.',
+    heading: 'What We Build.',
+    subheading: 'Multiple engineering disciplines. One technology partner.',
     tiles: [
       {
         title: 'Custom Enterprise Systems',
@@ -71,9 +81,9 @@ const COPY = {
         },
       },
       {
-        title: 'Cloud & Cybersecurity',
-        description: 'AWS and GCP architectures engineered for resilience, security, scalability, and high availability.',
-        layers: ['Load Balancer', 'Application Layer', 'Database', 'Security Layer', 'Monitoring'],
+        title: 'Cloud Infrastructure',
+        description: 'Architectures built on Firebase and Google Cloud Platform, designed to scale alongside the business.',
+        layers: ['Authentication', 'Application Layer', 'Database', 'Storage', 'Monitoring'],
       },
       {
         title: '3D, Simulation & XR',
@@ -84,6 +94,16 @@ const COPY = {
         title: 'Web Development',
         description: 'High-performance websites and web platforms, custom-built with modern, scalable architectures.',
         visual: 'lines',
+      },
+      {
+        title: 'AI-Powered Digital Marketing',
+        description: 'Content generation, copywriting, and post automation using AI models (Gemini, Claude, ChatGPT) integrated into your operation.',
+        checklist: ['AI content generation', 'Post automation', 'AI-assisted copy & SEO'],
+      },
+      {
+        title: 'Software & Systems Testing',
+        description: 'Functional, regression, and load testing for software, internal systems, and websites before they reach production.',
+        checklist: ['Functional & regression testing', 'Web site & system testing', 'Bug reporting & fix validation'],
       },
       {
         title: 'Game Development',
@@ -99,7 +119,7 @@ const COPY = {
   },
 }
 
-const ICONS = [Database, Factory, Cloud, Box, Globe, Gamepad2, PartyPopper]
+const ICONS = [Database, Factory, Cloud, Box, Globe, Megaphone, Bug, Gamepad2, PartyPopper]
 
 export default function Services() {
   const { language } = useAppSettings()
@@ -122,7 +142,7 @@ export default function Services() {
         <p className="mt-4 text-slate-600 dark:text-slate-400">{t.subheading}</p>
       </motion.div>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-4 lg:auto-rows-[minmax(150px,auto)]">
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-4 lg:auto-rows-[minmax(150px,auto)]">
         <div className="lg:col-span-2 lg:row-span-2">
           <MobileDevCard />
         </div>

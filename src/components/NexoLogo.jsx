@@ -1,29 +1,26 @@
-// Crop window over /NexoLogo.png (1254x1254): isolates the infinity-ribbon
-// mark, excluding the "NexoCore" wordmark and tagline baked into the image.
-const CROP = { left: 260, top: 175, width: 730, height: 505 }
-const SRC_W = 1254
-const SRC_H = 1254
-
 export default function NexoLogo({ size = 32, className = '' }) {
-  const scale = size / CROP.height
-  const width = CROP.width * scale
-
   return (
-    <span
-      className={`relative inline-block shrink-0 overflow-hidden ${className}`}
-      style={{ width, height: size }}
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 100 100"
+      fill="none"
+      className={`shrink-0 text-slate-900 dark:text-white ${className}`}
+      aria-hidden="true"
     >
-      <img
-        src="/NexoLogo.png"
-        alt="NexoCore"
-        className="absolute max-w-none"
-        style={{
-          width: SRC_W * scale,
-          height: SRC_H * scale,
-          left: -CROP.left * scale,
-          top: -CROP.top * scale,
-        }}
+      <path
+        d="M50 4 L91 27 L91 73 L50 96 L9 73 L9 27 Z"
+        stroke="currentColor"
+        strokeWidth="6"
+        strokeLinejoin="round"
       />
-    </span>
+      <path
+        d="M32 68 L32 32 L68 68 L68 32"
+        stroke="#00E5FF"
+        strokeWidth="8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   )
 }

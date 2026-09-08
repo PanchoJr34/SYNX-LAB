@@ -36,7 +36,7 @@ const COPY = {
       },
       {
         h: '8. Contacto',
-        p: 'Para dudas sobre estos Términos, escríbenos a hola@nexocore.dev.',
+        p: 'Para dudas sobre estos Términos, contáctanos por WhatsApp usando los botones disponibles en esta página.',
       },
     ],
   },
@@ -74,7 +74,7 @@ const COPY = {
       },
       {
         h: '8. Contact',
-        p: 'For questions about these Terms, reach us at hola@nexocore.dev.',
+        p: 'For questions about these Terms, reach us on WhatsApp using the buttons available on this page.',
       },
     ],
   },

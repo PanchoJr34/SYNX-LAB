@@ -111,13 +111,10 @@ export default function OnSiteInfrastructure() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
-          className="relative overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 p-8 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/5 dark:shadow-2xl dark:shadow-black/40 sm:p-16"
+          className="relative rounded-2xl border border-slate-200 bg-slate-50 p-8 dark:border-white/10 dark:bg-white/[0.02] sm:p-16"
         >
-          <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[#00E5FF]/10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl" />
-
           {/* Header */}
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-gradient-to-r from-[#00E5FF]/10 to-emerald-400/10 px-4 py-1.5 text-[11px] font-medium uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
+          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-50 px-4 py-1.5 text-[11px] font-medium uppercase tracking-wide text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300">
             <MapPin size={13} />
             {t.badge}
           </span>
@@ -163,7 +160,7 @@ export default function OnSiteInfrastructure() {
 
               <a
                 href="#contact"
-                className="group mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#00E5FF] to-emerald-400 px-7 py-3.5 text-sm font-semibold text-slate-950 shadow-sm transition-shadow duration-300 hover:shadow-lg hover:shadow-emerald-500/25"
+                className="group mt-8 inline-flex items-center gap-2 rounded-md bg-slate-900 px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100"
               >
                 {t.cta}
                 <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />

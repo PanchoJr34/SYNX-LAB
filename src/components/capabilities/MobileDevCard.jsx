@@ -49,9 +49,7 @@ export default function MobileDevCard() {
           transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
           className="relative"
         >
-          <div className="animate-breathe absolute -inset-6 -z-10 rounded-full bg-cyan-400/25 blur-2xl" />
-
-          <div className="relative rounded-[2.4rem] border border-white/10 bg-slate-900 p-2 shadow-2xl shadow-cyan-500/10 ring-1 ring-white/10">
+          <div className="relative rounded-[2.4rem] border border-white/10 bg-slate-900 p-2 shadow-xl ring-1 ring-white/10">
             <div className="relative overflow-hidden rounded-[2rem] border border-white/5 bg-gradient-to-b from-slate-950 to-black">
               <div className="absolute left-1/2 top-2 z-10 h-4 w-20 -translate-x-1/2 rounded-full bg-black" />
 

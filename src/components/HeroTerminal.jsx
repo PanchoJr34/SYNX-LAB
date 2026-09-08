@@ -75,6 +75,19 @@ export default function HeroTerminal() {
             )
           })}
         </div>
+
+        <div className="ml-auto hidden items-center gap-3 pb-2 pr-1 sm:flex">
+          {['git', 'build', 'api'].map((label, i) => (
+            <span key={label} className="flex items-center gap-1 font-mono text-[8px] uppercase tracking-wide text-slate-500">
+              <motion.span
+                animate={{ opacity: [0.4, 1, 0.4] }}
+                transition={{ duration: 2, repeat: Infinity, delay: i * 0.4 }}
+                className="h-1.5 w-1.5 rounded-full bg-emerald-400"
+              />
+              {label}
+            </span>
+          ))}
+        </div>
       </div>
 
       <div className="flex">
@@ -103,14 +116,29 @@ export default function HeroTerminal() {
         </div>
 
         {/* Code / terminal body with line numbers */}
-        <div className="flex-1 overflow-x-auto p-4 font-mono text-[10.5px] leading-relaxed sm:text-[11px]">
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={{ visible: { transition: { staggerChildren: 0.045, delayChildren: 0.3 } } }}
+          className="flex-1 overflow-x-auto p-4 font-mono text-[10.5px] leading-relaxed sm:text-[11px]"
+        >
           {LINES.map((line, i) => (
-            <div key={i} className="flex gap-3">
+            <motion.div
+              key={i}
+              variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
+              className="flex gap-3"
+            >
               <span className="w-4 shrink-0 select-none text-right text-slate-700">{i + 1}</span>
               <p className="whitespace-nowrap">{line.code}</p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+          <motion.span
+            variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
+            animate={{ opacity: [0, 1, 1, 0] }}
+            transition={{ duration: 1, repeat: Infinity, repeatDelay: 0.2 }}
+            className="ml-7 mt-1 inline-block h-3 w-1.5 bg-cyan-400/80"
+          />
+        </motion.div>
       </div>
     </motion.div>
   )

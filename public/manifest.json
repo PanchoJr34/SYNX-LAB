@@ -1,0 +1,16 @@
+{
+  "name": "NexoCore",
+  "short_name": "NexoCore",
+  "description": "Ingeniería de software B2B en Morelos, México.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#00E5FF",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

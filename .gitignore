@@ -12,6 +12,16 @@ dist
 dist-ssr
 *.local
 
+# Environment variables (never commit real secrets/config)
+.env
+.env.*
+!.env.example
+
+# Firebase Functions
+functions/node_modules
+firebase-debug.log
+.firebase/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

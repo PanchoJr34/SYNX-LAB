@@ -1,9 +1,10 @@
 import { useRoute } from './router'
 import GlowBackground from './components/GlowBackground'
-import ParticleField from './components/ParticleField'
+import NetworkBackground from './components/NetworkBackground'
 import ScrollProgress from './components/ScrollProgress'
 import ScrollToTop from './components/ScrollToTop'
 import Navbar from './components/Navbar'
+import WhatsAppFloat from './components/WhatsAppFloat'
 import TermsPage from './components/TermsPage'
 import PrivacyPage from './components/PrivacyPage'
 import Hero from './components/Hero'
@@ -13,8 +14,9 @@ import Services from './components/Services'
 import QuoteBar from './components/QuoteBar'
 import IndustriesCompliance from './components/IndustriesCompliance'
 import WhyNexoCore from './components/WhyNexoCore'
-import CaseStudies from './components/CaseStudies'
+import Projects from './components/Projects'
 import Process from './components/Process'
+import ArchitectureStack from './components/ArchitectureStack'
 import Pricing from './components/Pricing'
 import CapstoneAdvisory from './components/CapstoneAdvisory'
 import OnSiteInfrastructure from './components/OnSiteInfrastructure'
@@ -31,7 +33,7 @@ export default function App() {
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-white transition-colors duration-300 dark:bg-[#050505]">
       <GlowBackground />
-      <ParticleField />
+      <NetworkBackground />
       <ScrollProgress />
       <ScrollToTop />
       <Navbar />
@@ -45,13 +47,15 @@ export default function App() {
         <OnSiteInfrastructure />
         <IndustriesCompliance />
         <Process />
-        <CaseStudies />
+        <ArchitectureStack />
+        <Projects />
         <QuoteBar />
         <Pricing />
         <CallToAction />
         <Connect />
       </main>
       <Footer />
+      <WhatsAppFloat />
     </div>
   )
 }
