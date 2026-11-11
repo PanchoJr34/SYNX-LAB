@@ -393,6 +393,9 @@ export default function AppUiShowcase({ className }) {
     setAgentStep(0)
   }, [])
 
+  const isStep0Completed = reducedMotion || agentStep > 0
+  const isStep0Active = !reducedMotion && agentStep === 0
+
   // -------------------------------------------------------------
   // TAB 2: MONITOREO Y TELEMETRÍA
   // -------------------------------------------------------------
@@ -636,7 +639,51 @@ export default function AppUiShowcase({ className }) {
                 <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-6 items-start flex-1">
                   {/* Left Column: Execution Pipeline Tree */}
                   <div className="lg:col-span-3">
-                    <div className="relative ml-2 pl-4 sm:pl-5 border-l hairline space-y-2.5">
+                    <div className="relative ml-2 pl-4 sm:pl-5 space-y-2.5">
+                      {/* Pipeline execution connector line */}
+                      <div
+                        aria-hidden="true"
+                        className="absolute left-0 top-0 bottom-0 w-px overflow-hidden pointer-events-none"
+                        style={{ backgroundColor: 'rgba(226, 232, 240, 0.10)' }}
+                      >
+                        {/* Completed steps fixed gradient portion */}
+                        <motion.div
+                          className="absolute top-0 left-0 w-full origin-top opacity-60 pointer-events-none"
+                          style={{
+                            height: '100%',
+                            background: 'linear-gradient(to bottom, #A855F7, #E6D5B8)',
+                          }}
+                          initial={false}
+                          animate={{
+                            scaleY: reducedMotion
+                              ? 1
+                              : Math.min(1, Math.max(0, agentStep / AGENT_STEPS.length)),
+                          }}
+                          transition={
+                            reducedMotion
+                              ? { duration: 0 }
+                              : { duration: 0.45, ease: 'easeOut' }
+                          }
+                        />
+
+                        {/* Traveling light pulse */}
+                        {!reducedMotion && isVisible && (
+                          <motion.div
+                            className="absolute left-0 top-0 w-full h-[40%] pointer-events-none"
+                            style={{
+                              background:
+                                'linear-gradient(to bottom, transparent, #A855F7 40%, #E6D5B8 70%, transparent)',
+                            }}
+                            animate={{ y: ['-100%', '250%'] }}
+                            transition={{
+                              duration: 2.4,
+                              repeat: Infinity,
+                              ease: 'easeInOut',
+                            }}
+                          />
+                        )}
+                      </div>
+
                       {/* Step 0: Autonomous Reasoning */}
                       {(reducedMotion || agentStep >= 0) && (
                         <motion.div
@@ -647,8 +694,25 @@ export default function AppUiShowcase({ className }) {
                         >
                           <span
                             aria-hidden="true"
-                            className="absolute -left-[21px] sm:-left-[25px] top-4 h-2.5 w-2.5 rounded-full bg-obsidian border-2 border-synx-glow ring-4 ring-obsidian"
-                          />
+                            className="absolute -left-[21px] sm:-left-[25px] top-4 h-2.5 w-2.5 flex items-center justify-center pointer-events-none"
+                          >
+                            <motion.span
+                              className="h-2.5 w-2.5 rounded-full ring-4 ring-obsidian"
+                              style={{
+                                backgroundColor: isStep0Completed ? '#E6D5B8' : '#A855F7',
+                              }}
+                              animate={
+                                isStep0Active && isVisible
+                                  ? { scale: [1, 1.3, 1], opacity: [0.7, 1, 0.7] }
+                                  : { scale: 1, opacity: 1 }
+                              }
+                              transition={
+                                isStep0Active && isVisible
+                                  ? { duration: 1.6, repeat: Infinity, ease: 'easeInOut' }
+                                  : { duration: 0.2 }
+                              }
+                            />
+                          </span>
                           <div className="flex items-center justify-between gap-2">
                             <div className="flex items-center gap-2 min-w-0">
                               <Waypoints size={15} className="text-synx-glow shrink-0" />
@@ -682,6 +746,9 @@ export default function AppUiShowcase({ className }) {
 
                         if (!isVisibleStep) return null
 
+                        const isStepCompleted = reducedMotion || agentStep > stepIndex
+                        const isStepActive = !reducedMotion && agentStep === stepIndex
+
                         return (
                           <motion.div
                             key={step.tool}
@@ -692,8 +759,25 @@ export default function AppUiShowcase({ className }) {
                           >
                             <span
                               aria-hidden="true"
-                              className="absolute -left-[20px] sm:-left-[24px] top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-champagne/80 ring-4 ring-obsidian"
-                            />
+                              className="absolute -left-[20px] sm:-left-[24px] top-1/2 -translate-y-1/2 h-2 w-2 flex items-center justify-center pointer-events-none"
+                            >
+                              <motion.span
+                                className="h-2 w-2 rounded-full ring-4 ring-obsidian"
+                                style={{
+                                  backgroundColor: isStepCompleted ? '#E6D5B8' : '#A855F7',
+                                }}
+                                animate={
+                                  isStepActive && isVisible
+                                    ? { scale: [1, 1.35, 1], opacity: [0.7, 1, 0.7] }
+                                    : { scale: 1, opacity: 1 }
+                                }
+                                transition={
+                                  isStepActive && isVisible
+                                    ? { duration: 1.6, repeat: Infinity, ease: 'easeInOut' }
+                                    : { duration: 0.2 }
+                                }
+                              />
+                            </span>
 
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2 min-w-0">
