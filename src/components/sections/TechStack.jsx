@@ -11,7 +11,7 @@ import {
   Workflow,
 } from 'lucide-react'
 import { useAppSettings } from '../../context/AppSettings'
-import VelocityMarquee from '../reactbits/VelocityMarquee'
+import LogoLoop from '../reactbits/LogoLoop'
 import SpotlightCard from '../reactbits/SpotlightCard'
 import TrueFocus from '../reactbits/TrueFocus'
 import WhenVisible from '../reactbits/WhenVisible'
@@ -42,6 +42,18 @@ const MARQUEE_ROW_2 = [
   { title: 'Git', slug: 'git' },
   { title: 'Laravel', slug: 'laravel' },
 ]
+
+const ROW_1_LOGOS = MARQUEE_ROW_1.map(item => ({
+  src: `/icons/tech/${item.slug}.svg`,
+  alt: item.title,
+  title: item.title,
+}))
+
+const ROW_2_LOGOS = MARQUEE_ROW_2.map(item => ({
+  src: `/icons/tech/${item.slug}.svg`,
+  alt: item.title,
+  title: item.title,
+}))
 
 const COPY = {
   es: {
@@ -235,47 +247,35 @@ export function TechStack() {
           />
         </WhenVisible>
 
-        {/* Marquesinas fluidas con velocidad reactiva al scroll */}
+        {/* Marquesinas interactivas con arrastre y aceleración fluida (ReactBits LogoLoop) */}
         <div
           className="-mx-6 mb-14 space-y-6 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
           role="region"
           aria-label={t.marqueeAria}
         >
-          <VelocityMarquee baseVelocity={1.8} copies={4}>
-            {MARQUEE_ROW_1.map((item, idx) => (
-              <span
-                key={`${item.slug}-r1-${idx}`}
-                className="mr-14 inline-flex items-center gap-3 whitespace-nowrap text-sm font-medium text-silver-muted transition-transform duration-300 hover:scale-110 hover:text-silver"
-              >
-                <img
-                  src={`/icons/tech/${item.slug}.svg`}
-                  alt=""
-                  className="h-[28px] w-[28px] object-contain"
-                  loading="lazy"
-                  decoding="async"
-                />
-                {item.title}
-              </span>
-            ))}
-          </VelocityMarquee>
+          <LogoLoop
+            logos={ROW_1_LOGOS}
+            speed={70}
+            direction="left"
+            logoHeight={28}
+            gap={48}
+            scaleOnHover
+            draggable
+            fadeOut={false}
+            ariaLabel={t.marqueeAria}
+          />
 
-          <VelocityMarquee baseVelocity={-1.8} copies={4}>
-            {MARQUEE_ROW_2.map((item, idx) => (
-              <span
-                key={`${item.slug}-r2-${idx}`}
-                className="mr-14 inline-flex items-center gap-3 whitespace-nowrap text-sm font-medium text-silver-muted transition-transform duration-300 hover:scale-110 hover:text-silver"
-              >
-                <img
-                  src={`/icons/tech/${item.slug}.svg`}
-                  alt=""
-                  className="h-[28px] w-[28px] object-contain"
-                  loading="lazy"
-                  decoding="async"
-                />
-                {item.title}
-              </span>
-            ))}
-          </VelocityMarquee>
+          <LogoLoop
+            logos={ROW_2_LOGOS}
+            speed={70}
+            direction="right"
+            logoHeight={28}
+            gap={48}
+            scaleOnHover
+            draggable
+            fadeOut={false}
+            ariaLabel={t.marqueeAria}
+          />
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">
