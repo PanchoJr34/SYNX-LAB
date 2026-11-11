@@ -4,7 +4,6 @@ import { COPY } from '../../content/synx'
 import { useAppSettings } from '../../context/AppSettings'
 import SpotlightCard from '../reactbits/SpotlightCard'
 import IPhoneAppDemo from '../reactbits/IPhoneAppDemo'
-import AiWorkflowSimulation from '../reactbits/AiWorkflowSimulation'
 import CloudInteractiveConsole from '../reactbits/CloudInteractiveConsole'
 import { cn } from '../../lib/cn'
 
@@ -26,12 +25,12 @@ function renderSplitHeading(text) {
 }
 
 const BENTO_LAYOUT = [
-  { span: 'lg:col-span-4', minHeight: 'min-h-[420px]' },
-  { span: 'lg:col-span-2', minHeight: 'min-h-[420px]' },
-  { span: 'lg:col-span-2', minHeight: 'min-h-[400px]' },
-  { span: 'lg:col-span-4', minHeight: 'min-h-[400px]' },
-  { span: 'lg:col-span-3', minHeight: 'min-h-[440px]' },
-  { span: 'lg:col-span-3', minHeight: 'min-h-[440px]' },
+  { span: 'lg:col-span-3', minHeight: 'min-h-[460px]' },
+  { span: 'lg:col-span-3', minHeight: 'min-h-[460px]' },
+  { span: 'lg:col-span-3', minHeight: 'min-h-[460px]' },
+  { span: 'lg:col-span-3', minHeight: 'min-h-[460px]' },
+  { span: 'lg:col-span-3', minHeight: 'min-h-[460px]' },
+  { span: 'lg:col-span-3', minHeight: 'min-h-[460px]' },
 ]
 
 /**
@@ -103,12 +102,75 @@ function MediaPreviewContainer({
   )
 }
 
-/* 1. Preview visual para Sistemas Empresariales (ERP / CRM): Video en aspect ratio original 1500x450 (10:3) */
+/* 1. Preview visual para Sistemas Empresariales (ERP / CRM): Video en producción + Vista de panel */
 function ErpPreviewVisual() {
+  const [activeTab, setActiveTab] = useState('video')
+
   return (
-    <div className="relative aspect-[10/3] w-full overflow-hidden rounded-xl border hairline bg-black shadow-inner flex items-center justify-center">
+    <div className="space-y-2.5">
+      {/* Selector de vista: el video siempre presente por defecto */}
+      <div className="flex items-center justify-between">
+        <div className="inline-flex items-center gap-1 bg-obsidian/90 p-0.5 rounded-lg border hairline">
+          <button
+            type="button"
+            onClick={() => setActiveTab('video')}
+            className={cn(
+              'px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer',
+              activeTab === 'video'
+                ? 'bg-surface text-silver border hairline shadow-sm font-semibold'
+                : 'text-silver-muted hover:text-silver'
+            )}
+          >
+            Video del sistema
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('panel')}
+            className={cn(
+              'px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer',
+              activeTab === 'panel'
+                ? 'bg-surface text-silver border hairline shadow-sm font-semibold'
+                : 'text-silver-muted hover:text-silver'
+            )}
+          >
+            Captura del panel
+          </button>
+        </div>
+      </div>
+
+      {/* Contenido: Video nativo o imagen del panel con altura cómoda y sin recorte */}
+      {activeTab === 'video' ? (
+        <div className="relative aspect-[16/9] sm:aspect-[16/8] min-h-[220px] sm:min-h-[250px] w-full overflow-hidden rounded-xl border hairline bg-black shadow-inner flex items-center justify-center">
+          <video
+            src="/videos/sistemas.webm"
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="h-full w-full object-contain"
+          />
+        </div>
+      ) : (
+        <div className="relative aspect-[16/9] sm:aspect-[16/8] min-h-[220px] sm:min-h-[250px] w-full overflow-hidden rounded-xl border hairline bg-obsidian shadow-lg flex items-center justify-center">
+          <img
+            src="/images/projects/panel-operaciones-erp.jpg"
+            alt="Panel de control de operaciones integradas ERP"
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-center"
+          />
+        </div>
+      )}
+    </div>
+  )
+}
+
+/* 2. Preview visual para IA, Agentes y Automatización: Video de WhatsApp y bots bien visible y sin recorte */
+function AiAgentsPreviewVisual() {
+  return (
+    <div className="relative aspect-[16/9] sm:aspect-[16/8] min-h-[220px] sm:min-h-[250px] w-full overflow-hidden rounded-xl border hairline bg-black shadow-inner flex items-center justify-center">
       <video
-        src="/videos/sistemas.webm"
+        src="/videos/bots-whatsapp.mp4"
         autoPlay
         loop
         muted
@@ -117,11 +179,6 @@ function ErpPreviewVisual() {
       />
     </div>
   )
-}
-
-/* 2. Preview visual para IA, Agentes y Automatización: Simulación interactiva en vivo */
-function AiAgentsPreviewVisual() {
-  return <AiWorkflowSimulation />
 }
 
 /* 3. Preview visual para Plataformas Industriales y Cumplimiento NOM */
