@@ -1,6 +1,6 @@
 {
   "name": "nexocore-functions",
-  "description": "Cloud Functions for the NexoCore visit counter",
+  "description": "Cloud Functions for the SYNX LAB visit counter",
   "main": "index.js",
   "engines": { "node": "20" },
   "dependencies": {

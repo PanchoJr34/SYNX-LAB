@@ -29,7 +29,7 @@ export default function ScrollToTop() {
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           onClick={(e) => navigateToHash('#top')(e)}
-          className="fixed bottom-24 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-slate-900 text-white shadow-md dark:bg-white dark:text-slate-900 sm:bottom-20 sm:right-6"
+          className="fixed bottom-24 right-5 z-40 flex h-11 w-11 items-center justify-center glass rounded-full border hairline text-champagne shadow-lg shadow-black/40 hover:text-white sm:bottom-20 sm:right-6"
           aria-label="Volver arriba"
         >
           <ArrowUp size={20} />

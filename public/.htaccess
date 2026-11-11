@@ -1,4 +1,4 @@
-# NexoCore — Apache config for traditional hosting (Neubox)
+# SYNX LAB — Apache config for traditional hosting (Neubox)
 
 # Force HTTPS
 <IfModule mod_rewrite.c>

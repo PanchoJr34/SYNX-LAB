@@ -1,84 +1,65 @@
-import { useRef, useState } from 'react'
-import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion'
-import { ArrowRight, Check, User, Mail, MessageSquare, CheckCircle2, Clock, ShieldCheck, MapPin } from 'lucide-react'
+import { useId, useRef, useState, useEffect } from 'react'
+import {
+  motion,
+  AnimatePresence,
+  useMotionValue,
+  useSpring,
+  useReducedMotion,
+} from 'framer-motion'
+import {
+  ArrowRight,
+  Check,
+  User,
+  Mail,
+  MessageSquare,
+  CheckCircle2,
+  Clock,
+  ShieldCheck,
+  MapPin,
+} from 'lucide-react'
+import { COPY } from '../content/synx'
 import { useAppSettings } from '../context/AppSettings'
 import { Link } from '../router'
-import NexoLogo from './NexoLogo'
 import { PRIMARY_WHATSAPP, WHATSAPP_NUMBERS } from '../whatsapp'
+import ElectricBorder from './reactbits/ElectricBorder'
+import MicroSlats from './reactbits/MicroSlats'
+import SynxLogo from './brand/SynxLogo'
+import { cn } from '../lib/cn'
 
 const BUDGETS = ['$5K – 15K', '$15K – 50K', '$50K – 150K', '$150K+']
+const TRUST_ICONS = [Clock, ShieldCheck, MapPin]
 
-const PROJECT_TYPES = {
-  es: ['Desarrollo ERP', 'App Móvil', 'IoT Industrial', 'Infraestructura Cloud', '3D y Unity', 'Videojuegos (Roblox)', 'Invitaciones Digitales'],
-  en: ['ERP Development', 'Mobile App', 'Industrial IoT', 'Cloud Infrastructure', '3D & Unity', 'Game Development (Roblox)', 'Digital Invitations'],
+function renderSplitHeading(text) {
+  const words = (text || '').trim().split(/\s+/)
+  if (words.length <= 2) {
+    return <span className="text-synx-metallic">{text}</span>
+  }
+  const splitIndex = Math.floor(words.length / 2)
+  const firstHalf = words.slice(0, splitIndex).join(' ')
+  const secondHalf = words.slice(splitIndex).join(' ')
+
+  return (
+    <>
+      <span>{firstHalf} </span>
+      <span className="text-synx-metallic">{secondHalf}</span>
+    </>
+  )
 }
 
-const COPY = {
-  es: {
-    eyebrow: 'Hablemos',
-    heading: 'Hablemos de tu Proyecto',
-    subheading: 'Diseñemos la Solución Correcta.',
-    description: 'Cuéntanos qué necesitas construir y te responderemos con un plan técnico claro.',
-    trust: [
-      { icon: Clock, text: 'Respuesta en menos de 24 horas' },
-      { icon: ShieldCheck, text: 'NDA disponible antes de compartir detalles' },
-      { icon: MapPin, text: 'Morelos presencial · Remoto en todo México' },
-    ],
-    directLabel: 'O escríbenos directo a',
-    name: 'Nombre completo',
-    email: 'Correo de empresa',
-    budgetLabel: 'Rango de Presupuesto',
-    typeLabel: 'Tipo de Proyecto',
-    message: 'Cuéntanos qué necesitas construir',
-    terms: 'Acepto los',
-    termsLink: 'Términos y Condiciones',
-    and: 'y el',
-    privacyLink: 'Aviso de Privacidad',
-    send: 'Enviar por WhatsApp',
-    sent: '¡Listo! Se abrió WhatsApp',
-    subject: 'Consulta de proyecto',
-    newContact: 'Nuevo contacto',
-  },
-  en: {
-    eyebrow: "Let's Talk",
-    heading: "Let's Talk About Your Project",
-    subheading: "Let's Engineer the Right Solution.",
-    description: "Tell us what you need to build and we'll get back to you with a clear technical plan.",
-    trust: [
-      { icon: Clock, text: 'Response within 24 hours' },
-      { icon: ShieldCheck, text: 'NDA available before sharing details' },
-      { icon: MapPin, text: 'On-site in Morelos · Remote across Mexico' },
-    ],
-    directLabel: 'Or reach us directly at',
-    name: 'Full Name',
-    email: 'Company Email',
-    budgetLabel: 'Budget Range',
-    typeLabel: 'Project Type',
-    message: 'Tell us what you need to build',
-    terms: 'I agree to the',
-    termsLink: 'Terms and Conditions',
-    and: 'and the',
-    privacyLink: 'Privacy Notice',
-    send: 'Send via WhatsApp',
-    sent: "Done! We've opened WhatsApp",
-    subject: 'Project inquiry',
-    newContact: 'New contact',
-  },
-}
-
-function MagneticSubmit({ children, sent, disabled }) {
+function MagneticSubmit({ children, sent, disabled, shouldReduceMotion }) {
   const ref = useRef(null)
   const x = useMotionValue(0)
   const y = useMotionValue(0)
-  const springX = useSpring(x, { stiffness: 200, damping: 15 })
-  const springY = useSpring(y, { stiffness: 200, damping: 15 })
+  const springX = useSpring(x, { stiffness: 200, damping: 18 })
+  const springY = useSpring(y, { stiffness: 200, damping: 18 })
 
   const handleMouseMove = (e) => {
-    if (disabled) return
+    if (disabled || shouldReduceMotion) return
     const rect = ref.current.getBoundingClientRect()
-    x.set(((e.clientX - rect.left) / rect.width - 0.5) * 24)
-    y.set(((e.clientY - rect.top) / rect.height - 0.5) * 16)
+    x.set(((e.clientX - rect.left) / rect.width - 0.5) * 16)
+    y.set(((e.clientY - rect.top) / rect.height - 0.5) * 10)
   }
+
   const reset = () => {
     x.set(0)
     y.set(0)
@@ -91,43 +72,66 @@ function MagneticSubmit({ children, sent, disabled }) {
       disabled={disabled}
       onMouseMove={handleMouseMove}
       onMouseLeave={reset}
-      style={{ x: springX, y: springY }}
-      animate={{ scale: sent ? 1.03 : 1 }}
-      whileTap={disabled ? undefined : { scale: 0.97 }}
-      className={`group inline-flex w-full items-center justify-center gap-2 rounded-full px-8 py-4 text-sm font-semibold shadow-sm transition-[box-shadow,background,transform] duration-300 ${
+      style={{
+        x: shouldReduceMotion ? 0 : springX,
+        y: shouldReduceMotion ? 0 : springY,
+      }}
+      animate={{ scale: sent && !shouldReduceMotion ? 1.02 : 1 }}
+      whileTap={disabled || shouldReduceMotion ? undefined : { scale: 0.96 }}
+      className={cn(
+        'group inline-flex w-full items-center justify-center gap-2 rounded-full px-8 py-4 text-sm font-semibold transition-[opacity,transform,box-shadow] duration-200',
         disabled
-          ? 'cursor-not-allowed bg-white/5 text-slate-500'
+          ? 'cursor-not-allowed border hairline bg-surface/60 text-silver-muted opacity-60'
           : sent
-            ? 'bg-emerald-500 text-white'
-            : 'bg-cyan-500 text-slate-950 hover:bg-cyan-400'
-      }`}
+            ? 'bg-emerald-500 text-obsidian shadow-lg shadow-emerald-500/20'
+            : 'bg-synx-champagne text-obsidian shadow-lg shadow-champagne/15 hover:opacity-95'
+      )}
     >
       {children}
     </motion.button>
   )
 }
 
-function Field({ icon: Icon, ...props }) {
+function Field({ id, label, icon: Icon, ...props }) {
   return (
     <div className="relative">
-      <Icon size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+      <label htmlFor={id} className="sr-only">
+        {label}
+      </label>
+      <Icon
+        size={16}
+        aria-hidden="true"
+        className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-silver-muted"
+      />
       <input
+        id={id}
+        aria-label={label}
         {...props}
-        className="w-full rounded-xl border border-white/10 bg-black/30 py-3 pl-11 pr-4 text-sm text-white outline-none transition-all placeholder:text-slate-500 focus:border-cyan-400/50 focus:shadow-[0_0_0_3px_rgba(0,229,255,0.1)]"
+        className="w-full rounded-xl border hairline bg-surface/80 py-3 pl-11 pr-4 text-sm text-silver outline-none transition-colors duration-200 placeholder:text-silver-muted/70 focus:border-champagne/60"
       />
     </div>
   )
 }
 
-export default function CallToAction() {
+export function CallToAction() {
   const { language } = useAppSettings()
-  const t = COPY[language]
-  const types = PROJECT_TYPES[language]
+  const t = (COPY[language] || COPY.es).cta
+  const types = t.projectTypes || []
+  const shouldReduceMotion = useReducedMotion()
+  const formId = useId()
+
   const [form, setForm] = useState({ name: '', email: '', message: '', company: '' })
   const [budget, setBudget] = useState(1)
   const [selectedTypes, setSelectedTypes] = useState([])
   const [agreed, setAgreed] = useState(false)
   const [sent, setSent] = useState(false)
+  const sentTimerRef = useRef(null)
+
+  useEffect(() => {
+    return () => {
+      if (sentTimerRef.current) clearTimeout(sentTimerRef.current)
+    }
+  }, [])
 
   const handleChange = (field) => (e) =>
     setForm((f) => ({ ...f, [field]: e.target.value }))
@@ -142,7 +146,7 @@ export default function CallToAction() {
   const handleSubmit = (e) => {
     e.preventDefault()
     if (!agreed) return
-    if (form.company) return // honeypot: bots fill hidden fields, humans never see them
+    if (form.company) return
 
     const message = [
       `${t.subject}: ${sanitize(form.name) || t.newContact}`,
@@ -153,229 +157,324 @@ export default function CallToAction() {
       sanitize(form.message),
     ].join('\n')
 
-    window.open(`${PRIMARY_WHATSAPP.href}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
+    window.open(
+      `${PRIMARY_WHATSAPP.href}?text=${encodeURIComponent(message)}`,
+      '_blank',
+      'noopener,noreferrer'
+    )
     setSent(true)
-    setTimeout(() => setSent(false), 4000)
+    if (sentTimerRef.current) clearTimeout(sentTimerRef.current)
+    sentTimerRef.current = setTimeout(() => setSent(false), 4000)
   }
 
   return (
-    <section id="contact" className="mx-auto max-w-6xl px-6 py-24">
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="mx-auto max-w-6xl px-6 py-24 sm:py-32"
+    >
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.6 }}
-        className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#040816] shadow-2xl"
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
       >
-
-        <div className="relative grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="flex flex-col justify-between border-b border-white/10 p-8 sm:p-12 lg:border-b-0 lg:border-r">
-            <div>
-              <div className="mb-8 flex items-center gap-4">
-                <NexoLogo size={40} className="text-white" />
-                <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-cyan-400">
-                  {t.eyebrow}
-                </span>
-              </div>
-              <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">{t.heading}</h2>
-              <p className="mt-3 text-lg font-medium text-cyan-300">{t.subheading}</p>
-              <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">{t.description}</p>
-
-              <ul className="mt-10 space-y-5">
-                {t.trust.map((item) => {
-                  const Icon = item.icon
-                  return (
-                    <li key={item.text} className="flex items-center gap-4">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/5 shadow-inner">
-                        <Icon size={16} className="text-cyan-400" />
-                      </span>
-                      <span className="text-sm font-medium text-slate-300">{item.text}</span>
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
-
-            <div className="mt-12 border-t border-white/10 pt-8">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">{t.directLabel}</p>
-              <div className="mt-2 flex flex-col gap-1">
-                {WHATSAPP_NUMBERS.map((num) => (
-                  <a
-                    key={num.href}
-                    href={num.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block font-mono text-base text-cyan-400 transition-colors hover:text-cyan-300"
-                  >
-                    {num.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Right: form */}
-          <div className="p-8 sm:p-12">
-            <motion.form 
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              variants={{
-                hidden: { opacity: 0 },
-                visible: {
-                  opacity: 1,
-                  transition: { staggerChildren: 0.1 },
-                },
-              }}
-              onSubmit={handleSubmit}
-              className="grid gap-5"
+        <ElectricBorder
+          color="#A855F7"
+          chaos={0.8}
+          thickness={1.5}
+          borderRadius={32}
+          className="rounded-[2rem]"
+        >
+          <div className="relative overflow-hidden rounded-[2rem]">
+            {/* WebGL Signal Background */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-40"
             >
-              <input
-                type="text"
-                name="company"
-                value={form.company}
-                onChange={handleChange('company')}
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden="true"
-                className="absolute left-[-9999px] h-0 w-0 opacity-0"
-              />
+              <MicroSlats preset="signal" />
+            </div>
 
-              <motion.div variants={{ hidden: { opacity: 0, x: 20 }, visible: { opacity: 1, x: 0 } }} className="grid gap-4 sm:grid-cols-2">
-                <Field
-                  icon={User}
-                  required
-                  type="text"
-                  placeholder={t.name}
-                  value={form.name}
-                  onChange={handleChange('name')}
-                />
-                <Field
-                  icon={Mail}
-                  required
-                  type="email"
-                  placeholder={t.email}
-                  value={form.email}
-                  onChange={handleChange('email')}
-                />
-              </motion.div>
+            {/* Dark Obsidian Veil for AA Readability */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-obsidian/80 backdrop-blur-[2px]"
+            />
 
-              {/* Budget — segmented pill picker */}
-              <motion.div variants={{ hidden: { opacity: 0, x: 20 }, visible: { opacity: 1, x: 0 } }}>
-                <p className="mb-2.5 text-[10px] font-medium uppercase tracking-widest text-slate-500">
-                  {t.budgetLabel}
-                </p>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  {BUDGETS.map((label, i) => (
-                    <button
-                      key={label}
-                      type="button"
-                      onClick={() => setBudget(i)}
-                      className={`rounded-xl border px-3 py-2.5 text-center text-xs font-semibold transition-all duration-200 ${
-                        i === budget
-                          ? 'border-cyan-400/60 bg-cyan-400/10 text-cyan-300 shadow-[0_0_16px_0_rgba(0,229,255,0.2)]'
-                          : 'border-white/10 bg-white/5 text-slate-400 hover:border-white/20 hover:text-slate-200'
-                      }`}
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr]">
+              {/* Left Column */}
+              <div className="flex flex-col justify-between border-b hairline p-7 sm:p-12 lg:border-b-0 lg:border-r">
+                <div>
+                  <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+                    <SynxLogo size={32} />
+                    <span className="font-mono text-xs uppercase tracking-[0.25em] text-champagne">
+                      {t.eyebrow}
+                    </span>
+                  </div>
+
+                  <h2
+                    id="contact-heading"
+                    className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-silver [text-wrap:balance]"
+                  >
+                    {renderSplitHeading(t.heading)}
+                  </h2>
+
+                  <p className="mt-3 font-display text-base sm:text-lg font-medium text-champagne [text-wrap:balance]">
+                    {t.subheading}
+                  </p>
+
+                  <p className="mt-4 text-sm sm:text-base leading-relaxed text-silver-muted max-w-2xl [text-wrap:pretty]">
+                    {t.description}
+                  </p>
+
+                  <ul className="mt-9 space-y-4">
+                    {t.trust.map((itemText, idx) => {
+                      const Icon = TRUST_ICONS[idx] || ShieldCheck
+                      return (
+                        <li key={itemText} className="flex items-center gap-3.5">
+                          <span
+                            aria-hidden="true"
+                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border hairline bg-surface/80"
+                          >
+                            <Icon size={17} className="text-champagne" />
+                          </span>
+                          <span className="text-sm font-medium text-silver">
+                            {itemText}
+                          </span>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+
+                <div className="mt-10 border-t hairline pt-7">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver-muted">
+                    {t.directLabel}
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap gap-4">
+                    {WHATSAPP_NUMBERS.map((num) => (
+                      <a
+                        key={num.href}
+                        href={num.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full border hairline bg-surface/70 px-4 py-2 font-mono text-xs sm:text-sm text-champagne transition-colors duration-200 hover:border-champagne/50 hover:text-white"
+                      >
+                        {num.label}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: Form */}
+              <div className="p-7 sm:p-12">
+                <form onSubmit={handleSubmit} className="grid gap-5">
+                  {/* Honeypot */}
+                  <input
+                    type="text"
+                    name="company"
+                    value={form.company}
+                    onChange={handleChange('company')}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="absolute left-[-9999px] h-0 w-0 opacity-0 pointer-events-none"
+                  />
+
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <Field
+                      id={`${formId}-name`}
+                      label={t.name}
+                      icon={User}
+                      required
+                      type="text"
+                      name="name"
+                      autoComplete="name"
+                      placeholder={t.name}
+                      value={form.name}
+                      onChange={handleChange('name')}
+                    />
+                    <Field
+                      id={`${formId}-email`}
+                      label={t.email}
+                      icon={Mail}
+                      required
+                      type="email"
+                      name="email"
+                      autoComplete="email"
+                      placeholder={t.email}
+                      value={form.email}
+                      onChange={handleChange('email')}
+                    />
+                  </div>
+
+                  {/* Budget Picker */}
+                  <fieldset className="border-0 p-0 m-0">
+                    <legend className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-silver-muted">
+                      {t.budgetLabel}
+                    </legend>
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                      {BUDGETS.map((label, i) => {
+                        const isSelected = i === budget
+                        return (
+                          <button
+                            key={label}
+                            type="button"
+                            aria-pressed={isSelected}
+                            onClick={() => setBudget(i)}
+                            className={cn(
+                              'rounded-full border px-3 py-2.5 text-center font-mono text-xs font-medium tabular-nums transition-colors duration-200 active:scale-[0.96]',
+                              isSelected
+                                ? 'border-champagne/60 bg-champagne/10 text-champagne'
+                                : 'hairline bg-surface/80 text-silver-muted hover:text-silver'
+                            )}
+                          >
+                            {label}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </fieldset>
+
+                  {/* Project Types Picker */}
+                  <fieldset className="border-0 p-0 m-0">
+                    <legend className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-silver-muted">
+                      {t.typeLabel}
+                    </legend>
+                    <div className="flex flex-wrap gap-2">
+                      {types.map((type) => {
+                        const selected = selectedTypes.includes(type)
+                        return (
+                          <button
+                            key={type}
+                            type="button"
+                            aria-pressed={selected}
+                            onClick={() => toggleType(type)}
+                            className={cn(
+                              'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium text-left transition-colors duration-200 active:scale-[0.96]',
+                              selected
+                                ? 'border-champagne/60 bg-champagne/10 text-champagne'
+                                : 'hairline bg-surface/80 text-silver-muted hover:text-silver'
+                            )}
+                          >
+                            {selected && (
+                              <Check
+                                size={12}
+                                aria-hidden="true"
+                                className="shrink-0 text-champagne"
+                              />
+                            )}
+                            <span>{type}</span>
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </fieldset>
+
+                  {/* Message Textarea */}
+                  <div className="relative">
+                    <label htmlFor={`${formId}-message`} className="sr-only">
+                      {t.message}
+                    </label>
+                    <MessageSquare
+                      size={16}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-4 top-4 text-silver-muted"
+                    />
+                    <textarea
+                      id={`${formId}-message`}
+                      aria-label={t.message}
+                      name="message"
+                      required
+                      rows={4}
+                      placeholder={t.message}
+                      value={form.message}
+                      onChange={handleChange('message')}
+                      className="w-full resize-none rounded-xl border hairline bg-surface/80 py-3 pl-11 pr-4 text-sm text-silver outline-none transition-colors duration-200 placeholder:text-silver-muted/70 focus:border-champagne/60"
+                    />
+                  </div>
+
+                  {/* Terms Checkbox */}
+                  <label
+                    htmlFor={`${formId}-terms`}
+                    className="flex items-start gap-3 text-xs text-silver-muted cursor-pointer select-none"
+                  >
+                    <input
+                      id={`${formId}-terms`}
+                      required
+                      type="checkbox"
+                      checked={agreed}
+                      onChange={(e) => setAgreed(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 shrink-0 rounded border hairline bg-surface/80 accent-champagne"
+                    />
+                    <span className="leading-relaxed">
+                      {t.terms}{' '}
+                      <Link
+                        to="/terminos"
+                        className="text-champagne underline underline-offset-2 hover:text-white"
+                      >
+                        {t.termsLink}
+                      </Link>{' '}
+                      {t.and}{' '}
+                      <Link
+                        to="/privacidad"
+                        className="text-champagne underline underline-offset-2 hover:text-white"
+                      >
+                        {t.privacyLink}
+                      </Link>
+                      .
+                    </span>
+                  </label>
+
+                  {/* Submit Button */}
+                  <div>
+                    <MagneticSubmit
+                      sent={sent}
+                      disabled={!agreed}
+                      shouldReduceMotion={shouldReduceMotion}
                     >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-              </motion.div>
-
-              {/* Project type — interactive glass badges */}
-              <motion.div variants={{ hidden: { opacity: 0, x: 20 }, visible: { opacity: 1, x: 0 } }}>
-                <p className="mb-2.5 text-[10px] font-medium uppercase tracking-widest text-slate-500">
-                  {t.typeLabel}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {types.map((type) => {
-                    const selected = selectedTypes.includes(type)
-                    return (
-                      <button
-                        key={type}
-                        type="button"
-                        onClick={() => toggleType(type)}
-                        className={`flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium backdrop-blur-md transition-all duration-200 ${
-                          selected
-                            ? 'border-cyan-400/60 bg-cyan-400/10 text-cyan-300 shadow-[0_0_16px_0_rgba(0,229,255,0.2)]'
-                            : 'border-white/10 bg-white/5 text-slate-400 hover:border-white/20 hover:text-slate-200'
-                        }`}
-                      >
-                        {selected && <Check size={12} />}
-                        {type}
-                      </button>
-                    )
-                  })}
-                </div>
-              </motion.div>
-
-              <motion.div variants={{ hidden: { opacity: 0, x: 20 }, visible: { opacity: 1, x: 0 } }} className="relative">
-                <MessageSquare size={16} className="pointer-events-none absolute left-4 top-4 text-slate-500" />
-                <textarea
-                  required
-                  rows={4}
-                  placeholder={t.message}
-                  value={form.message}
-                  onChange={handleChange('message')}
-                  className="w-full resize-none rounded-xl border border-white/10 bg-black/30 py-3 pl-11 pr-4 text-sm text-white outline-none transition-all placeholder:text-slate-500 focus:border-cyan-400/50 focus:shadow-[0_0_0_3px_rgba(0,229,255,0.1)]"
-                />
-              </motion.div>
-
-              <motion.label variants={{ hidden: { opacity: 0, x: 20 }, visible: { opacity: 1, x: 0 } }} className="flex items-start gap-2.5 text-xs text-slate-400">
-                <input
-                  required
-                  type="checkbox"
-                  checked={agreed}
-                  onChange={(e) => setAgreed(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 shrink-0 rounded border-white/20 bg-black/30 accent-cyan-400"
-                />
-                <span>
-                  {t.terms}{' '}
-                  <Link to="/terminos" className="text-cyan-300 underline underline-offset-2 hover:text-cyan-200">
-                    {t.termsLink}
-                  </Link>{' '}
-                  {t.and}{' '}
-                  <Link to="/privacidad" className="text-cyan-300 underline underline-offset-2 hover:text-cyan-200">
-                    {t.privacyLink}
-                  </Link>
-                  .
-                </span>
-              </motion.label>
-
-              <motion.div variants={{ hidden: { opacity: 0, x: 20 }, visible: { opacity: 1, x: 0 } }}>
-                <MagneticSubmit sent={sent} disabled={!agreed}>
-                  <AnimatePresence mode="wait" initial={false}>
-                    {sent ? (
-                      <motion.span
-                        key="sent"
-                        initial={{ opacity: 0, y: 4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -4 }}
-                        className="flex items-center gap-2"
-                      >
-                        <CheckCircle2 size={16} />
-                        {t.sent}
-                      </motion.span>
-                    ) : (
-                      <motion.span
-                        key="idle"
-                        initial={{ opacity: 0, y: 4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -4 }}
-                        className="flex items-center gap-2"
-                      >
-                        {t.send}
-                        <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
-                      </motion.span>
-                    )}
-                  </AnimatePresence>
-                </MagneticSubmit>
-              </motion.div>
-            </motion.form>
+                      <AnimatePresence mode="wait" initial={false}>
+                        {sent ? (
+                          <motion.span
+                            key="sent"
+                            initial={shouldReduceMotion ? false : { opacity: 0, y: 4 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4 }}
+                            transition={{ duration: 0.2 }}
+                            className="inline-flex items-center gap-2"
+                          >
+                            <CheckCircle2 size={16} aria-hidden="true" />
+                            <span>{t.sent}</span>
+                          </motion.span>
+                        ) : (
+                          <motion.span
+                            key="idle"
+                            initial={shouldReduceMotion ? false : { opacity: 0, y: 4 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4 }}
+                            transition={{ duration: 0.2 }}
+                            className="inline-flex items-center gap-2"
+                          >
+                            <span>{t.send}</span>
+                            <ArrowRight
+                              size={16}
+                              aria-hidden="true"
+                              className="transition-transform duration-200 group-hover:translate-x-1"
+                            />
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
+                    </MagneticSubmit>
+                  </div>
+                </form>
+              </div>
+            </div>
           </div>
-        </div>
+        </ElectricBorder>
       </motion.div>
     </section>
   )
 }
+
+export default CallToAction

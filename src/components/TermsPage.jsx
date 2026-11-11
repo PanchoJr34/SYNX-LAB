@@ -8,11 +8,11 @@ const COPY = {
     sections: [
       {
         h: '1. Aceptación de los Términos',
-        p: 'Al acceder o usar el sitio web de NexoCore ("el Sitio") y sus servicios, aceptas quedar sujeto a estos Términos y Condiciones. Si no estás de acuerdo, te pedimos no utilizar el Sitio ni contratar nuestros servicios.',
+        p: 'Al acceder o usar el sitio web de SYNX LAB ("el Sitio") y sus servicios, aceptas quedar sujeto a estos Términos y Condiciones. Si no estás de acuerdo, te pedimos no utilizar el Sitio ni contratar nuestros servicios.',
       },
       {
         h: '2. Descripción del Servicio',
-        p: 'NexoCore es una firma de ingeniería de software con sede en Morelos, México, que ofrece desarrollo de software a la medida, infraestructura en la nube, automatización industrial, mentoría académica y servicios presenciales de instalación de TI y seguridad (cámaras, redes y cómputo) exclusivamente dentro del estado de Morelos. La disponibilidad de un servicio específico puede variar según el alcance del proyecto y la ubicación del cliente.',
+        p: 'SYNX LAB es una firma de ingeniería de software con sede en Morelos, México, que ofrece desarrollo de software a la medida, infraestructura en la nube, automatización industrial, mentoría académica y servicios presenciales de instalación de TI y seguridad (cámaras, redes y cómputo) exclusivamente dentro del estado de Morelos. La disponibilidad de un servicio específico puede variar según el alcance del proyecto y la ubicación del cliente.',
       },
       {
         h: '3. Cotizaciones y Contratación',
@@ -20,7 +20,7 @@ const COPY = {
       },
       {
         h: '4. Propiedad Intelectual',
-        p: 'El contenido del Sitio (marca, logotipo, textos, gráficos y código de la interfaz) es propiedad de NexoCore y está protegido por las leyes de propiedad intelectual aplicables en México. La propiedad intelectual del software desarrollado para un cliente específico se transfiere conforme a lo estipulado en el contrato de servicios correspondiente.',
+        p: 'El contenido del Sitio (marca, logotipo, textos, gráficos y código de la interfaz) es propiedad de SYNX LAB y está protegido por las leyes de propiedad intelectual aplicables en México. La propiedad intelectual del software desarrollado para un cliente específico se transfiere conforme a lo estipulado en el contrato de servicios correspondiente.',
       },
       {
         h: '5. Servicios Presenciales en Morelos',
@@ -28,7 +28,7 @@ const COPY = {
       },
       {
         h: '6. Limitación de Responsabilidad',
-        p: 'NexoCore no será responsable por daños indirectos, incidentales o consecuentes derivados del uso del Sitio. Nuestra responsabilidad por cualquier proyecto contratado se limita a lo expresamente pactado en el contrato de servicios correspondiente.',
+        p: 'SYNX LAB no será responsable por daños indirectos, incidentales o consecuentes derivados del uso del Sitio. Nuestra responsabilidad por cualquier proyecto contratado se limita a lo expresamente pactado en el contrato de servicios correspondiente.',
       },
       {
         h: '7. Modificaciones',
@@ -46,11 +46,11 @@ const COPY = {
     sections: [
       {
         h: '1. Acceptance of Terms',
-        p: 'By accessing or using the NexoCore website ("the Site") and its services, you agree to be bound by these Terms and Conditions. If you do not agree, please do not use the Site or engage our services.',
+        p: 'By accessing or using the SYNX LAB website ("the Site") and its services, you agree to be bound by these Terms and Conditions. If you do not agree, please do not use the Site or engage our services.',
       },
       {
         h: '2. Service Description',
-        p: 'NexoCore is a software engineering firm based in Morelos, Mexico, offering custom software development, cloud infrastructure, industrial automation, academic mentorship, and on-site IT & security installation services (cameras, networking, and computers) exclusively within Morelos state. Availability of a specific service may vary based on project scope and client location.',
+        p: 'SYNX LAB is a software engineering firm based in Morelos, Mexico, offering custom software development, cloud infrastructure, industrial automation, academic mentorship, and on-site IT & security installation services (cameras, networking, and computers) exclusively within Morelos state. Availability of a specific service may vary based on project scope and client location.',
       },
       {
         h: '3. Quotes and Engagement',
@@ -58,7 +58,7 @@ const COPY = {
       },
       {
         h: '4. Intellectual Property',
-        p: "The Site's content (brand, logo, copy, graphics, and interface code) is owned by NexoCore and protected under applicable Mexican intellectual property law. Intellectual property of software developed for a specific client transfers as stipulated in the corresponding services contract.",
+        p: "The Site's content (brand, logo, copy, graphics, and interface code) is owned by SYNX LAB and protected under applicable Mexican intellectual property law. Intellectual property of software developed for a specific client transfers as stipulated in the corresponding services contract.",
       },
       {
         h: '5. On-Site Services in Morelos',
@@ -66,7 +66,7 @@ const COPY = {
       },
       {
         h: '6. Limitation of Liability',
-        p: 'NexoCore is not liable for indirect, incidental, or consequential damages arising from use of the Site. Our liability for any engaged project is limited to what is expressly agreed in the corresponding services contract.',
+        p: 'SYNX LAB is not liable for indirect, incidental, or consequential damages arising from use of the Site. Our liability for any engaged project is limited to what is expressly agreed in the corresponding services contract.',
       },
       {
         h: '7. Changes',

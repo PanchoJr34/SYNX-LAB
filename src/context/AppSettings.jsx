@@ -3,15 +3,14 @@ import { createContext, useContext, useEffect, useState } from 'react'
 const AppSettingsContext = createContext(null)
 
 export function AppSettingsProvider({ children }) {
-  const [isDarkMode, setIsDarkMode] = useState(false)
   const [language, setLanguage] = useState('es')
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', isDarkMode)
-  }, [isDarkMode])
+    document.documentElement.lang = language === 'es' ? 'es-MX' : 'en'
+  }, [language])
 
   return (
-    <AppSettingsContext.Provider value={{ isDarkMode, setIsDarkMode, language, setLanguage }}>
+    <AppSettingsContext.Provider value={{ language, setLanguage }}>
       {children}
     </AppSettingsContext.Provider>
   )

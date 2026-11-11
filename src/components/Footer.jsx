@@ -1,104 +1,106 @@
-import NexoLogo from './NexoLogo'
+import { MapPin, MessageCircle } from 'lucide-react'
+import SynxLogo from './brand/SynxLogo'
+import VisitCounter from './VisitCounter'
+import { COPY } from '../content/synx'
 import { useAppSettings } from '../context/AppSettings'
 import { Link, navigateToHash } from '../router'
 import { WHATSAPP_NUMBERS } from '../whatsapp'
-import VisitCounter from './VisitCounter'
-
-const COPY = {
-  es: {
-    tagline: 'Ingeniería de software B2B. Morelos, México.',
-    links: [
-      { label: 'Soluciones', href: '#services' },
-      { label: 'Industrias', href: '#industries' },
-      { label: 'Tecnología', href: '#technology' },
-      { label: 'Nosotros', href: '#about' },
-      { label: 'Contacto', href: '#contact' },
-    ],
-    legalLinks: [
-      { label: 'Términos y Condiciones', to: '/terminos' },
-      { label: 'Aviso de Privacidad', to: '/privacidad' },
-    ],
-    location: 'Morelos, México',
-  },
-  en: {
-    tagline: 'B2B software engineering. Morelos, Mexico.',
-    links: [
-      { label: 'Solutions', href: '#services' },
-      { label: 'Industries', href: '#industries' },
-      { label: 'Technology', href: '#technology' },
-      { label: 'About', href: '#about' },
-      { label: 'Contact', href: '#contact' },
-    ],
-    legalLinks: [
-      { label: 'Terms and Conditions', to: '/terminos' },
-      { label: 'Privacy Notice', to: '/privacidad' },
-    ],
-    location: 'Morelos, Mexico',
-  },
-}
 
 export default function Footer() {
   const { language } = useAppSettings()
-  const t = COPY[language]
+  const t = COPY[language] ?? COPY.es
+  const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="border-t border-slate-100 px-6 py-12 dark:border-white/5">
-      <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col items-center justify-between gap-6 sm:flex-row sm:items-start">
-          <div className="text-center sm:text-left">
-            <div className="flex items-center justify-center gap-2 sm:justify-start">
-              <NexoLogo size={26} />
-              <span className="text-base font-semibold text-slate-900 dark:text-white">
-                Nexo<span className="text-cyan-500 dark:text-[#00E5FF]">Core</span>
-              </span>
-            </div>
-            <p className="mt-2 max-w-xs text-sm text-slate-500 dark:text-slate-400">{t.tagline}</p>
-            <div className="mt-3 flex flex-col items-center gap-1 sm:items-start">
-              {WHATSAPP_NUMBERS.map((num) => (
-                <a
-                  key={num.href}
-                  href={num.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-slate-500 transition-colors hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400"
-                >
-                  {num.label}
-                </a>
-              ))}
+    <footer className="hairline relative border-t bg-obsidian text-silver">
+      <div
+        aria-hidden="true"
+        className="bg-synx-ribbon pointer-events-none absolute inset-x-0 -top-px h-px opacity-35"
+      />
+
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <a
+              href="#top"
+              onClick={navigateToHash('#top')}
+              className="inline-flex items-center rounded-md"
+            >
+              <SynxLogo size={34} />
+            </a>
+
+            <p className="mt-4 max-w-sm text-pretty text-sm leading-relaxed text-silver-muted">
+              {t.footer.tagline}
+            </p>
+
+            <div className="mt-6">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver-muted">
+                {t.whatsappLabel}
+              </p>
+              <div className="mt-2.5 flex flex-wrap items-center gap-2.5">
+                {WHATSAPP_NUMBERS.map((num) => (
+                  <a
+                    key={num.href}
+                    href={num.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hairline inline-flex items-center gap-2 rounded-full border bg-surface/60 px-3.5 py-1.5 text-xs font-medium text-silver-muted transition-colors duration-200 hover:border-champagne/40 hover:text-silver"
+                  >
+                    <MessageCircle size={13} aria-hidden="true" className="text-champagne" />
+                    <span>{num.label}</span>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 
-          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            {t.links.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={navigateToHash(link.href)}
-                  className="text-sm text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-                >
-                  {link.label}
-                </a>
-              </li>
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:col-span-7">
+            {t.footer.columns.map((column) => (
+              <div key={column.title}>
+                <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-champagne">
+                  {column.title}
+                </h2>
+                <ul className="mt-4 space-y-2.5">
+                  {column.links.map((link) => (
+                    <li key={`${column.title}-${link.label}`}>
+                      <a
+                        href={link.href}
+                        onClick={navigateToHash(link.href)}
+                        className="inline-block py-0.5 text-sm text-silver-muted transition-colors duration-200 hover:text-silver"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-slate-100 pt-6 text-xs text-slate-400 dark:border-white/5 dark:text-slate-500 sm:flex-row">
-          <span>Nexo<span className="text-cyan-500 dark:text-cyan-400">Core</span> © {new Date().getFullYear()}</span>
-          <div className="flex items-center gap-4">
-            {t.legalLinks.map((link) => (
+        <div className="hairline mt-12 flex flex-col items-center justify-between gap-4 border-t pt-8 text-xs text-silver-muted lg:flex-row">
+          <p className="text-center lg:text-left">
+            © {currentYear} SYNX LAB. {t.footer.rights}
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            {t.footer.legal.map((item) => (
               <Link
-                key={link.to}
-                to={link.to}
-                className="transition-colors hover:text-slate-900 dark:hover:text-white"
+                key={item.to}
+                to={item.to}
+                className="transition-colors duration-200 hover:text-silver"
               >
-                {link.label}
+                {item.label}
               </Link>
             ))}
           </div>
-          <div className="flex items-center gap-4">
+
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <VisitCounter />
-            <span>{t.location}</span>
+            <span className="inline-flex items-center gap-1.5 text-silver-muted">
+              <MapPin size={13} aria-hidden="true" className="text-champagne" />
+              <span>{t.footer.location}</span>
+            </span>
           </div>
         </div>
       </div>

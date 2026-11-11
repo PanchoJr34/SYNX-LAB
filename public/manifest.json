@@ -1,16 +1,16 @@
 {
-  "name": "NexoCore",
-  "short_name": "NexoCore",
+  "name": "SYNX LAB",
+  "short_name": "SYNX LAB",
   "description": "Ingeniería de software B2B en Morelos, México.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#00E5FF",
+  "background_color": "#07060E",
+  "theme_color": "#07060E",
   "icons": [
     {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
+      "src": "/brand/synx-isotype-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
     }
   ]
 }
