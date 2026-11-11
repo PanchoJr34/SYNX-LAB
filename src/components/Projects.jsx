@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ExternalLink, Code2, X } from 'lucide-react'
 import { useAppSettings } from '../context/AppSettings'
+import SpotlightCard from './reactbits/SpotlightCard'
 
 const PROJECTS = [
   {
@@ -166,13 +167,13 @@ function Lightbox({ src, alt, onClose }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onClick={onClose}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/90 p-4 sm:p-10"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-obsidian/90 p-4 backdrop-blur-md sm:p-10"
     >
       <button
         type="button"
         onClick={onClose}
         aria-label="Cerrar"
-        className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+        className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border hairline bg-surface/80 text-silver transition-colors hover:bg-surface-2 hover:text-champagne"
       >
         <X size={20} />
       </button>
@@ -182,7 +183,7 @@ function Lightbox({ src, alt, onClose }) {
         src={src}
         alt={alt}
         onClick={(e) => e.stopPropagation()}
-        className="max-h-full max-w-full rounded-lg object-contain shadow-2xl"
+        className="max-h-full max-w-full rounded-2xl border hairline object-contain shadow-2xl shadow-obsidian"
       />
     </motion.div>
   )
@@ -199,114 +200,120 @@ function ProjectCard({ project, t, lang }) {
       whileHover={{ y: -4 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.5 }}
-      className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition-colors duration-200 hover:border-cyan-500/40 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-cyan-400/30"
+      className="h-full"
     >
-      <button
-        type="button"
-        onClick={() => setLightboxOpen(true)}
-        aria-label={t.zoom}
-        className="relative block aspect-video w-full overflow-hidden bg-slate-100 dark:bg-slate-900"
-      >
-        <img
-          src={project.images[active]}
-          alt={`${lang === 'es' ? project.title : project.titleEn} — captura ${active + 1}`}
-          loading="lazy"
-          decoding="async"
-          width={1024}
-          height={576}
-          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-        />
-        <span className="absolute inset-0 flex items-center justify-center bg-slate-950/0 text-xs font-semibold text-white opacity-0 transition-all duration-200 group-hover:bg-slate-950/30 group-hover:opacity-100">
-          {t.zoom}
-        </span>
-      </button>
-
-      {project.images.length > 1 && (
-        <div className="flex gap-1.5 overflow-x-auto border-b border-slate-100 bg-slate-50 p-2 dark:border-white/5 dark:bg-black/20">
-          {project.images.map((src, i) => (
-            <button
-              key={src}
-              type="button"
-              onClick={() => setActive(i)}
-              aria-label={`${lang === 'es' ? 'Ver captura' : 'View screenshot'} ${i + 1}`}
-              aria-pressed={active === i}
-              className={`h-12 w-16 shrink-0 overflow-hidden rounded-md border-2 transition-colors ${
-                active === i ? 'border-cyan-500' : 'border-transparent opacity-60 hover:opacity-100'
-              }`}
-            >
-              <img src={src} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
-            </button>
-          ))}
-        </div>
-      )}
-
-      <div className="p-6 sm:p-8">
-        <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
-          {lang === 'es' ? project.title : project.titleEn}
-        </h3>
-        <p className="mt-1 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-500">
-          {lang === 'es' ? project.client : project.clientEn}
-        </p>
-
-        <div className="mt-5 space-y-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-500">{t.problem}</p>
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              {lang === 'es' ? project.problem : project.problemEn}
-            </p>
-          </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-500">{t.solution}</p>
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              {lang === 'es' ? project.solution : project.solutionEn}
-            </p>
-          </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">{t.impact}</p>
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              {lang === 'es' ? project.impact : project.impactEn}
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-6 flex flex-wrap gap-2 border-t border-slate-100 pt-5 dark:border-white/5">
-          {project.stack.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 dark:bg-white/5 dark:text-slate-300"
-            >
-              {tech}
+      <SpotlightCard className="flex h-full flex-col rounded-2xl border hairline bg-surface hover:border-champagne/40">
+        <div className="flex h-full flex-col">
+          <button
+            type="button"
+            onClick={() => setLightboxOpen(true)}
+            aria-label={t.zoom}
+            className="group/img relative block aspect-video w-full overflow-hidden bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+          >
+            <img
+              src={project.images[active]}
+              alt={`${lang === 'es' ? project.title : project.titleEn} — captura ${active + 1}`}
+              loading="lazy"
+              decoding="async"
+              width={1024}
+              height={576}
+              className="h-full w-full object-cover object-top transition-transform duration-500 group-hover/img:scale-105"
+            />
+            <span className="absolute inset-0 flex items-center justify-center bg-obsidian/50 font-mono text-xs font-semibold text-champagne opacity-0 backdrop-blur-[2px] transition-opacity duration-200 group-hover/img:opacity-100">
+              {t.zoom}
             </span>
-          ))}
-        </div>
+          </button>
 
-        {(project.demoUrl || project.repoUrl) && (
-          <div className="mt-5 flex flex-wrap gap-4 border-t border-slate-100 pt-5 dark:border-white/5">
-            {project.demoUrl && (
-              <a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-600 hover:text-cyan-700 dark:text-cyan-400 dark:hover:text-cyan-300"
-              >
-                <ExternalLink size={14} />
-                {t.demo}
-              </a>
-            )}
-            {project.repoUrl && (
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-              >
-                <Code2 size={14} />
-                {t.repo}
-              </a>
+          {project.images.length > 1 && (
+            <div className="flex gap-1.5 overflow-x-auto border-b hairline bg-surface-2/60 p-2">
+              {project.images.map((src, i) => (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={() => setActive(i)}
+                  aria-label={`${lang === 'es' ? 'Ver captura' : 'View screenshot'} ${i + 1}`}
+                  aria-pressed={active === i}
+                  className={`h-12 w-16 shrink-0 overflow-hidden rounded-md border transition-colors ${
+                    active === i
+                      ? 'border-champagne ring-1 ring-champagne/40'
+                      : 'border-transparent opacity-50 hover:opacity-100'
+                  }`}
+                >
+                  <img src={src} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div className="flex flex-1 flex-col p-6 sm:p-8">
+            <h3 className="font-display text-lg font-bold text-silver">
+              {lang === 'es' ? project.title : project.titleEn}
+            </h3>
+            <p className="mt-1 font-mono text-xs font-medium uppercase tracking-wider text-champagne-deep">
+              {lang === 'es' ? project.client : project.clientEn}
+            </p>
+
+            <div className="mt-5 flex-1 space-y-4">
+              <div>
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-silver-muted">{t.problem}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-silver-muted">
+                  {lang === 'es' ? project.problem : project.problemEn}
+                </p>
+              </div>
+              <div>
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-synx-glow">{t.solution}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-silver-muted">
+                  {lang === 'es' ? project.solution : project.solutionEn}
+                </p>
+              </div>
+              <div>
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-champagne">{t.impact}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-silver">
+                  {lang === 'es' ? project.impact : project.impactEn}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap gap-2 border-t hairline pt-5">
+              {project.stack.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-md border hairline bg-surface-2 px-2.5 py-1 font-mono text-xs font-medium text-silver-muted"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            {(project.demoUrl || project.repoUrl) && (
+              <div className="mt-5 flex flex-wrap gap-4 border-t hairline pt-5">
+                {project.demoUrl && (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-champagne transition-colors hover:text-champagne-deep"
+                  >
+                    <ExternalLink size={14} />
+                    {t.demo}
+                  </a>
+                )}
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-silver-muted transition-colors hover:text-silver"
+                  >
+                    <Code2 size={14} />
+                    {t.repo}
+                  </a>
+                )}
+              </div>
             )}
           </div>
-        )}
-      </div>
+        </div>
+      </SpotlightCard>
 
       {createPortal(
         <AnimatePresence>
@@ -337,10 +344,10 @@ export default function Projects() {
         transition={{ duration: 0.5 }}
         className="mb-14 max-w-2xl"
       >
-        <h2 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+        <h2 className="font-display text-3xl font-bold tracking-tight text-silver sm:text-4xl">
           {t.heading}
         </h2>
-        <p className="mt-3 text-slate-600 dark:text-slate-400">{t.subheading}</p>
+        <p className="mt-3 text-silver-muted">{t.subheading}</p>
       </motion.div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3">

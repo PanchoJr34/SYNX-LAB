@@ -112,10 +112,10 @@ export default function Pricing() {
         transition={{ duration: 0.6 }}
         className="mx-auto mb-16 max-w-2xl text-center"
       >
-        <h2 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+        <h2 className="font-display text-3xl font-bold tracking-tight text-silver sm:text-4xl">
           {t.heading}
         </h2>
-        <p className="mt-4 text-slate-600 dark:text-slate-400">{t.subheading}</p>
+        <p className="mt-4 text-silver-muted">{t.subheading}</p>
       </motion.div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-start">
@@ -129,47 +129,64 @@ export default function Pricing() {
               whileHover={{ y: -4 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.4, delay: i * 0.08 }}
-              className={`group relative flex h-full flex-col rounded-xl border p-8 transition-colors duration-200 ${
+              className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border p-8 transition-colors duration-200 ${
                 plan.highlighted
-                  ? 'border-cyan-500/50 bg-white hover:border-cyan-500 dark:border-cyan-400/40 dark:bg-white/[0.03]'
-                  : 'border-slate-200 bg-white hover:border-cyan-500/40 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-cyan-400/30'
+                  ? 'border-champagne/60 bg-surface shadow-[0_0_50px_-15px_rgba(124,58,237,0.3)] ring-1 ring-champagne/30'
+                  : 'border hairline bg-surface hover:border-champagne/30'
               }`}
             >
               {plan.highlighted && (
-                <div className="absolute top-0 left-0 right-0 flex justify-center">
-                  <span className="rounded-b-lg bg-cyan-500 px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest text-white">
-                    {t.mostPopular}
-                  </span>
-                </div>
+                <>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-12 left-1/2 -translate-x-1/2 h-48 w-80 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(124,58,237,0.22)_0%,transparent_70%)]"
+                  />
+                  <div className="absolute top-0 left-0 right-0 flex justify-center">
+                    <span className="rounded-b-lg bg-synx-champagne px-4 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-obsidian shadow-sm">
+                      {t.mostPopular}
+                    </span>
+                  </div>
+                </>
               )}
 
-              <div className={`flex items-center justify-between ${plan.highlighted ? 'mb-6 mt-6' : 'mb-6 mt-1'}`}>
-                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-cyan-50 text-cyan-600 dark:bg-cyan-400/10 dark:text-cyan-300">
+              <div className={`relative flex items-center justify-between ${plan.highlighted ? 'mb-6 mt-6' : 'mb-6 mt-1'}`}>
+                <div
+                  className={`flex h-11 w-11 items-center justify-center rounded-xl border ${
+                    plan.highlighted
+                      ? 'border-champagne/40 bg-synx-purple/15 text-champagne'
+                      : 'border hairline bg-surface-2 text-silver-muted'
+                  }`}
+                >
                   <Icon size={20} strokeWidth={2} />
                 </div>
-                <span className="font-stat text-[10px] tracking-widest text-slate-500">
+                <span className="font-mono text-[10px] tracking-widest text-silver-muted">
                   {plan.code}
                 </span>
               </div>
 
-              <h3 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">{plan.name}</h3>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{plan.tagline}</p>
+              <h3 className="relative font-display text-xl font-bold tracking-tight text-silver">{plan.name}</h3>
+              <p className="relative mt-2 text-sm text-silver-muted">{plan.tagline}</p>
 
-              <ul className="mt-8 flex-1 space-y-4">
+              <ul className="relative mt-8 flex-1 space-y-4">
                 {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300">
-                    <Check size={16} className="mt-0.5 shrink-0 text-cyan-500 dark:text-cyan-400" />
-                    {f}
+                  <li key={f} className="flex items-start gap-3 text-sm text-silver-muted">
+                    <Check
+                      size={16}
+                      className={`mt-0.5 shrink-0 ${
+                        plan.highlighted ? 'text-champagne' : 'text-synx-glow'
+                      }`}
+                    />
+                    <span>{f}</span>
                   </li>
                 ))}
               </ul>
 
               <a
                 href="#contact"
-                className={`mt-10 inline-flex items-center justify-center rounded-full px-6 py-4 text-sm font-semibold transition-all duration-300 ${
+                className={`relative mt-10 inline-flex items-center justify-center rounded-full px-6 py-4 text-sm font-semibold transition-all duration-300 active:scale-[0.96] ${
                   plan.highlighted
-                    ? 'bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100'
-                    : 'border border-slate-300 text-slate-700 hover:border-slate-400 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:border-slate-500 dark:hover:bg-slate-800'
+                    ? 'bg-synx-champagne text-obsidian shadow-md shadow-champagne/10 hover:brightness-105'
+                    : 'glass border hairline text-silver hover:border-champagne/40 hover:text-champagne'
                 }`}
               >
                 {t.cta}
