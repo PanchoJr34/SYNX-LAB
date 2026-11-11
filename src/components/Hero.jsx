@@ -40,21 +40,27 @@ export default function Hero() {
       id="top"
       className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-obsidian px-4 pb-24 pt-32 sm:px-6 sm:pb-28 sm:pt-36 lg:pt-40"
     >
-      <MicroSlats className="absolute inset-0" />
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_78%_65%_at_50%_46%,rgba(7,6,14,0.9)_0%,rgba(7,6,14,0.68)_52%,rgba(7,6,14,0.28)_100%)]"
+      <MicroSlats
+        glint={1}
+        contrast={1.4}
+        glintColor="#E6D5B8"
+        color="#7C3AED"
+        className="absolute inset-0"
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-obsidian/75 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_45%,rgba(7,6,14,0.72)_0%,rgba(7,6,14,0.4)_50%,rgba(7,6,14,0)_100%)]"
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-obsidian via-obsidian/85 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-obsidian/50 to-transparent"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-obsidian via-obsidian/85 to-transparent"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-5xl">
@@ -66,14 +72,14 @@ export default function Hero() {
           className="mx-auto flex max-w-4xl flex-col items-center text-center"
         >
           <motion.div variants={itemVariants} className="max-w-full">
-            <div className="glass hairline inline-flex max-w-full items-center gap-2.5 rounded-full border px-4 py-1.5 font-mono text-[11px] tracking-[0.2em] shadow-[0_8px_30px_-6px_rgba(124,58,237,0.3)]">
+            <div className="glass inline-flex max-w-full items-center gap-2.5 rounded-full border border-[rgba(230,213,184,0.25)] px-4 py-1.5 font-mono text-[11px] tracking-[0.2em] shadow-[0_8px_30px_-6px_rgba(124,58,237,0.3)]">
               <span
                 aria-hidden="true"
                 className="h-1.5 w-1.5 shrink-0 rounded-full bg-champagne shadow-[0_0_8px_#e6d5b8]"
               />
               <ShinyText
                 text={t.hero.badge}
-                className="break-words text-center leading-relaxed"
+                className="break-words text-center leading-relaxed sm:whitespace-nowrap"
               />
             </div>
           </motion.div>
@@ -83,14 +89,14 @@ export default function Hero() {
               as="h1"
               text={t.hero.headline}
               highlight={t.hero.headlineHighlightFrom}
-              highlightClassName="text-synx-metallic"
-              className="text-balance font-display text-5xl font-bold leading-[1.02] tracking-tight text-silver sm:text-6xl lg:text-7xl"
+              highlightClassName="text-synx-metallic [text-shadow:none] drop-shadow-[0_2px_18px_rgba(7,6,14,0.8)]"
+              className="text-balance font-display text-5xl font-bold leading-[1.02] tracking-tight text-silver [text-shadow:0_2px_24px_rgba(7,6,14,0.85)] sm:text-6xl lg:text-7xl"
             />
           </motion.div>
 
           <motion.p
             variants={itemVariants}
-            className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-silver-muted"
+            className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-silver-muted [text-shadow:0_2px_24px_rgba(7,6,14,0.85)]"
           >
             {t.hero.subheadline}
           </motion.p>

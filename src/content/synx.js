@@ -13,7 +13,7 @@ export const COPY = {
       closeMenu: 'Cerrar menú',
     },
     hero: {
-      badge: 'SYNX LAB // NEXT-GEN SOFTWARE & AI ENGINEERING',
+      badge: 'SYNX LAB  •  INGENIERÍA DE SOFTWARE E IA EMPRESARIAL',
       headline: 'Ingeniería de software e IA para operaciones críticas',
       headlineHighlightFrom: 6,
       subheadline:
@@ -322,7 +322,7 @@ export const COPY = {
       closeMenu: 'Close menu',
     },
     hero: {
-      badge: 'SYNX LAB // NEXT-GEN SOFTWARE & AI ENGINEERING',
+      badge: 'SYNX LAB  •  ENTERPRISE SOFTWARE & AI ENGINEERING',
       headline: 'Software engineering and AI systems for critical operations',
       headlineHighlightFrom: 6,
       subheadline:
