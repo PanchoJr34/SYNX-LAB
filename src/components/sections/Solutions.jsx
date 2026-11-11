@@ -59,7 +59,6 @@ function MediaPreviewContainer({
       {(caption || badge) && (
         <div className="flex items-center justify-between border-b hairline bg-surface/60 backdrop-blur-md px-3.5 py-2">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="h-1.5 w-1.5 rounded-full bg-champagne/80 shrink-0" />
             {caption && (
               <span className="text-xs font-medium text-silver/85 truncate">
                 {caption}
@@ -172,9 +171,9 @@ function ScadaPreviewVisual() {
       alt="Sistema de monitoreo industrial y cumplimiento NOM"
     >
       <div className="p-4 w-full h-full flex flex-col justify-between">
-        <div className="flex items-center justify-between text-xs font-mono">
+        <div className="flex items-center justify-between text-xs">
           <span className="text-silver">Línea de producción 01</span>
-          <span className="text-emerald-400">Normal</span>
+          <span className="text-champagne font-medium">Operativa</span>
         </div>
         <div className="h-10 w-full rounded bg-surface/80 border hairline" />
       </div>
@@ -199,9 +198,9 @@ function MobileWebCardVisual({ active }) {
 /* 6. Preview para Infraestructura TI y Seguridad en Sitio (Morelos) */
 function OnsiteInfraPreviewVisual() {
   const nodes = [
-    { label: 'Cámaras IP / CCTV', status: 'Grabación activa' },
-    { label: 'Cableado Cat 6A', status: 'Certificado 10G' },
-    { label: 'Servidor / Rack', status: 'Respaldo UPS' },
+    { label: 'Cámaras IP / CCTV', status: 'Grabación local y remota' },
+    { label: 'Cableado Cat 6A', status: 'Certificación 10G' },
+    { label: 'Servidor / Rack', status: 'Respaldo eléctrico UPS' },
     { label: 'Redes locales VLAN', status: 'Segmentación segura' },
   ]
 
@@ -210,9 +209,9 @@ function OnsiteInfraPreviewVisual() {
       aria-hidden="true"
       className="relative w-full rounded-2xl border hairline bg-obsidian/75 p-3.5 overflow-hidden space-y-2.5"
     >
-      <div className="flex items-center justify-between pb-2 border-b hairline text-[11px] font-mono">
-        <span className="text-silver-muted">Cobertura física</span>
-        <span className="text-champagne font-semibold">Exclusivo Morelos</span>
+      <div className="flex items-center justify-between pb-2 border-b hairline text-[11px]">
+        <span className="text-silver-muted">Instalación y soporte</span>
+        <span className="text-champagne font-medium">Exclusivo Morelos</span>
       </div>
 
       <div className="grid grid-cols-2 gap-2">
@@ -225,9 +224,8 @@ function OnsiteInfraPreviewVisual() {
               <span className="font-display text-xs font-semibold text-silver truncate">
                 {node.label}
               </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" />
             </div>
-            <span className="font-mono text-[10px] text-silver-muted">
+            <span className="text-[10px] text-silver-muted">
               {node.status}
             </span>
           </div>

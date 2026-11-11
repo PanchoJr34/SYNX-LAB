@@ -19,161 +19,161 @@ import { cn } from '../../lib/cn'
 
 const COPY = {
   es: {
-    phoneAriaLabel: 'Demostración interactiva de una aplicación móvil industrial',
-    islandSuccess: 'Orden B-04 sincronizada',
-    islandSync: 'Base de datos al día',
+    phoneAriaLabel: 'Demostración interactiva de una aplicación móvil para campo y planta',
+    islandSuccess: 'Orden sincronizada',
+    islandSync: 'Datos al día con el servidor',
     tabs: {
       orders: 'Órdenes',
-      telemetry: 'Sensores',
+      telemetry: 'Monitoreo',
       status: 'Ajustes',
     },
     orders: {
-      title: 'Órdenes de servicio',
+      title: 'Órdenes de trabajo',
       filterAll: 'Todas',
-      filterUrgent: 'Urgentes',
-      statusHigh: 'Prioridad alta',
-      statusPreventive: 'Preventivo',
-      statusNormal: 'En operación',
+      filterUrgent: 'Prioritarias',
+      statusHigh: 'Prioritaria',
+      statusPreventive: 'Programada',
+      statusNormal: 'En proceso',
       items: [
         {
-          id: 'B-04',
-          title: 'Bomba centrífuga 04',
-          location: 'Planta Lerma · Línea 2',
-          badge: 'Prioridad alta',
+          id: 'OT-402',
+          title: 'Bomba centrífuga B-04',
+          location: 'Planta Lerma · Línea de envasado',
+          badge: 'Prioritaria',
           badgeColor: 'amber',
           time: '10:30 hrs',
-          metric: '4.2 bar · 68°C',
-          report: 'Vibración anómala detectada en rodamiento principal.',
-          operator: 'Técnico asignado: Ing. Javier Soto',
+          metric: '4.2 bar · 68 °C',
+          report: 'Revisión preventiva de sello mecánico y lubricación.',
+          operator: 'Asignado: Javier Soto',
         },
         {
-          id: 'F-12',
+          id: 'OT-403',
           title: 'Sensor de flujo F-12',
           location: 'Almacén central · Enfriamiento',
-          badge: 'Preventivo',
+          badge: 'Programada',
           badgeColor: 'purple',
           time: '12:15 hrs',
           metric: '120 L/min · Normal',
-          report: 'Calibración semestral de caudal y limpieza de tobera.',
-          operator: 'Técnico asignado: Ing. Javier Soto',
+          report: 'Calibración semestral de caudal y verificación de tobera.',
+          operator: 'Asignado: Javier Soto',
         },
         {
-          id: 'T-01',
+          id: 'OT-404',
           title: 'Turbina de extracción T-01',
-          location: 'Nave 3 · Reactor',
-          badge: 'En operación',
-          badgeColor: 'emerald',
+          location: 'Nave 3 · Ventilación',
+          badge: 'En proceso',
+          badgeColor: 'indigo',
           time: '14:00 hrs',
           metric: '1,750 RPM · Estable',
-          report: 'Revisión periódica de aislamiento térmico.',
-          operator: 'Técnico asignado: Ing. Javier Soto',
+          report: 'Inspección periódica de aspas y limpieza de ductos.',
+          operator: 'Asignado: Javier Soto',
         },
       ],
     },
     detail: {
       back: 'Órdenes',
       title: 'Detalle de orden',
-      parameters: 'Parámetros en tiempo real',
-      pressure: 'Presión de descarga',
-      temp: 'Temperatura carcasa',
+      parameters: 'Condiciones del equipo',
+      pressure: 'Presión de salida',
+      temp: 'Temperatura',
       vibration: 'Nivel de vibración',
-      startInspection: 'Iniciar verificación',
+      startInspection: 'Iniciar revisión',
     },
     action: {
       back: 'Detalle',
-      title: 'Verificación en sitio',
-      subtitle: 'Comprobaciones técnicas antes del cierre',
-      toggleLabel: 'Válvula de alivio purgada',
-      toggleDesc: 'Comprobación de sello hidráulico realizada',
-      stepperLabel: 'Tomas de presión registradas',
-      stepperDesc: 'Mínimo 3 lecturas requeridas',
-      statusLabel: 'Estado final del equipo',
-      statusOptions: ['Operativo', 'En observación'],
-      completeButton: 'Confirmar y sincronizar orden',
+      title: 'Revisión en sitio',
+      subtitle: 'Comprobaciones técnicas requeridas',
+      toggleLabel: 'Inspección de sellos y empaques',
+      toggleDesc: 'Sin fugas visibles ni desgaste irregular',
+      stepperLabel: 'Puntos de control validados',
+      stepperDesc: '3 de 3 comprobaciones completadas',
+      statusLabel: 'Resultado de la inspección',
+      statusOptions: ['Aprobado', 'Requiere ajuste'],
+      completeButton: 'Guardar y cerrar orden',
     },
     confirmation: {
       title: 'Servicio guardado',
-      subtitle: 'Folio de reporte: SYN-8421',
-      badge: 'Copia local guardada · Nube actualizada',
+      subtitle: 'Folio: OT-402-2024',
+      badge: 'Almacenado localmente · Sincronizado en la nube',
       backToList: 'Volver a la lista',
     },
     telemetry: {
-      title: 'Monitoreo de planta',
-      subtitle: 'Lecturas en tiempo real',
+      title: 'Monitoreo de equipos',
+      subtitle: 'Parámetros de operación en planta',
       cards: [
-        { label: 'Presión red principal', value: '4.2 bar', status: 'Estable' },
-        { label: 'Temperatura nave 2', value: '23.8 °C', status: 'Controlada' },
-        { label: 'Consumo eléctrico', value: '184 kW', status: 'En rango' },
+        { label: 'Presión red principal', value: '4.2 bar', status: 'En rango' },
+        { label: 'Temperatura nave 2', value: '23.8 °C', status: 'Estable' },
+        { label: 'Consumo eléctrico', value: '184 kW', status: 'Normal' },
       ],
-      openOrdersAction: 'Ver órdenes pendientes',
+      openOrdersAction: 'Ver órdenes de trabajo',
     },
     status: {
-      title: 'Estado de conexión',
-      technician: 'Ing. Javier Soto',
+      title: 'Cuenta y conexión',
+      technician: 'Javier Soto',
       role: 'Supervisor de campo',
-      offlineTitle: 'Modo sin conexión',
-      offlineDesc: 'Operativo con almacenamiento local',
+      offlineTitle: 'Modo sin internet',
+      offlineDesc: 'Guarda reportes localmente cuando no hay señal',
       syncTitle: 'Sincronización en la nube',
       syncDesc: 'Conectado a la base de datos central',
-      syncAction: 'Forzar sincronización',
+      syncAction: 'Sincronizar ahora',
     },
   },
   en: {
-    phoneAriaLabel: 'Interactive demonstration of an industrial mobile application',
-    islandSuccess: 'Order B-04 synced',
+    phoneAriaLabel: 'Interactive demonstration of a field service mobile application',
+    islandSuccess: 'Order synced',
     islandSync: 'Database up to date',
     tabs: {
       orders: 'Orders',
-      telemetry: 'Sensors',
+      telemetry: 'Monitoring',
       status: 'Settings',
     },
     orders: {
       title: 'Work Orders',
       filterAll: 'All',
-      filterUrgent: 'Urgent',
-      statusHigh: 'High priority',
-      statusPreventive: 'Preventive',
-      statusNormal: 'Operating',
+      filterUrgent: 'Priority',
+      statusHigh: 'Priority',
+      statusPreventive: 'Scheduled',
+      statusNormal: 'In progress',
       items: [
         {
-          id: 'B-04',
-          title: 'Centrifugal Pump 04',
-          location: 'Lerma Plant · Line 2',
-          badge: 'High priority',
+          id: 'OT-402',
+          title: 'Centrifugal Pump B-04',
+          location: 'Lerma Plant · Bottling Line',
+          badge: 'Priority',
           badgeColor: 'amber',
           time: '10:30 AM',
           metric: '4.2 bar · 68°C',
-          report: 'Unusual vibration detected on main bearing.',
-          operator: 'Assigned tech: Javier Soto',
+          report: 'Preventive mechanical seal check and bearing lubrication.',
+          operator: 'Tech: Javier Soto',
         },
         {
-          id: 'F-12',
+          id: 'OT-403',
           title: 'Flow Sensor F-12',
           location: 'Central Storage · Cooling',
-          badge: 'Preventive',
+          badge: 'Scheduled',
           badgeColor: 'purple',
           time: '12:15 PM',
           metric: '120 L/min · Normal',
-          report: 'Semiannual flow calibration and nozzle cleaning.',
-          operator: 'Assigned tech: Javier Soto',
+          report: 'Semiannual flow calibration and nozzle check.',
+          operator: 'Tech: Javier Soto',
         },
         {
-          id: 'T-01',
+          id: 'OT-404',
           title: 'Exhaust Turbine T-01',
-          location: 'Building 3 · Reactor',
-          badge: 'Operating',
-          badgeColor: 'emerald',
+          location: 'Building 3 · Ventilation',
+          badge: 'In progress',
+          badgeColor: 'indigo',
           time: '2:00 PM',
           metric: '1,750 RPM · Stable',
-          report: 'Routine inspection of thermal insulation.',
-          operator: 'Assigned tech: Javier Soto',
+          report: 'Routine blade inspection and duct cleaning.',
+          operator: 'Tech: Javier Soto',
         },
       ],
     },
     detail: {
       back: 'Orders',
       title: 'Order Details',
-      parameters: 'Live parameters',
+      parameters: 'Equipment conditions',
       pressure: 'Discharge pressure',
       temp: 'Housing temp',
       vibration: 'Vibration level',
@@ -182,37 +182,37 @@ const COPY = {
     action: {
       back: 'Details',
       title: 'On-site Verification',
-      subtitle: 'Technical checks prior to sign-off',
-      toggleLabel: 'Relief valve purged',
-      toggleDesc: 'Hydraulic seal inspection verified',
-      stepperLabel: 'Pressure test runs logged',
-      stepperDesc: 'Minimum 3 readings required',
-      statusLabel: 'Final equipment status',
-      statusOptions: ['Operational', 'Under watch'],
-      completeButton: 'Confirm and sync order',
+      subtitle: 'Required technical checks before sign-off',
+      toggleLabel: 'Seal & packing inspection',
+      toggleDesc: 'No visible leaks or abnormal wear',
+      stepperLabel: 'Control points verified',
+      stepperDesc: '3 of 3 checks completed',
+      statusLabel: 'Inspection outcome',
+      statusOptions: ['Approved', 'Requires follow-up'],
+      completeButton: 'Save and sign off order',
     },
     confirmation: {
       title: 'Service logged',
-      subtitle: 'Report reference: SYN-8421',
-      badge: 'Local copy stored · Cloud updated',
+      subtitle: 'Reference: OT-402-2024',
+      badge: 'Stored locally · Synced with cloud',
       backToList: 'Return to order list',
     },
     telemetry: {
-      title: 'Plant Telemetry',
-      subtitle: 'Real-time telemetry readings',
+      title: 'Equipment Telemetry',
+      subtitle: 'Plant operating parameters',
       cards: [
-        { label: 'Main line pressure', value: '4.2 bar', status: 'Stable' },
-        { label: 'Building 2 temperature', value: '23.8 °C', status: 'Controlled' },
-        { label: 'Power consumption', value: '184 kW', status: 'Within bounds' },
+        { label: 'Main line pressure', value: '4.2 bar', status: 'In bounds' },
+        { label: 'Building 2 temperature', value: '23.8 °C', status: 'Stable' },
+        { label: 'Power consumption', value: '184 kW', status: 'Normal' },
       ],
-      openOrdersAction: 'View pending orders',
+      openOrdersAction: 'View work orders',
     },
     status: {
-      title: 'Connection Status',
+      title: 'Account & Connection',
       technician: 'Javier Soto',
       role: 'Field Supervisor',
       offlineTitle: 'Offline Mode',
-      offlineDesc: 'Operational with local device cache',
+      offlineDesc: 'Logs stored locally when signal drops',
       syncTitle: 'Cloud Synchronization',
       syncDesc: 'Connected to central database',
       syncAction: 'Sync now',
@@ -360,7 +360,7 @@ export default function IPhoneAppDemo({ className = '', active = true }) {
       } else if (step === 0) {
         setCurrentTab('telemetry')
       }
-    }, 3800)
+    }, 6500)
 
     return () => clearInterval(interval)
   }, [active, shouldReduceMotion, userInteracted, copy])
@@ -476,14 +476,13 @@ export default function IPhoneAppDemo({ className = '', active = true }) {
                   className="w-full flex items-center justify-between gap-1.5"
                 >
                   <div className="flex items-center gap-1.5 min-w-0">
-                    <span className="w-3.5 h-3.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 text-emerald-400" strokeWidth={3} />
+                    <span className="w-3.5 h-3.5 rounded-full bg-champagne/20 border border-champagne/40 flex items-center justify-center shrink-0">
+                      <Check className="w-2.5 h-2.5 text-champagne" strokeWidth={3} />
                     </span>
-                    <span className="text-[9.5px] font-medium text-emerald-300 truncate">
+                    <span className="text-[9.5px] font-medium text-white truncate">
                       {islandMessage || copy.islandSuccess}
                     </span>
                   </div>
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0 animate-pulse" />
                 </motion.div>
               ) : (
                 <div className="w-full h-full flex items-center justify-between px-0.5">
@@ -551,11 +550,10 @@ export default function IPhoneAppDemo({ className = '', active = true }) {
                         {/* Header */}
                         <div className="pt-0.5 pb-2">
                           <div className="flex items-center justify-between mb-1">
-                            <span className="text-[9.5px] uppercase font-mono tracking-wider text-champagne/80 font-medium">
-                              SYNX Ops
+                            <span className="text-[10px] text-slate-400 font-medium">
+                              Servicios en campo
                             </span>
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[8.5px] font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/20">
-                              <span className="w-1 h-1 rounded-full bg-emerald-400" />
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[8.5px] font-medium bg-white/[0.06] text-slate-300 border border-white/10">
                               {copy.status.offlineTitle}
                             </span>
                           </div>
@@ -624,14 +622,14 @@ export default function IPhoneAppDemo({ className = '', active = true }) {
                                       'bg-amber-500/15 text-amber-300 border-amber-500/30',
                                     item.badgeColor === 'purple' &&
                                       'bg-purple-500/15 text-purple-300 border-purple-500/30',
-                                    item.badgeColor === 'emerald' &&
-                                      'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                                    item.badgeColor === 'indigo' &&
+                                      'bg-indigo-500/15 text-indigo-300 border-indigo-500/30'
                                   )}
                                 >
                                   {item.badge}
                                 </span>
                               </div>
-                              <div className="flex items-center justify-between text-[8.5px] pt-1 border-t border-white/[0.05] font-mono text-slate-400">
+                              <div className="flex items-center justify-between text-[8.5px] pt-1 border-t border-white/[0.05] text-slate-400">
                                 <span className="tabular-nums text-slate-300">{item.metric}</span>
                                 <span className="tabular-nums text-slate-400">{item.time}</span>
                               </div>
@@ -694,8 +692,8 @@ export default function IPhoneAppDemo({ className = '', active = true }) {
                                   'bg-amber-500/15 text-amber-300 border-amber-500/30',
                                 selectedOrder.badgeColor === 'purple' &&
                                   'bg-purple-500/15 text-purple-300 border-purple-500/30',
-                                selectedOrder.badgeColor === 'emerald' &&
-                                  'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                                selectedOrder.badgeColor === 'indigo' &&
+                                  'bg-indigo-500/15 text-indigo-300 border-indigo-500/30'
                               )}
                             >
                               {selectedOrder.badge}
@@ -704,7 +702,7 @@ export default function IPhoneAppDemo({ className = '', active = true }) {
                           <p className="text-[9.5px] text-slate-300 bg-black/40 p-2 rounded-xl border border-white/[0.05] leading-relaxed">
                             {selectedOrder.report}
                           </p>
-                          <p className="text-[8.5px] text-slate-400 font-mono">
+                          <p className="text-[8.5px] text-slate-400">
                             {selectedOrder.operator}
                           </p>
                         </div>
@@ -806,7 +804,7 @@ export default function IPhoneAppDemo({ className = '', active = true }) {
                               }}
                               className={cn(
                                 'relative w-9 h-5 rounded-full transition-colors duration-200 shrink-0 p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400',
-                                airPurged ? 'bg-emerald-500' : 'bg-neutral-700'
+                                airPurged ? 'bg-purple-600' : 'bg-neutral-700'
                               )}
                             >
                               <motion.div
@@ -891,7 +889,7 @@ export default function IPhoneAppDemo({ className = '', active = true }) {
                         <button
                           type="button"
                           onClick={handleCompleteOrder}
-                          className="mt-auto w-full py-2.5 px-3 rounded-xl font-semibold text-xs text-white bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:brightness-110 shadow-lg active:scale-[0.96] transition-transform flex items-center justify-center gap-1.5"
+                          className="mt-auto w-full py-2.5 px-3 rounded-xl font-semibold text-xs text-white bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-600 hover:brightness-110 shadow-lg active:scale-[0.96] transition-transform flex items-center justify-center gap-1.5"
                         >
                           <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
                           <span>{copy.action.completeButton}</span>
@@ -918,13 +916,13 @@ export default function IPhoneAppDemo({ className = '', active = true }) {
                         }}
                         className="absolute inset-0 flex flex-col items-center justify-center text-center p-3 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
                       >
-                        <div className="w-11 h-11 rounded-full bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center mb-2 text-emerald-400 shadow-[0_0_16px_rgba(52,211,153,0.25)]">
+                        <div className="w-11 h-11 rounded-full bg-champagne/15 border border-champagne/30 flex items-center justify-center mb-2 text-champagne shadow-[0_0_16px_rgba(230,213,184,0.2)]">
                           <Check className="w-6 h-6" strokeWidth={2.6} />
                         </div>
                         <h2 className="text-sm font-bold text-white tracking-tight">
                           {copy.confirmation.title}
                         </h2>
-                        <p className="text-[9.5px] text-slate-400 mt-0.5 font-mono">
+                        <p className="text-[9.5px] text-slate-400 mt-0.5">
                           {copy.confirmation.subtitle}
                         </p>
                         <div className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[8.5px] bg-white/[0.04] border border-white/10 text-champagne">
@@ -948,9 +946,6 @@ export default function IPhoneAppDemo({ className = '', active = true }) {
               {currentTab === 'telemetry' && (
                 <div className="w-full h-full p-3 flex flex-col overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
                   <div className="pt-0.5 pb-2">
-                    <span className="text-[9.5px] uppercase font-mono tracking-wider text-champagne/80 font-medium">
-                      NOM-059
-                    </span>
                     <h2 className="text-base font-bold text-white tracking-tight leading-tight">
                       {copy.telemetry.title}
                     </h2>
@@ -973,7 +968,7 @@ export default function IPhoneAppDemo({ className = '', active = true }) {
                             {c.value}
                           </span>
                         </div>
-                        <span className="text-[8.5px] font-medium px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                        <span className="text-[8.5px] font-medium px-2 py-0.5 rounded-full bg-white/[0.06] text-slate-300 border border-white/10">
                           {c.status}
                         </span>
                       </div>
@@ -999,9 +994,6 @@ export default function IPhoneAppDemo({ className = '', active = true }) {
               {currentTab === 'status' && (
                 <div className="w-full h-full p-3 flex flex-col overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
                   <div className="pt-0.5 pb-2">
-                    <span className="text-[9.5px] uppercase font-mono tracking-wider text-champagne/80 font-medium">
-                      SYNX Core
-                    </span>
                     <h2 className="text-base font-bold text-white tracking-tight leading-tight">
                       {copy.status.title}
                     </h2>
@@ -1033,7 +1025,7 @@ export default function IPhoneAppDemo({ className = '', active = true }) {
                           {copy.status.offlineDesc}
                         </span>
                       </div>
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+                      <span className="text-[9px] font-medium text-champagne">Activo</span>
                     </div>
 
                     <div className="p-2 rounded-xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-between">
@@ -1045,7 +1037,7 @@ export default function IPhoneAppDemo({ className = '', active = true }) {
                           {copy.status.syncDesc}
                         </span>
                       </div>
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+                      <span className="text-[9px] font-medium text-champagne">Al día</span>
                     </div>
                   </div>
 
