@@ -145,3 +145,13 @@ textarea:focus-visible,
     scroll-behavior: auto !important;
   }
 }
+
+.marquee-track {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+  will-change: transform;
+}
+
+.marquee[data-paused] .marquee-track,
+.marquee-hover:hover .marquee-track {
+  animation-play-state: paused;
+}
