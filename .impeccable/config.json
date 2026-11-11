@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/index.css"
+        ],
+        "createdAt": "2026-11-11T03:56:49.299Z",
+        "reason": "User's SYNX LAB brief explicitly specifies the text-synx-metallic gradient utility for the wordmark and headlines"
+      }
+    ]
+  }
+}
