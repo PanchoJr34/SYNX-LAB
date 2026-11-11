@@ -102,128 +102,62 @@ function MediaPreviewContainer({
   )
 }
 
-/* 1. Preview visual para Sistemas Empresariales (ERP / CRM): Video en producción + Vista de panel */
+/* 1. Preview visual para Sistemas Empresariales (ERP / CRM): Video y captura integrados sin clics */
 function ErpPreviewVisual() {
-  const [activeTab, setActiveTab] = useState('video')
-
   return (
-    <div className="space-y-2.5">
-      {/* Selector de vista: el video siempre presente por defecto */}
-      <div className="flex items-center justify-between">
-        <div className="inline-flex items-center gap-1 bg-obsidian/90 p-0.5 rounded-lg border hairline">
-          <button
-            type="button"
-            onClick={() => setActiveTab('video')}
-            className={cn(
-              'px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer',
-              activeTab === 'video'
-                ? 'bg-surface text-silver border hairline shadow-sm font-semibold'
-                : 'text-silver-muted hover:text-silver'
-            )}
-          >
-            Video del sistema
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('panel')}
-            className={cn(
-              'px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer',
-              activeTab === 'panel'
-                ? 'bg-surface text-silver border hairline shadow-sm font-semibold'
-                : 'text-silver-muted hover:text-silver'
-            )}
-          >
-            Captura del panel
-          </button>
-        </div>
+    <div className="space-y-3">
+      {/* Video en producción 1500x450 (10:3) */}
+      <div className="relative aspect-[16/8] sm:aspect-[21/9] w-full overflow-hidden rounded-xl border hairline bg-black shadow-inner flex items-center justify-center">
+        <video
+          src="/videos/sistemas.webm"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="h-full w-full object-contain"
+        />
       </div>
 
-      {/* Contenido: Video nativo o imagen del panel con altura cómoda y sin recorte */}
-      {activeTab === 'video' ? (
-        <div className="relative aspect-[16/9] sm:aspect-[16/8] min-h-[220px] sm:min-h-[250px] w-full overflow-hidden rounded-xl border hairline bg-black shadow-inner flex items-center justify-center">
-          <video
-            src="/videos/sistemas.webm"
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="h-full w-full object-contain"
-          />
-        </div>
-      ) : (
-        <div className="relative aspect-[16/9] sm:aspect-[16/8] min-h-[220px] sm:min-h-[250px] w-full overflow-hidden rounded-xl border hairline bg-obsidian shadow-lg flex items-center justify-center">
-          <img
-            src="/images/projects/panel-operaciones-erp.jpg"
-            alt="Panel de control de operaciones integradas ERP"
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover object-center"
-          />
-        </div>
-      )}
+      {/* Captura del panel de operaciones ERP */}
+      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border hairline bg-obsidian shadow-lg flex items-center justify-center">
+        <img
+          src="/images/projects/panel-operaciones-erp.jpg"
+          alt="Panel de control de operaciones integradas ERP"
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-center"
+        />
+      </div>
     </div>
   )
 }
 
-/* 2. Preview visual para IA, Agentes y Automatización: Video de WhatsApp y bots + Mapa de integraciones */
+/* 2. Preview visual para IA, Agentes y Automatización: Video y diagrama integrados sin clics */
 function AiAgentsPreviewVisual() {
-  const [activeTab, setActiveTab] = useState('video')
-
   return (
-    <div className="space-y-2.5">
-      {/* Selector de vista: el video siempre presente por defecto sin quitarlo */}
-      <div className="flex items-center justify-between">
-        <div className="inline-flex items-center gap-1 bg-obsidian/90 p-0.5 rounded-lg border hairline">
-          <button
-            type="button"
-            onClick={() => setActiveTab('video')}
-            className={cn(
-              'px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer',
-              activeTab === 'video'
-                ? 'bg-surface text-silver border hairline shadow-sm font-semibold'
-                : 'text-silver-muted hover:text-silver'
-            )}
-          >
-            Video en acción
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('diagram')}
-            className={cn(
-              'px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer',
-              activeTab === 'diagram'
-                ? 'bg-surface text-silver border hairline shadow-sm font-semibold'
-                : 'text-silver-muted hover:text-silver'
-            )}
-          >
-            Mapa de integraciones
-          </button>
-        </div>
+    <div className="space-y-3">
+      {/* Video de bots y automatización 1500x450 (10:3) */}
+      <div className="relative aspect-[16/8] sm:aspect-[21/9] w-full overflow-hidden rounded-xl border hairline bg-black shadow-inner flex items-center justify-center">
+        <video
+          src="/videos/bots-whatsapp.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="h-full w-full object-contain"
+        />
       </div>
 
-      {/* Contenido: Video nativo o diagrama de integraciones */}
-      {activeTab === 'video' ? (
-        <div className="relative aspect-[16/9] sm:aspect-[16/8] min-h-[220px] sm:min-h-[250px] w-full overflow-hidden rounded-xl border hairline bg-black shadow-inner flex items-center justify-center">
-          <video
-            src="/videos/bots-whatsapp.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="h-full w-full object-contain"
-          />
-        </div>
-      ) : (
-        <div className="relative aspect-[16/9] sm:aspect-[16/8] min-h-[220px] sm:min-h-[250px] w-full overflow-hidden rounded-xl border hairline bg-obsidian shadow-lg flex items-center justify-center">
-          <img
-            src="/images/projects/agentes-ia-integraciones.jpg"
-            alt="Flujo de trabajo inteligente e integraciones con WhatsApp, Correos y Bases de Datos"
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover object-center"
-          />
-        </div>
-      )}
+      {/* Diagrama de integraciones y flujos inteligentes */}
+      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border hairline bg-obsidian shadow-lg flex items-center justify-center">
+        <img
+          src="/images/projects/agentes-ia-integraciones.jpg"
+          alt="Flujo de trabajo inteligente e integraciones"
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-center"
+        />
+      </div>
     </div>
   )
 }
