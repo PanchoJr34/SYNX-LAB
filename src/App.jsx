@@ -8,6 +8,7 @@ import PrivacyPage from './components/PrivacyPage'
 import Hero from './components/Hero'
 import Showcase from './components/sections/Showcase'
 import Solutions from './components/sections/Solutions'
+import TechStack from './components/sections/TechStack'
 import Projects from './components/Projects'
 import Method from './components/sections/Method'
 import Impact from './components/sections/Impact'
@@ -30,6 +31,7 @@ export default function App() {
         <Hero />
         <Showcase />
         <Solutions />
+        <TechStack />
         <Projects />
         <Method />
         <Impact />
