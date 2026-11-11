@@ -165,18 +165,65 @@ function ErpPreviewVisual() {
   )
 }
 
-/* 2. Preview visual para IA, Agentes y Automatización: Video de WhatsApp y bots bien visible y sin recorte */
+/* 2. Preview visual para IA, Agentes y Automatización: Video de WhatsApp y bots + Mapa de integraciones */
 function AiAgentsPreviewVisual() {
+  const [activeTab, setActiveTab] = useState('video')
+
   return (
-    <div className="relative aspect-[16/9] sm:aspect-[16/8] min-h-[220px] sm:min-h-[250px] w-full overflow-hidden rounded-xl border hairline bg-black shadow-inner flex items-center justify-center">
-      <video
-        src="/videos/bots-whatsapp.mp4"
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="h-full w-full object-contain"
-      />
+    <div className="space-y-2.5">
+      {/* Selector de vista: el video siempre presente por defecto sin quitarlo */}
+      <div className="flex items-center justify-between">
+        <div className="inline-flex items-center gap-1 bg-obsidian/90 p-0.5 rounded-lg border hairline">
+          <button
+            type="button"
+            onClick={() => setActiveTab('video')}
+            className={cn(
+              'px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer',
+              activeTab === 'video'
+                ? 'bg-surface text-silver border hairline shadow-sm font-semibold'
+                : 'text-silver-muted hover:text-silver'
+            )}
+          >
+            Video en acción
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('diagram')}
+            className={cn(
+              'px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer',
+              activeTab === 'diagram'
+                ? 'bg-surface text-silver border hairline shadow-sm font-semibold'
+                : 'text-silver-muted hover:text-silver'
+            )}
+          >
+            Mapa de integraciones
+          </button>
+        </div>
+      </div>
+
+      {/* Contenido: Video nativo o diagrama de integraciones */}
+      {activeTab === 'video' ? (
+        <div className="relative aspect-[16/9] sm:aspect-[16/8] min-h-[220px] sm:min-h-[250px] w-full overflow-hidden rounded-xl border hairline bg-black shadow-inner flex items-center justify-center">
+          <video
+            src="/videos/bots-whatsapp.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="h-full w-full object-contain"
+          />
+        </div>
+      ) : (
+        <div className="relative aspect-[16/9] sm:aspect-[16/8] min-h-[220px] sm:min-h-[250px] w-full overflow-hidden rounded-xl border hairline bg-obsidian shadow-lg flex items-center justify-center">
+          <img
+            src="/images/projects/agentes-ia-integraciones.jpg"
+            alt="Flujo de trabajo inteligente e integraciones con WhatsApp, Correos y Bases de Datos"
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-center"
+          />
+        </div>
+      )}
     </div>
   )
 }
