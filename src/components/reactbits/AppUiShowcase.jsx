@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  Bot,
   Activity,
   Terminal,
   Check,
@@ -12,14 +11,15 @@ import {
   Box,
   Cpu,
   Clock,
-  Sparkles,
+  Waypoints,
   ShieldAlert,
 } from 'lucide-react'
 import { useAppSettings } from '../../context/AppSettings'
 import { cn } from '../../lib/cn'
+import { SynxIsotype } from '../brand/SynxLogo'
 
 const TABS = [
-  { id: 'agents', icon: Bot },
+  { id: 'agents', icon: Cpu },
   { id: 'telemetry', icon: Activity },
   { id: 'workflows', icon: Terminal },
 ]
@@ -27,19 +27,19 @@ const TABS = [
 const AGENT_STEPS = [
   {
     type: 'reasoning',
-    titleEs: 'Razonamiento Autónomo',
-    titleEn: 'Autonomous Reasoning',
-    descEs: 'Analizando orden PO-2026-894 y cotejando factura fiscal vs. inventario en almacén...',
-    descEn: 'Analyzing purchase order PO-2026-894 and cross-referencing tax invoice vs. warehouse inventory...',
+    titleEs: 'Razonamiento autónomo',
+    titleEn: 'Autonomous reasoning',
+    descEs: 'Conciliando orden PO-2026-894: cruce de CFDI de ingreso contra recepción en báscula de planta.',
+    descEn: 'Reconciling order PO-2026-894: cross-checking tax invoice against plant weighbridge intake.',
   },
   {
     type: 'tool',
     tool: 'erp.query_orders',
-    query: 'GET /sap/s4/orders/PO-2026-894',
+    query: 'GET /erp/v1/orders/PO-2026-894',
     latency: '142ms',
     status: 'ok',
-    outputEs: 'Orden de compra recuperada del ERP: Lote químico Q-89 (5,000 L). Esperando confirmación de entrega física.',
-    outputEn: 'ERP purchase order retrieved: Chemical batch Q-89 (5,000 L). Awaiting physical intake confirmation.',
+    outputEs: 'Orden de compra consultada en el ERP: lote químico Q-89 (5,000 L), pendiente de acuse en almacén.',
+    outputEn: 'ERP purchase order retrieved: chemical batch Q-89 (5,000 L), awaiting warehouse intake receipt.',
   },
   {
     type: 'tool',
@@ -47,8 +47,8 @@ const AGENT_STEPS = [
     query: "SELECT lot_id, gross_liters, status FROM intake WHERE po = 'PO-2026-894'",
     latency: '24ms',
     status: 'ok',
-    outputEs: 'Lectura de báscula en planta: 5,020 L recibidos (+0.40% vs. orden de compra).',
-    outputEn: 'Plant weighbridge readout: 5,020 L received (+0.40% vs. purchase order).',
+    outputEs: 'Pesaje en báscula de recibo: 5,020 L netos registrados (+0.40% sobre orden de compra).',
+    outputEn: 'Plant weighbridge readout: 5,020 L net received (+0.40% vs. purchase order).',
   },
   {
     type: 'tool',
@@ -56,8 +56,8 @@ const AGENT_STEPS = [
     query: "ocr_stamp(cert='NOM-059-COA.pdf', seal='Química Central')",
     latency: '310ms',
     status: 'ok',
-    outputEs: 'Sello digital y firma criptográfica validados. Certificado de pureza 99.8% verificado.',
-    outputEn: 'Cryptographic seal and signature validated. Certificate of analysis 99.8% confirmed.',
+    outputEs: 'Certificado de análisis NOM-059 y sello criptográfico validados (pureza 99.8%).',
+    outputEn: 'NOM-059 certificate of analysis and cryptographic seal validated (99.8% purity).',
   },
   {
     type: 'tool',
@@ -65,8 +65,8 @@ const AGENT_STEPS = [
     query: "dispatch_alert(channel='#ops-conciliacion', flag='TOLERANCE_CHECK')",
     latency: '76ms',
     status: 'ok',
-    outputEs: 'Notificación enviada a mesa de control: Solicitando aprobación de tolerancia (+0.4%).',
-    outputEn: 'Dispatched notification to control desk: Requesting tolerance sign-off (+0.4%).',
+    outputEs: 'Alerta enviada a #ops-conciliacion: solicitud de liberación por variación dentro de rango (+0.40%).',
+    outputEn: 'Dispatched alert to #ops-conciliacion: requesting tolerance sign-off (+0.40% within threshold).',
   },
 ]
 
@@ -82,63 +82,64 @@ const INITIAL_SERVICES = [
 
 const COPY = {
   es: {
-    windowTitle: 'synx://control-plane',
     live: 'EN VIVO',
-    footnote: 'Simulación ilustrativa de los tableros que construimos.',
     tabs: {
       agents: 'IA y Agentes',
       telemetry: 'Monitoreo y Telemetría',
-      workflows: 'Flujos y Comando',
+      workflows: 'Flujos y Comandos',
     },
     agents: {
-      taskHeader: 'Pipeline de Conciliación Autónoma',
-      taskContext: 'ERP corporativo • Recepción de Planta • Tolerancia NOM-059',
-      stepThinking: 'Pensando...',
+      taskHeader: 'Pipeline de conciliación autónoma',
+      taskContext: 'ERP corporativo • Recibo en planta • Norma NOM-059',
+      stepThinking: 'Evaluando...',
       approval: {
-        title: 'Aprobación requerida',
-        badge: 'Humano en el ciclo',
-        description: 'Discrepancia menor detectada (+0.4% en volumen de lote químico Q-89 vs. orden de compra). ¿Autorizar conciliación y dispersión en tesorería?',
+        title: 'Autorización de tolerancia',
+        badge: 'FIRMA REQUERIDA',
+        thresholdText: '+0.40% · dentro del umbral permitido',
+        description:
+          'Variación de +20 L en lote químico Q-89 al cierre de báscula (5,020 L vs. 5,000 L en OC). ¿Autorizar ajuste de inventario y dispersión en tesorería?',
         approveBtn: 'Aprobar orden',
         rejectBtn: 'Rechazar orden',
-        approvedMsg: '✓ Orden PO-2026-894 autorizada. Asiento contable aplicado y enviado a tesorería. Reiniciando ciclo...',
-        rejectedMsg: '✕ Orden PO-2026-894 rechazada. Lote transferido a cuarentena para auditoría manual. Reiniciando ciclo...',
+        approvedMsg: '✓ Conciliación ejecutada en ERP (18ms)',
+        rejectedMsg: 'Orden devuelta a compras para revisión',
+        restartBtn: 'Reiniciar simulación',
       },
     },
     telemetry: {
       kpis: {
         throughput: 'Throughput',
-        throughputSub: 'req / segundo',
+        throughputSub: 'solicitudes / seg',
         latency: 'Latencia p95',
         latencySub: 'tiempo de respuesta',
-        uptime: 'Uptime Global',
-        uptimeSub: 'SLA contractual 99.9%',
-        alerts: 'Alertas Activas',
+        uptime: 'Disponibilidad',
+        uptimeSub: 'SLA productivo 99.9%',
+        alerts: 'Alertas activas',
         alertsSub: 'tasa de error 0.01%',
       },
-      chartTitle: 'Tráfico de Red y Latencia Transaccional',
-      chartSubtitle: 'Muestreo en tiempo real cada 1.5s',
+      chartTitle: 'Tráfico transaccional y latencia en cola',
+      chartSubtitle: 'Muestreo en vivo cada 1.5 s',
       legendPurple: 'Throughput (k req/s)',
-      legendChampagne: 'Latencia de Cola (ms)',
-      servicesTitle: 'Estado de Microservicios Core',
+      legendChampagne: 'Latencia en cola (ms)',
+      servicesTitle: 'Estado de servicios críticos',
       healthy: 'operativo',
       degraded: 'degradado',
       cpuLabel: 'CPU',
     },
     workflows: {
-      searchPlaceholder: 'Buscar comando o flujo (ej. ERP, Docker, LLM, Postgres)...',
-      noResults: 'No se encontraron comandos para',
+      searchPlaceholder: 'Filtrar comando o integración (ej. ERP, Docker, LLM, Postgres)...',
+      noResults: 'Sin coincidencias para',
       clearSearch: 'Limpiar filtro',
-      executedNotice: '✓ Pipeline disparado con éxito:',
+      executedNotice: '✓ Rutina ejecutada en el clúster:',
       categories: {
-        infra: 'Infraestructura y Nube',
-        integrations: 'Integraciones ERP y Datos',
-        ai: 'Modelos de Lenguaje e Inferencia',
+        infra: 'Infraestructura y cómputo',
+        integrations: 'Integraciones ERP y datos',
+        ai: 'Modelos e inferencia',
       },
       commands: [
         {
           id: 'connect-db',
-          name: 'Conectar base de datos',
-          desc: 'PostgreSQL primario con pool de conexiones pgBouncer y SSL',
+          name: 'Conectar clúster PostgreSQL',
+          desc: 'Instancia primaria con pool de conexiones pgBouncer y TLS 1.3',
           group: 'infra',
           badge: 'PostgreSQL',
           icon: Database,
@@ -146,48 +147,46 @@ const COPY = {
         {
           id: 'deploy-docker',
           name: 'Desplegar contenedor Docker',
-          desc: 'Build inmutable y despliegue rolling a clúster de producción',
+          desc: 'Imagen inmutable con actualización progresiva sin corte de servicio',
           group: 'infra',
           badge: 'Docker',
           icon: Box,
         },
         {
           id: 'sync-erp',
-          name: 'Sincronizar ERP',
-          desc: 'Extracción delta bidireccional con tu ERP',
+          name: 'Sincronizar catálogo y pólizas ERP',
+          desc: 'Replicación diferencial bidireccional con tu ERP',
           group: 'integrations',
           badge: 'ERP',
           icon: RefreshCw,
         },
         {
           id: 'schedule-workflow',
-          name: 'Programar workflow',
-          desc: 'Disparador cron distribuido con reintentos y cola Dead-Letter',
+          name: 'Programar corte distribuido',
+          desc: 'Ejecución cron con reintentos exponenciales y cola de fallos (DLQ)',
           group: 'integrations',
           badge: 'Cron',
           icon: Clock,
         },
         {
           id: 'invoke-llm',
-          name: 'Invocar modelo LLM',
-          desc: 'Inferencia streaming con validación JSON Schema y guardrails',
+          name: 'Ejecutar agente de validación',
+          desc: 'Inferencia con salida estructurada JSON Schema y reglas de negocio',
           group: 'ai',
           badge: 'LLM Agent',
           icon: Cpu,
         },
       ],
       diagram: {
-        title: 'Topología de Integraciones en Vivo',
-        subtitle: 'Canal de telemetría bidireccional activo',
+        title: 'Topología de integraciones activas',
+        subtitle: 'Bus de eventos y telemetría bidireccional',
         centralNode: 'SYNX',
         centralSub: 'CONTROL',
       },
     },
   },
   en: {
-    windowTitle: 'synx://control-plane',
     live: 'LIVE',
-    footnote: 'Illustrative simulation of the dashboards we build.',
     tabs: {
       agents: 'AI & Agents',
       telemetry: 'Monitoring & Telemetry',
@@ -198,13 +197,16 @@ const COPY = {
       taskContext: 'Corporate ERP • Plant Intake • NOM-059 Tolerance',
       stepThinking: 'Reasoning...',
       approval: {
-        title: 'Approval required',
-        badge: 'Human-in-the-loop',
-        description: 'Minor discrepancy detected (+0.4% in chemical batch Q-89 volume vs. purchase order). Authorize reconciliation and vendor disbursement?',
+        title: 'Tolerance authorization',
+        badge: 'SIGNATURE REQUIRED',
+        thresholdText: '+0.40% · within allowed threshold',
+        description:
+          'Volume variance of +20 L in chemical batch Q-89 at weighbridge close (5,020 L vs. 5,000 L on PO). Authorize inventory adjustment and treasury disbursement?',
         approveBtn: 'Approve order',
         rejectBtn: 'Reject order',
-        approvedMsg: '✓ Order PO-2026-894 authorized. Ledger entry recorded and dispatched to treasury. Resetting cycle...',
-        rejectedMsg: '✕ Order PO-2026-894 rejected. Batch moved to quarantine for manual review. Resetting cycle...',
+        approvedMsg: '✓ Reconciliation committed to ERP (18ms)',
+        rejectedMsg: 'Order returned to purchasing for review',
+        restartBtn: 'Restart simulation',
       },
     },
     telemetry: {
@@ -364,7 +366,6 @@ export default function AppUiShowcase({ className }) {
   // -------------------------------------------------------------
   const [agentStep, setAgentStep] = useState(0)
   const [approvalStatus, setApprovalStatus] = useState('pending') // 'pending' | 'approved' | 'rejected'
-  const resetTimerRef = useRef(null)
 
   // Step-by-step sequencing
   useEffect(() => {
@@ -378,24 +379,18 @@ export default function AppUiShowcase({ className }) {
     if (agentStep < AGENT_STEPS.length) {
       const timer = setTimeout(() => {
         setAgentStep((prev) => prev + 1)
-      }, 1300)
+      }, 900)
       return () => clearTimeout(timer)
     }
   }, [isVisible, activeTab, agentStep, approvalStatus, reducedMotion])
 
   const handleApproval = useCallback((decision) => {
     setApprovalStatus(decision)
-    if (resetTimerRef.current) clearTimeout(resetTimerRef.current)
-    resetTimerRef.current = setTimeout(() => {
-      setApprovalStatus('pending')
-      setAgentStep(0)
-    }, 3800)
   }, [])
 
-  useEffect(() => {
-    return () => {
-      if (resetTimerRef.current) clearTimeout(resetTimerRef.current)
-    }
+  const handleRestartSimulation = useCallback(() => {
+    setApprovalStatus('pending')
+    setAgentStep(0)
   }, [])
 
   // -------------------------------------------------------------
@@ -520,38 +515,35 @@ export default function AppUiShowcase({ className }) {
         {/* Subtle top edge glow */}
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-synx-glow/50 to-transparent pointer-events-none" />
 
-        {/* Top Window Bar */}
-        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b hairline bg-surface/50 select-none">
-          <div className="flex items-center gap-3">
-            {/* macOS-style chrome dots */}
-            <div className="flex items-center gap-1.5" aria-hidden="true">
-              <span className="h-3 w-3 rounded-full bg-rose-500/80 border border-rose-400/40" />
-              <span className="h-3 w-3 rounded-full bg-amber-500/80 border border-amber-400/40" />
-              <span className="h-3 w-3 rounded-full bg-emerald-500/80 border border-emerald-400/40" />
-            </div>
-
-            {/* Window Title */}
-            <span className="font-mono text-xs text-silver-muted tracking-wider hidden sm:inline-block">
-              {t.windowTitle}
+        {/* Technical Window Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-y-2 gap-x-3 px-4 sm:px-6 py-3.5 border-b hairline bg-surface/50 select-none">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <SynxIsotype size={18} />
+            <span className="font-mono text-[11px] tracking-[0.18em] text-silver font-semibold truncate">
+              SYNX CONTROL PLANE
+            </span>
+            <span className="font-mono text-[11px] text-silver-muted shrink-0">
+              v2.4
             </span>
           </div>
 
-          {/* Center Title on mobile */}
-          <span className="font-mono text-xs text-silver-muted tracking-wider sm:hidden">
-            {t.windowTitle}
-          </span>
+          <div className="flex items-center gap-2 sm:gap-3 ml-auto">
+            <span className="inline-flex items-center px-2 py-0.5 rounded-md border hairline bg-obsidian/50 font-mono text-[10px] tabular-nums text-silver-muted">
+              CLUSTER: QRO-01 · 14ms
+            </span>
 
-          {/* LIVE indicator */}
-          <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-champagne/10 border border-champagne/25">
-            <span className="relative flex h-2 w-2">
-              {!reducedMotion && isVisible && (
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-champagne opacity-75" />
-              )}
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-champagne" />
-            </span>
-            <span className="font-mono text-[10px] font-semibold text-champagne tracking-wider">
-              {t.live}
-            </span>
+            {/* LIVE indicator */}
+            <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-champagne/10 border border-champagne/25">
+              <span className="relative flex h-2 w-2">
+                {!reducedMotion && isVisible && (
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-champagne opacity-75" />
+                )}
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-champagne" />
+              </span>
+              <span className="font-mono text-[10px] font-semibold text-champagne tracking-wider">
+                {t.live}
+              </span>
+            </div>
           </div>
         </div>
 
@@ -606,9 +598,9 @@ export default function AppUiShowcase({ className }) {
           </div>
         </div>
 
-        {/* Tab Content Panels (Fixed stable min-height to prevent layout jump) */}
-        <div className="relative p-4 sm:p-6 md:p-8 min-h-[520px] lg:h-[560px] overflow-hidden flex flex-col justify-start">
-          <AnimatePresence mode="popLayout" initial={false}>
+        {/* Tab Content Panels */}
+        <div className="relative p-4 sm:p-6 md:p-8 pb-6 sm:pb-8 min-h-[520px] flex flex-col justify-start">
+          <AnimatePresence mode="wait" initial={false}>
             {/* ========================================================= */}
             {/* TAB 1: IA Y AGENTES */}
             {/* ========================================================= */}
@@ -622,7 +614,7 @@ export default function AppUiShowcase({ className }) {
                 animate={{ opacity: 1 }}
                 exit={reducedMotion ? undefined : { opacity: 0 }}
                 transition={{ duration: 0.15 }}
-                className="w-full flex-1 flex flex-col space-y-4"
+                className="w-full flex-1 flex flex-col space-y-5"
               >
                 {/* Header Context */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b hairline gap-2">
@@ -635,152 +627,229 @@ export default function AppUiShowcase({ className }) {
                     </p>
                   </div>
                   <div className="inline-flex items-center gap-1.5 self-start sm:self-auto px-2.5 py-1 rounded-lg bg-surface-2 border hairline text-[11px] font-mono text-champagne">
-                    <Sparkles size={12} className="text-champagne" />
+                    <Terminal size={12} className="text-champagne shrink-0" />
                     <span>Agent: synx-core-worker</span>
                   </div>
                 </div>
 
-                {/* Agent Feed Steps */}
-                <div className="space-y-2.5 flex-1">
-                  {/* Step 0: Reasoning */}
-                  {(reducedMotion || agentStep >= 0) && (
-                    <motion.div
-                      initial={reducedMotion ? false : { opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.25 }}
-                      className="p-3.5 rounded-xl bg-surface/70 border hairline flex items-start gap-3"
-                    >
-                      <div className="p-1.5 rounded-lg bg-synx-purple/15 text-synx-glow mt-0.5 shrink-0">
-                        <Bot size={16} />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-semibold text-white">
-                            {language === 'en' ? AGENT_STEPS[0].titleEn : AGENT_STEPS[0].titleEs}
-                          </span>
-                          {!reducedMotion && agentStep === 0 && (
-                            <span className="flex items-center gap-1 font-mono text-[10px] text-synx-glow">
-                              <span className="h-1.5 w-1.5 rounded-full bg-synx-glow animate-pulse" />
-                              {t.agents.stepThinking}
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-xs text-silver-muted mt-1 leading-relaxed">
-                          {language === 'en' ? AGENT_STEPS[0].descEn : AGENT_STEPS[0].descEs}
-                        </p>
-                      </div>
-                    </motion.div>
-                  )}
+                {/* 2-Column Layout: Left Compact Git/CI Execution Tree (60%) + Right Tolerance Authorization Card (40%) */}
+                <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-6 items-start flex-1">
+                  {/* Left Column: Execution Pipeline Tree */}
+                  <div className="lg:col-span-3">
+                    <div className="relative ml-2 pl-4 sm:pl-5 border-l hairline space-y-2.5">
+                      {/* Step 0: Autonomous Reasoning */}
+                      {(reducedMotion || agentStep >= 0) && (
+                        <motion.div
+                          initial={reducedMotion ? false : { opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.22, ease: 'easeOut' }}
+                          className="relative p-3 rounded-xl bg-surface/70 border hairline"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="absolute -left-[21px] sm:-left-[25px] top-4 h-2.5 w-2.5 rounded-full bg-obsidian border-2 border-synx-glow ring-4 ring-obsidian"
+                          />
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <Waypoints size={15} className="text-synx-glow shrink-0" />
+                              <span className="text-xs font-semibold text-white truncate">
+                                {language === 'en' ? AGENT_STEPS[0].titleEn : AGENT_STEPS[0].titleEs}
+                              </span>
+                            </div>
 
-                  {/* Steps 1 to 4: Tool Calls */}
-                  {AGENT_STEPS.slice(1).map((step, idx) => {
-                    const stepIndex = idx + 1
-                    const isVisibleStep = reducedMotion || agentStep >= stepIndex
-
-                    if (!isVisibleStep) return null
-
-                    return (
-                      <motion.div
-                        key={step.tool}
-                        initial={reducedMotion ? false : { opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.25 }}
-                        className="p-3.5 rounded-xl bg-surface-2/60 border hairline flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
-                      >
-                        <div className="flex items-start sm:items-center gap-3 min-w-0">
-                          <span className="px-2 py-0.5 rounded font-mono text-xs font-semibold bg-obsidian text-synx-glow border hairline shrink-0">
-                            {step.tool}
-                          </span>
-                          <p className="text-xs text-silver truncate">
-                            {language === 'en' ? step.outputEn : step.outputEs}
+                            {!reducedMotion && agentStep === 0 ? (
+                              <span className="inline-flex items-center gap-1.5 px-1.5 py-0.5 rounded border hairline bg-transparent font-mono text-[10px] text-silver-muted shrink-0">
+                                <span className="h-1.5 w-1.5 rounded-full bg-champagne animate-pulse" />
+                                <span>{t.agents.stepThinking}</span>
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border hairline bg-transparent font-mono text-[10px] text-silver-muted shrink-0">
+                                <Check size={12} className="text-champagne shrink-0" />
+                                <span>200 OK</span>
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs text-silver-muted mt-1 leading-snug truncate">
+                            {language === 'en' ? AGENT_STEPS[0].descEn : AGENT_STEPS[0].descEs}
                           </p>
-                        </div>
+                        </motion.div>
+                      )}
 
-                        <div className="flex items-center gap-3 shrink-0 self-end sm:self-auto">
-                          <span className="font-mono text-[11px] tabular-nums text-silver-muted">
-                            {step.latency}
-                          </span>
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                            <Check size={11} />
-                            {step.status}
-                          </span>
-                        </div>
-                      </motion.div>
-                    )
-                  })}
+                      {/* Steps 1 to 4: Tool Calls */}
+                      {AGENT_STEPS.slice(1).map((step, idx) => {
+                        const stepIndex = idx + 1
+                        const isVisibleStep = reducedMotion || agentStep >= stepIndex
 
-                  {/* Step 5: Approval Required Card */}
-                  {(reducedMotion || agentStep >= AGENT_STEPS.length) && (
-                    <motion.div
-                      initial={reducedMotion ? false : { opacity: 0, scale: 0.98 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.3 }}
-                      className="p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-surface-2 to-surface border border-synx-purple/30 shadow-lg relative overflow-hidden"
-                    >
+                        if (!isVisibleStep) return null
+
+                        return (
+                          <motion.div
+                            key={step.tool}
+                            initial={reducedMotion ? false : { opacity: 0, y: 6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.22, ease: 'easeOut' }}
+                            className="relative px-3 py-2.5 rounded-xl bg-surface-2/60 border hairline"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="absolute -left-[20px] sm:-left-[24px] top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-champagne/80 ring-4 ring-obsidian"
+                            />
+
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex items-center gap-2 min-w-0">
+                                <span className="px-1.5 py-0.5 rounded font-mono text-xs font-semibold bg-obsidian text-synx-glow border hairline shrink-0">
+                                  {step.tool}
+                                </span>
+                                <span className="font-mono text-[11px] text-silver-muted truncate">
+                                  {step.query}
+                                </span>
+                              </div>
+
+                              <div className="flex items-center gap-2 shrink-0">
+                                <span className="font-mono text-[11px] tabular-nums text-silver-muted">
+                                  {step.latency}
+                                </span>
+                                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border hairline bg-transparent font-mono text-[10px] text-silver-muted">
+                                  <Check size={12} className="text-champagne shrink-0" />
+                                  <span>200 OK</span>
+                                </span>
+                              </div>
+                            </div>
+
+                            <p className="text-xs text-silver truncate mt-1">
+                              {language === 'en' ? step.outputEn : step.outputEs}
+                            </p>
+                          </motion.div>
+                        )
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Right Column: Highlighted Tolerance Authorization Card */}
+                  <div className="lg:col-span-2">
+                    <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-surface-2 to-surface border border-synx-purple/30 shadow-lg relative overflow-hidden space-y-3.5">
                       <div className="absolute top-0 right-0 w-32 h-32 bg-synx-glow/10 rounded-full blur-2xl pointer-events-none" />
 
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          <ShieldAlert size={18} className="text-champagne shrink-0" />
-                          <h4 className="text-sm font-semibold text-white tracking-tight">
-                            {t.agents.approval.title}
-                          </h4>
+                      <div className="flex items-start justify-between gap-2 relative z-10">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <ShieldAlert size={17} className="text-champagne shrink-0" />
+                            <h4 className="text-sm font-semibold text-white tracking-tight">
+                              {t.agents.approval.title}
+                            </h4>
+                          </div>
+                          <span className="font-mono text-[11px] text-silver-muted block mt-1">
+                            PO #2026-894 • NOM-059
+                          </span>
                         </div>
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-mono tracking-wider font-semibold uppercase bg-champagne/15 text-champagne border border-champagne/30">
-                          {t.agents.approval.badge}
+
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-mono tracking-wider font-semibold uppercase bg-transparent text-champagne border hairline shrink-0">
+                          {approvalStatus === 'pending' && (
+                            <span className="h-1.5 w-1.5 rounded-full bg-champagne animate-pulse shrink-0" />
+                          )}
+                          <span>{t.agents.approval.badge}</span>
                         </span>
                       </div>
 
-                      <p className="text-xs text-silver mt-2 leading-relaxed">
+                      {/* Threshold Deviation Visual Indicator */}
+                      <div className="p-3 rounded-xl bg-obsidian/70 border hairline space-y-2 relative z-10">
+                        <div className="flex items-center justify-between font-mono text-[10px] tabular-nums text-silver-muted">
+                          <span>-0.50%</span>
+                          <span>0.00%</span>
+                          <span>+0.50%</span>
+                        </div>
+
+                        <div className="relative h-2 w-full rounded-full bg-surface-2 border hairline">
+                          <span
+                            aria-hidden="true"
+                            className="absolute left-1/2 top-0 bottom-0 w-px bg-white/25"
+                          />
+                          <div
+                            aria-hidden="true"
+                            className="absolute left-1/2 top-0 bottom-0 w-[40%] rounded-r-full bg-gradient-to-r from-synx-purple/60 to-champagne"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute left-[90%] top-1/2 -translate-x-1/2 -translate-y-1/2 h-3.5 w-1.5 rounded-sm bg-champagne border border-obsidian shadow-[0_0_8px_rgba(230,213,184,0.8)]"
+                          />
+                        </div>
+
+                        <div className="flex items-center justify-between gap-2 pt-0.5">
+                          <span className="font-mono text-[11px] tabular-nums text-champagne font-medium">
+                            {t.agents.approval.thresholdText}
+                          </span>
+                          <span className="font-mono text-[10px] tabular-nums text-silver-muted shrink-0">
+                            ±0.50%
+                          </span>
+                        </div>
+                      </div>
+
+                      <p className="text-xs text-silver leading-relaxed relative z-10">
                         {t.agents.approval.description}
                       </p>
 
                       {/* Interactive Approval Actions */}
-                      <div className="mt-4 pt-3 border-t hairline flex flex-wrap items-center justify-between gap-3">
-                        {approvalStatus === 'pending' ? (
-                          <div className="flex items-center gap-3 w-full sm:w-auto">
-                            <button
-                              type="button"
-                              onClick={() => handleApproval('approved')}
-                              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-synx-purple hover:bg-synx-purple/90 border border-synx-glow/30 shadow-sm transition-transform active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-champagne"
+                      <div className="pt-3 border-t hairline relative z-10" aria-live="polite">
+                        <AnimatePresence mode="wait" initial={false}>
+                          {approvalStatus === 'pending' ? (
+                            <motion.div
+                              key="pending"
+                              initial={reducedMotion ? false : { opacity: 0, scale: 0.97 }}
+                              animate={{ opacity: 1, scale: 1 }}
+                              exit={reducedMotion ? undefined : { opacity: 0, scale: 0.97 }}
+                              transition={{ duration: 0.2, ease: 'easeOut' }}
+                              className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center lg:items-stretch xl:items-center gap-2.5"
                             >
-                              <Check size={14} />
-                              {t.agents.approval.approveBtn}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleApproval('rejected')}
-                              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-silver-muted hover:text-white bg-white/5 hover:bg-white/10 border hairline transition-transform active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-champagne"
+                              <button
+                                type="button"
+                                onClick={() => handleApproval('approved')}
+                                className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-obsidian bg-[linear-gradient(135deg,#E2E8F0_0%,#E6D5B8_100%)] border border-white/40 shadow-[0_8px_24px_-8px_rgba(230,213,184,0.45),0_0_0_1px_rgba(168,85,247,0.15)] transition-transform active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-champagne cursor-pointer"
+                              >
+                                <Check size={14} strokeWidth={2.2} className="shrink-0" />
+                                <span>{t.agents.approval.approveBtn}</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleApproval('rejected')}
+                                className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-silver hover:text-white glass hairline border hover:bg-white/10 transition-transform active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-champagne cursor-pointer"
+                              >
+                                <X size={14} className="shrink-0" />
+                                <span>{t.agents.approval.rejectBtn}</span>
+                              </button>
+                            </motion.div>
+                          ) : (
+                            <motion.div
+                              key={approvalStatus}
+                              initial={reducedMotion ? false : { opacity: 0, scale: 0.97 }}
+                              animate={{ opacity: 1, scale: 1 }}
+                              exit={reducedMotion ? undefined : { opacity: 0, scale: 0.97 }}
+                              transition={{ duration: 0.2, ease: 'easeOut' }}
+                              className="p-3 rounded-xl bg-obsidian/80 border hairline space-y-2.5"
                             >
-                              <X size={14} />
-                              {t.agents.approval.rejectBtn}
-                            </button>
-                          </div>
-                        ) : (
-                          <motion.div
-                            initial={{ opacity: 0, y: 4 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className={cn(
-                              'w-full p-2.5 rounded-xl border text-xs font-mono flex items-center gap-2',
-                              approvalStatus === 'approved'
-                                ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
-                                : 'bg-rose-500/10 text-rose-300 border-rose-500/30'
-                            )}
-                          >
-                            <span>
-                              {approvalStatus === 'approved'
-                                ? t.agents.approval.approvedMsg
-                                : t.agents.approval.rejectedMsg}
-                            </span>
-                          </motion.div>
-                        )}
-
-                        <span className="font-mono text-[11px] text-silver-muted hidden sm:inline-block">
-                          PO #2026-894 • NOM-059
-                        </span>
+                              <p
+                                className={cn(
+                                  'text-xs font-mono leading-relaxed',
+                                  approvalStatus === 'approved' ? 'text-champagne' : 'text-silver'
+                                )}
+                              >
+                                {approvalStatus === 'approved'
+                                  ? t.agents.approval.approvedMsg
+                                  : t.agents.approval.rejectedMsg}
+                              </p>
+                              <button
+                                type="button"
+                                onClick={handleRestartSimulation}
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg glass hairline border text-[11px] font-mono text-silver hover:text-champagne transition-transform active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-champagne cursor-pointer"
+                              >
+                                <RefreshCw size={12} className="shrink-0" />
+                                <span>{t.agents.approval.restartBtn}</span>
+                              </button>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
                       </div>
-                    </motion.div>
-                  )}
+                    </div>
+                  </div>
                 </div>
               </motion.div>
             )}
@@ -837,7 +906,7 @@ export default function AppUiShowcase({ className }) {
                       {t.telemetry.kpis.uptime}
                     </span>
                     <div className="mt-1 flex items-baseline gap-1.5">
-                      <span className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-emerald-400">
+                      <span className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-silver">
                         {kpiMetrics.uptime}
                       </span>
                     </div>
@@ -854,8 +923,8 @@ export default function AppUiShowcase({ className }) {
                       <span className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-white">
                         {kpiMetrics.alerts}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-400">
-                        <Check size={10} /> 0 crit
+                      <span className="inline-flex items-center gap-1 text-[10px] font-mono text-silver-muted">
+                        <Check size={12} className="text-champagne" /> 0 crit
                       </span>
                     </div>
                     <span className="text-[10px] text-silver-muted font-mono mt-0.5 block truncate">
@@ -963,8 +1032,8 @@ export default function AppUiShowcase({ className }) {
                           <span className="font-mono text-silver font-medium truncate">
                             {srv.name}
                           </span>
-                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
-                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-mono uppercase tracking-wider bg-transparent text-silver-muted border hairline shrink-0">
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/50" />
                             {srv.status === 'healthy' ? t.telemetry.healthy : t.telemetry.degraded}
                           </span>
                         </div>
@@ -973,14 +1042,14 @@ export default function AppUiShowcase({ className }) {
                           <div className="flex-1 h-1.5 rounded-full bg-white/5 overflow-hidden">
                             <div
                               className={cn(
-                                'h-full rounded-full transition-[width] duration-700 ease-out',
+                                'h-full w-full rounded-full origin-left transition-transform duration-700 ease-out',
                                 srv.cpu > 80
                                   ? 'bg-amber-400'
                                   : srv.cpu > 65
                                   ? 'bg-champagne'
                                   : 'bg-synx-glow'
                               )}
-                              style={{ width: `${srv.cpu}%` }}
+                              style={{ transform: `scaleX(${srv.cpu / 100})` }}
                             />
                           </div>
                           <span className="font-mono text-xs tabular-nums text-silver-muted w-9 text-right shrink-0">
@@ -1045,12 +1114,17 @@ export default function AppUiShowcase({ className }) {
                     initial={{ opacity: 0, y: -4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs font-mono text-emerald-300 flex items-center justify-between gap-2"
+                    className="p-2.5 rounded-xl bg-surface-2/90 border hairline text-xs font-mono text-silver flex items-center justify-between gap-2"
                   >
-                    <span>
-                      {t.workflows.executedNotice} <strong>{executedNotice}</strong>
+                    <span className="flex items-center gap-1.5 truncate">
+                      <Check size={12} className="text-champagne shrink-0" />
+                      <span>
+                        {t.workflows.executedNotice} <strong className="text-white">{executedNotice}</strong>
+                      </span>
                     </span>
-                    <span className="text-[10px] text-emerald-400/80">[OK 200 • 34ms]</span>
+                    <span className="px-1.5 py-0.5 rounded border hairline bg-transparent text-[10px] text-silver-muted shrink-0">
+                      200 OK · 34ms
+                    </span>
                   </motion.div>
                 )}
 
@@ -1066,7 +1140,7 @@ export default function AppUiShowcase({ className }) {
                             key={cmd.id}
                             type="button"
                             onClick={() => handleCommandClick(cmd)}
-                            className="w-full text-left p-3 rounded-xl bg-surface-2/40 hover:bg-surface-2/80 border hairline hover:border-white/20 transition-all active:scale-[0.98] group flex items-center justify-between gap-3 focus-visible:ring-2 focus-visible:ring-champagne"
+                            className="w-full text-left p-3 rounded-xl bg-surface-2/40 hover:bg-surface-2/80 border hairline hover:border-white/20 transition-[transform,background-color,border-color] active:scale-[0.96] group flex items-center justify-between gap-3 focus-visible:ring-2 focus-visible:ring-champagne"
                           >
                             <div className="flex items-center gap-3 min-w-0">
                               <div className="p-2 rounded-lg bg-obsidian border hairline text-synx-glow group-hover:text-champagne transition-colors shrink-0">
@@ -1193,15 +1267,15 @@ export default function AppUiShowcase({ className }) {
                         {/* Perimeter Node 1: PostgreSQL */}
                         <g>
                           <rect x="15" y="34" width="86" height="34" rx="8" fill="#161329" stroke="rgba(226, 232, 240, 0.12)" />
-                          <circle cx="27" cy="51" r="3" fill="#10B981" />
+                          <circle cx="27" cy="51" r="3" fill="#E6D5B8" />
                           <text x="59" y="47" textAnchor="middle" fill="#E2E8F0" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="600">PostgreSQL</text>
                           <text x="59" y="58" textAnchor="middle" fill="#94A3B8" fontSize="7.5" fontFamily="JetBrains Mono, monospace">pgBouncer</text>
                         </g>
 
-                        
+                        {/* Perimeter Node 2: ERP */}
                         <g>
                           <rect x="239" y="34" width="86" height="34" rx="8" fill="#161329" stroke="rgba(226, 232, 240, 0.12)" />
-                          <circle cx="251" cy="51" r="3" fill="#10B981" />
+                          <circle cx="251" cy="51" r="3" fill="#E6D5B8" />
                           <text x="283" y="47" textAnchor="middle" fill="#E2E8F0" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="600">ERP</text>
                           <text x="283" y="58" textAnchor="middle" fill="#94A3B8" fontSize="7.5" fontFamily="JetBrains Mono, monospace">Core</text>
                         </g>
@@ -1209,7 +1283,7 @@ export default function AppUiShowcase({ className }) {
                         {/* Perimeter Node 3: Docker */}
                         <g>
                           <rect x="15" y="152" width="86" height="34" rx="8" fill="#161329" stroke="rgba(226, 232, 240, 0.12)" />
-                          <circle cx="27" cy="169" r="3" fill="#10B981" />
+                          <circle cx="27" cy="169" r="3" fill="#E6D5B8" />
                           <text x="59" y="165" textAnchor="middle" fill="#E2E8F0" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="600">Docker</text>
                           <text x="59" y="176" textAnchor="middle" fill="#94A3B8" fontSize="7.5" fontFamily="JetBrains Mono, monospace">Cluster k8s</text>
                         </g>
@@ -1279,11 +1353,6 @@ export default function AppUiShowcase({ className }) {
           </AnimatePresence>
         </div>
       </div>
-
-      {/* Honest Footnote */}
-      <p className="mt-3 text-center text-xs text-silver-muted tracking-wide font-sans">
-        {t.footnote}
-      </p>
     </div>
   )
 }
