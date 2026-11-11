@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight, ChevronDown, MessageCircle } from 'lucide-react'
+import MicroSlats from './reactbits/MicroSlats'
 import BlurText from './reactbits/BlurText'
 import SynxLogo from './brand/SynxLogo'
 import { COPY } from '../content/synx'
@@ -16,14 +17,14 @@ export default function Hero() {
   const t = COPY[language] ?? COPY.es
   const sectionRef = useRef(null)
 
-  // Hero-local parallax: the ambient background drifts slower than the page, the copy drifts
+  // Hero-local parallax: the slats sink slower than the page, the copy drifts
   // up and fades, so leaving the hero feels like a camera pulling back.
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] })
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '20%'])
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.05])
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '28%'])
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08])
   const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '-14%'])
   const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
-  const vignette = useTransform(scrollYProgress, [0, 1], [0.7, 0.98])
+  const vignette = useTransform(scrollYProgress, [0, 1], [0.6, 0.95])
 
   const headlineWords = (t.hero.headline || '').split(' ').length
   // Everything under the title waits for the title to land.
@@ -47,30 +48,19 @@ export default function Hero() {
       id="top"
       className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-obsidian px-4 pb-24 pt-32 sm:px-6 sm:pb-28 sm:pt-36 lg:pt-40"
     >
-      {/* Clean high-end atmospheric background: smooth, zero lag, zero wire/antenna clutter */}
+      {/* Original MicroSlats wave background from nexocore */}
       <motion.div
         aria-hidden="true"
         style={shouldReduceMotion ? undefined : { y: bgY, scale: bgScale }}
-        className="pointer-events-none absolute inset-0 overflow-hidden"
+        className="absolute inset-0"
       >
-        {/* Soft violet spotlight centered above title */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] rounded-full bg-gradient-to-b from-purple-600/18 via-indigo-700/10 to-transparent blur-[120px]" />
-        {/* Subtle accent glow bottom-right */}
-        <div className="absolute -bottom-20 right-1/4 w-[500px] h-[400px] rounded-full bg-purple-900/12 blur-[140px]" />
-        {/* Fine, subtle technical dot grid */}
-        <div
-          className="absolute inset-0 opacity-[0.035]"
-          style={{
-            backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.8) 1px, transparent 0)',
-            backgroundSize: '24px 24px',
-          }}
-        />
+        <MicroSlats className="absolute inset-0" />
       </motion.div>
 
-      <motion.div
+      {/* Balanced radial mask: ensures 100% text legibility in the center while keeping the purple wave slats luminous and vibrant on flanks & bottom */}
+      <div
         aria-hidden="true"
-        style={shouldReduceMotion ? undefined : { opacity: vignette }}
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_60%_at_50%_48%,rgba(7,6,14,0.75)_0%,rgba(7,6,14,0.92)_60%,rgba(7,6,14,0.99)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_78%_65%_at_50%_46%,rgba(7,6,14,0.85)_0%,rgba(7,6,14,0.55)_50%,rgba(7,6,14,0.12)_100%)]"
       />
 
       {/* Letterbox bars: a quiet nod to the "title card" opening */}
@@ -97,11 +87,11 @@ export default function Hero() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-obsidian/75 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-obsidian/75 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-obsidian via-obsidian/85 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-obsidian via-obsidian/60 to-transparent"
       />
 
       <motion.div

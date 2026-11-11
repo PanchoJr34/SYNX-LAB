@@ -140,12 +140,13 @@ export default function Pricing() {
                   borderRadius="1rem"
                   color="#8b5cf6"
                   highlightColor="#e6d5b8"
+                  backgroundColor="#0f0d1c"
                   speed={0.4}
                   scale={3.6}
                   intensity={1.2}
                   bloom={0.8}
                   fade={0.52}
-                  className="border-champagne/60 shadow-[0_0_50px_-15px_rgba(124,58,237,0.35)] ring-1 ring-champagne/30"
+                  className="border-champagne/60 shadow-[0_0_50px_-15px_rgba(124,58,237,0.35)] ring-1 ring-champagne/30 bg-[#0f0d1c]"
                 >
                   <div className="absolute top-0 left-0 right-0 flex justify-center -mt-6">
                     <span className="rounded-b-lg bg-synx-champagne px-4 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-obsidian shadow-sm">

@@ -308,24 +308,33 @@ export default function LanyardBadge({
           ref={strapPathRef}
           d="M 160 10 Q 160 95 160 180"
           fill="none"
-          stroke={`url(#strap-weave-${name.toLowerCase()})`}
-          strokeWidth="16"
+          stroke={bandColor}
+          strokeWidth="20"
           strokeLinecap="round"
           filter={`url(#strap-shadow-${name.toLowerCase()})`}
         />
 
-        {/* Strap Center Highlight Line */}
+        {/* Inner fabric weave texture highlight */}
         <path
           d="M 160 10 Q 160 95 160 180"
           fill="none"
-          stroke="rgba(255,255,255,0.25)"
-          strokeWidth="1"
-          strokeDasharray="2 4"
+          stroke="rgba(255,255,255,0.2)"
+          strokeWidth="16"
+          strokeLinecap="round"
+        />
+
+        {/* Satin sheen center thread */}
+        <path
+          d="M 160 10 Q 160 95 160 180"
+          fill="none"
+          stroke="rgba(255,255,255,0.4)"
+          strokeWidth="2"
+          strokeLinecap="round"
         />
 
         {/* Top Wall Mounting Anchor Ring */}
-        <circle cx="160" cy="10" r="7" fill="#1c192d" stroke="#524873" strokeWidth="2.5" />
-        <circle cx="160" cy="10" r="3" fill="#ffffff" opacity="0.6" />
+        <circle cx="160" cy="10" r="10" fill="#0c0b16" stroke="#a855f7" strokeWidth="3" />
+        <circle cx="160" cy="10" r="4" fill="#ffffff" opacity="0.9" />
       </svg>
 
       {/* 3D Physical Badge Container */}
