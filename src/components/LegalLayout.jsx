@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion'
 import { ArrowLeft } from 'lucide-react'
-import Backdrop from './backdrop/Backdrop'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import { Link } from '../router'
@@ -12,8 +11,7 @@ export default function LegalLayout({ title, updated, children }) {
   const { language } = useAppSettings()
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden text-silver">
-      <Backdrop />
+    <div className="relative min-h-screen overflow-x-hidden bg-obsidian text-silver">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[600px] bg-[radial-gradient(ellipse_80%_50%_at_50%_0%,rgba(124,58,237,0.18)_0%,transparent_70%)]"

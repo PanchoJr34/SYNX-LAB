@@ -5,7 +5,6 @@ import Navbar from './components/Navbar'
 import WhatsAppFloat from './components/WhatsAppFloat'
 import TermsPage from './components/TermsPage'
 import PrivacyPage from './components/PrivacyPage'
-import Backdrop from './components/backdrop/Backdrop'
 import Hero from './components/Hero'
 import Showcase from './components/sections/Showcase'
 import Solutions from './components/sections/Solutions'
@@ -24,8 +23,7 @@ export default function App() {
   if (path === '/privacidad') return <PrivacyPage />
 
   return (
-    <div className="relative min-h-screen overflow-x-clip text-silver">
-      <Backdrop />
+    <div className="relative min-h-screen overflow-x-clip bg-obsidian text-silver">
       <ScrollProgress />
       <ScrollToTop />
       <Navbar />
@@ -45,4 +43,3 @@ export default function App() {
     </div>
   )
 }
-
