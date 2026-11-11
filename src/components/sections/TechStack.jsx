@@ -42,7 +42,6 @@ const MARQUEE_ROW_2 = [
 
 const COPY = {
   es: {
-    eyebrow: 'Stack y normativas',
     title: 'Stack tecnológico, infraestructura y normativas',
     description:
       'Las herramientas, lenguajes y normativas con las que construimos, desplegamos y auditamos sistemas en producción.',
@@ -100,7 +99,6 @@ const COPY = {
     ],
   },
   en: {
-    eyebrow: 'Stack & compliance',
     title: 'Technology stack, infrastructure & compliance',
     description:
       'The tools, languages and standards we use to build, deploy and audit production systems.',
@@ -201,12 +199,9 @@ export function TechStack() {
     >
       <div className="mx-auto max-w-7xl px-6 py-24 sm:py-32">
         <div className="mb-10">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-champagne">
-            {t.eyebrow}
-          </p>
           <h2
             id="stack-heading"
-            className="mt-3 font-display text-3xl font-bold tracking-tight text-silver sm:text-5xl [text-wrap:balance]"
+            className="font-display text-3xl font-bold tracking-tight text-silver sm:text-5xl [text-wrap:balance]"
           >
             {t.title}
           </h2>

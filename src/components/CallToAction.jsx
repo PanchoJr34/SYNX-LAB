@@ -205,11 +205,8 @@ export function CallToAction() {
               {/* Left Column */}
               <div className="flex flex-col justify-between border-b hairline p-7 sm:p-12 lg:border-b-0 lg:border-r">
                 <div>
-                  <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+                  <div className="mb-8">
                     <SynxLogo size={32} />
-                    <span className="font-mono text-xs uppercase tracking-[0.25em] text-champagne">
-                      {t.eyebrow}
-                    </span>
                   </div>
 
                   <h2

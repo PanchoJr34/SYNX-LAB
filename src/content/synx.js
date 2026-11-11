@@ -29,13 +29,11 @@ export const COPY = {
       ],
     },
     showcase: {
-      eyebrow: 'Consola de Arquitectura',
       heading: 'Control y visibilidad de la operación técnica',
       subheading:
         'Telemetría en tiempo real, flujos de datos auditables y control de servicios empresariales en una vista técnica unificada.',
     },
     solutions: {
-      eyebrow: 'Ingeniería Especializada',
       heading: 'Sistemas diseñados para resolver operaciones complejas',
       subheading:
         'Combinamos ingeniería de software, modelos de inteligencia artificial e infraestructura física sobre fundamentos técnicos sólidos.',
@@ -46,7 +44,6 @@ export const COPY = {
           description:
             'Plataformas ERP, CRM y portales internos diseñados desde cero alrededor de los flujos reales de tu empresa, sin costos de licencias por usuario.',
           tags: ['ERP y CRM', 'Portales internos', 'Bases de datos'],
-          cipher: 'ERP://CORE',
         },
         {
           id: 'ai-agents-automation',
@@ -54,7 +51,6 @@ export const COPY = {
           description:
             'Agentes autónomos para tareas repetitivas, canalización de datos operativos y generación asistida de contenido y prospección B2B.',
           tags: ['Agentes autónomos', 'Automatización', 'Modelos LLM'],
-          cipher: 'AI://AGENT',
         },
         {
           id: 'industrial-iot-scada',
@@ -62,7 +58,6 @@ export const COPY = {
           description:
             'Sistemas SCADA, telemetría IoT y monitoreo de planta en tiempo real con bitácoras auditables preparadas para normas como NOM-059 e ISO.',
           tags: ['SCADA e IoT', 'Monitoreo en planta', 'Norma NOM-059'],
-          cipher: 'IOT://SCADA',
         },
         {
           id: 'cloud-architecture',
@@ -70,7 +65,6 @@ export const COPY = {
           description:
             'Infraestructura serverless y bases de datos distribuidas en Firebase y Google Cloud Platform, conectadas mediante APIs robustas y seguras.',
           tags: ['Firebase y GCP', 'APIs REST', 'Seguridad cloud'],
-          cipher: 'CLOUD://GCP',
         },
         {
           id: 'mobile-web-engineering',
@@ -78,7 +72,6 @@ export const COPY = {
           description:
             'Aplicaciones nativas y multiplataforma para iOS, Android y navegadores modernos, diseñadas para responder rápido con baja latencia y modo offline.',
           tags: ['iOS y Android', 'React y Vite', 'Offline-first'],
-          cipher: 'EDGE://STACK',
         },
         {
           id: 'onsite-infrastructure',
@@ -86,7 +79,6 @@ export const COPY = {
           description:
             'Instalación de cámaras IP/CCTV, cableado estructurado, configuración de servidores y mantenimiento preventivo exclusivo en el estado de Morelos.',
           tags: ['CCTV y cámaras IP', 'Cableado y redes', 'Solo en Morelos'],
-          cipher: 'INFRA://SITE',
         },
       ],
       moreServices: {
@@ -131,13 +123,11 @@ export const COPY = {
       },
     },
     projects: {
-      eyebrow: 'Casos Reales',
       heading: 'Sistemas en producción activa',
       subheading:
         'Software desplegado en planta, plataformas corporativas y arquitecturas de alto rendimiento funcionando en operaciones diarias.',
     },
     method: {
-      eyebrow: 'Metodología',
       heading: 'Un proceso de ingeniería predecible y transparente',
       subheading:
         'Cada proyecto avanza con entregas verificables, pruebas sistemáticas y comunicación técnica directa sin intermediarios.',
@@ -189,7 +179,6 @@ export const COPY = {
       ],
     },
     impact: {
-      eyebrow: 'Compromiso y Resultados',
       heading: 'Cifras reales y compromisos verificables',
       subheading:
         'Respaldamos cada proyecto con tiempos de respuesta garantizados, casos de estudio comprobables y un NDA disponible antes de compartir detalles.',
@@ -225,13 +214,11 @@ export const COPY = {
       ],
     },
     pricing: {
-      eyebrow: 'Modelos de Inversión',
       heading: 'Inversión estructurada para cada etapa',
       subheading:
         'El software a la medida no tiene un precio de catálogo estándar, pero sí esquemas de trabajo estructurados y predecibles.',
     },
     cta: {
-      eyebrow: 'Contacto',
       heading: 'Hablemos de tu proyecto',
       subheading: 'Diseñemos la arquitectura correcta para tu empresa',
       description:
@@ -337,13 +324,11 @@ export const COPY = {
       ],
     },
     showcase: {
-      eyebrow: 'Architecture Console',
       heading: 'Complete control and operational visibility',
       subheading:
         'Real-time telemetry, auditable data flows, and enterprise service management unified in a single command interface.',
     },
     solutions: {
-      eyebrow: 'Specialized Engineering',
       heading: 'Systems engineered for complex operations',
       subheading:
         'We unite software engineering, artificial intelligence models, and physical infrastructure on sound technical foundations.',
@@ -354,7 +339,6 @@ export const COPY = {
           description:
             'Custom ERP, CRM, and internal portals designed around your actual workflows, free from per-seat licensing fees.',
           tags: ['ERP & CRM', 'Internal portals', 'Databases'],
-          cipher: 'ERP://CORE',
         },
         {
           id: 'ai-agents-automation',
@@ -362,7 +346,6 @@ export const COPY = {
           description:
             'Autonomous agents for repetitive tasks, operational data routing, and AI-assisted content generation and B2B workflows.',
           tags: ['Autonomous agents', 'Workflow automation', 'LLM integration'],
-          cipher: 'AI://AGENT',
         },
         {
           id: 'industrial-iot-scada',
@@ -370,7 +353,6 @@ export const COPY = {
           description:
             'SCADA architectures, IoT telemetry, and real-time plant monitoring with immutable audit trails built for NOM-059 and ISO standards.',
           tags: ['SCADA & IoT', 'Plant monitoring', 'NOM-059 compliance'],
-          cipher: 'IOT://SCADA',
         },
         {
           id: 'cloud-architecture',
@@ -378,7 +360,6 @@ export const COPY = {
           description:
             'Serverless infrastructure and distributed databases on Firebase and Google Cloud Platform, connected via secure, hardened APIs.',
           tags: ['Firebase & GCP', 'REST APIs', 'Cloud security'],
-          cipher: 'CLOUD://GCP',
         },
         {
           id: 'mobile-web-engineering',
@@ -386,7 +367,6 @@ export const COPY = {
           description:
             'Native and cross-platform applications for iOS, Android, and modern browsers, engineered for low latency and offline resilience.',
           tags: ['iOS & Android', 'React & Vite', 'Offline-first'],
-          cipher: 'EDGE://STACK',
         },
         {
           id: 'onsite-infrastructure',
@@ -394,7 +374,6 @@ export const COPY = {
           description:
             'On-site deployment of IP/CCTV surveillance, structured cabling, server rack setup, and scheduled maintenance exclusively in Morelos.',
           tags: ['CCTV & IP cameras', 'Structured cabling', 'Morelos on-site'],
-          cipher: 'INFRA://SITE',
         },
       ],
       moreServices: {
@@ -439,13 +418,11 @@ export const COPY = {
       },
     },
     projects: {
-      eyebrow: 'Case Studies',
       heading: 'Systems running in production',
       subheading:
         'Platforms deployed on factory floors, corporate portals, and high-performance software supporting daily business operations.',
     },
     method: {
-      eyebrow: 'Methodology',
       heading: 'A disciplined and predictable engineering process',
       subheading:
         'Every project advances through verifiable milestones, structured testing, and direct communication with lead engineers.',
@@ -497,7 +474,6 @@ export const COPY = {
       ],
     },
     impact: {
-      eyebrow: 'Commitment & Track Record',
       heading: 'Verifiable numbers and firm commitments',
       subheading:
         'We stand behind every engagement with clear response times, verifiable case studies, and an NDA available before you share details.',
@@ -533,13 +509,11 @@ export const COPY = {
       ],
     },
     pricing: {
-      eyebrow: 'Investment Models',
       heading: 'Structured investment for every stage',
       subheading:
         'Custom software does not fit a rigid catalog price, but our engagements are structured with clear deliverables and total transparency.',
     },
     cta: {
-      eyebrow: 'Contact',
       heading: "Let's discuss your project",
       subheading: "Let's engineer the right solution for your business",
       description:

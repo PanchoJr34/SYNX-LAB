@@ -39,12 +39,9 @@ export function Showcase() {
           transition={{ duration: 0.55, ease: [0.23, 1, 0.32, 1] }}
           className="mx-auto max-w-3xl text-center mb-14 sm:mb-16"
         >
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-champagne">
-            {t.eyebrow}
-          </p>
           <h2
             id="showcase-heading"
-            className="mt-4 font-display text-3xl sm:text-5xl font-bold tracking-tight text-silver [text-wrap:balance]"
+            className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-silver [text-wrap:balance]"
           >
             {renderSplitHeading(t.heading)}
           </h2>

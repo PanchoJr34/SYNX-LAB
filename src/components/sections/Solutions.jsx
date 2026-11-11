@@ -3,7 +3,6 @@ import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { COPY } from '../../content/synx'
 import { useAppSettings } from '../../context/AppSettings'
 import SpotlightCard from '../reactbits/SpotlightCard'
-import CipherText from '../reactbits/CipherText'
 import TiltedCard from '../reactbits/TiltedCard'
 import { cn } from '../../lib/cn'
 
@@ -35,12 +34,12 @@ const BENTO_LAYOUT = [
 
 function ErpModulesVisual({ active }) {
   const modules = [
-    { code: 'ERP.CORE', meta: 'SYNC // 99.9%', highlight: true },
-    { code: 'CRM.PIPE', meta: 'B2B // LIVE', highlight: false },
-    { code: 'INV.LOT', meta: 'STOCK // OK', highlight: false },
-    { code: 'FIN.LDGR', meta: 'AUDIT // TX', highlight: true },
-    { code: 'HR.PORTAL', meta: 'RBAC // SSO', highlight: false },
-    { code: 'BI.QUERY', meta: '14ms // SQL', highlight: false },
+    { highlight: true },
+    { highlight: false },
+    { highlight: false },
+    { highlight: true },
+    { highlight: false },
+    { highlight: false },
   ]
 
   return (
@@ -51,7 +50,7 @@ function ErpModulesVisual({ active }) {
       <div className="grid grid-cols-3 gap-2">
         {modules.map((mod, idx) => (
           <motion.div
-            key={mod.code}
+            key={idx}
             animate={
               active
                 ? {
@@ -74,9 +73,7 @@ function ErpModulesVisual({ active }) {
             )}
           >
             <div className="flex items-center justify-between gap-1">
-              <span className="font-mono text-[10px] font-semibold tracking-wider text-silver truncate">
-                {mod.code}
-              </span>
+              <div className="h-1.5 w-10 rounded bg-silver/25" />
               <span
                 className={cn(
                   'h-1.5 w-1.5 rounded-full shrink-0',
@@ -84,9 +81,7 @@ function ErpModulesVisual({ active }) {
                 )}
               />
             </div>
-            <span className="font-mono text-[9px] text-silver-muted truncate">
-              {mod.meta}
-            </span>
+            <div className="h-1 w-6 rounded bg-silver-muted/20" />
           </motion.div>
         ))}
       </div>
@@ -214,9 +209,8 @@ function ScadaTelemetryVisual({ active }) {
       aria-hidden="true"
       className="relative w-full h-28 rounded-2xl border hairline bg-obsidian/70 p-3.5 flex flex-col justify-between overflow-hidden"
     >
-      <div className="flex items-center justify-between text-[10px] font-mono">
-        <span className="text-silver-muted">NOM-059 // PLC</span>
-        <span className="text-champagne">99.98% OK</span>
+      <div className="flex items-center justify-end text-[10px] font-mono">
+        <span className="text-champagne">99.98%</span>
       </div>
 
       <div className="relative flex items-end justify-between gap-1.5 h-14 pt-2">
@@ -254,9 +248,9 @@ function ScadaTelemetryVisual({ active }) {
 
 function CloudStackVisual({ active }) {
   const layers = [
-    { label: 'EDGE // API GATEWAY', badge: 'TLS 1.3', accent: 'border-champagne/35' },
-    { label: 'CLOUD RUN // WORKERS', badge: 'AUTO-SCALE', accent: 'border-synx-glow/40' },
-    { label: 'FIRESTORE & POSTGRES', badge: 'MULTI-REGION', accent: 'hairline' },
+    { label: 'API Gateway', badge: 'TLS 1.3', accent: 'border-champagne/35' },
+    { label: 'Cloud Run', badge: 'Auto-scale', accent: 'border-synx-glow/40' },
+    { label: 'Firestore & Postgres', badge: 'Multi-region', accent: 'hairline' },
   ]
 
   return (
@@ -308,13 +302,10 @@ function WebMobileVisual({ active }) {
     >
       {/* Browser shell */}
       <div className="flex-1 h-full rounded-xl border hairline bg-surface/80 p-2.5 flex flex-col justify-between">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1">
-            <span className="h-1.5 w-1.5 rounded-full bg-silver-muted/50" />
-            <span className="h-1.5 w-1.5 rounded-full bg-silver-muted/50" />
-            <span className="h-1.5 w-1.5 rounded-full bg-silver-muted/50" />
-          </div>
-          <span className="font-mono text-[8px] text-silver-muted">PWA // VITE</span>
+        <div className="flex items-center gap-1">
+          <span className="h-1.5 w-1.5 rounded-full bg-silver-muted/50" />
+          <span className="h-1.5 w-1.5 rounded-full bg-silver-muted/50" />
+          <span className="h-1.5 w-1.5 rounded-full bg-silver-muted/50" />
         </div>
         <div className="grid grid-cols-3 gap-1.5 my-auto">
           <div className="col-span-2 h-6 rounded bg-obsidian/80 border hairline p-1 flex items-center">
@@ -327,10 +318,7 @@ function WebMobileVisual({ active }) {
           </div>
           <div className="h-6 rounded bg-synx-purple/20 border border-synx-glow/30" />
         </div>
-        <div className="flex items-center justify-between text-[8px] font-mono text-champagne">
-          <span>OFFLINE-FIRST</span>
-          <span>60 FPS</span>
-        </div>
+        <div className="h-1.5 w-16 rounded bg-silver-muted/20" />
       </div>
 
       {/* Mobile device frame */}
@@ -344,9 +332,8 @@ function WebMobileVisual({ active }) {
           <div className="h-2 w-full rounded-sm bg-synx-purple/30" />
           <div className="h-2 w-3/4 rounded-sm bg-champagne/30" />
         </div>
-        <div className="flex items-center justify-center gap-1">
+        <div className="flex items-center justify-center">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          <span className="font-mono text-[7px] text-silver">SYNC</span>
         </div>
       </motion.div>
     </div>
@@ -354,14 +341,7 @@ function WebMobileVisual({ active }) {
 }
 
 function OnsiteInfraVisual({ active }) {
-  const nodes = [
-    { id: 'CAM-01', status: 'REC' },
-    { id: 'CAM-02', status: 'REC' },
-    { id: 'NVR-CORE', status: 'RAID' },
-    { id: 'VLAN-10', status: '10GbE' },
-    { id: 'RACK-A1', status: 'UPS' },
-    { id: 'SITE-MOR', status: '24/7' },
-  ]
+  const nodes = [0, 1, 2, 3, 4, 5]
 
   return (
     <div
@@ -369,15 +349,13 @@ function OnsiteInfraVisual({ active }) {
       className="relative w-full h-28 rounded-2xl border hairline bg-obsidian/70 p-3 flex flex-col justify-between overflow-hidden"
     >
       <div className="grid grid-cols-3 gap-1.5 h-full">
-        {nodes.map((node, idx) => (
+        {nodes.map((idx) => (
           <div
-            key={node.id}
+            key={idx}
             className="rounded-lg border hairline bg-surface/75 px-2 py-1.5 flex flex-col justify-between"
           >
             <div className="flex items-center justify-between gap-1">
-              <span className="font-mono text-[8.5px] text-silver font-medium truncate">
-                {node.id}
-              </span>
+              <div className="h-1.5 w-7 rounded bg-silver/25" />
               <motion.span
                 animate={
                   active
@@ -393,7 +371,7 @@ function OnsiteInfraVisual({ active }) {
                 className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0"
               />
             </div>
-            <span className="font-mono text-[8px] text-champagne">{node.status}</span>
+            <div className="h-1 w-5 rounded bg-champagne/30" />
           </div>
         ))}
       </div>
@@ -441,12 +419,9 @@ export function Solutions() {
           transition={{ duration: 0.55, ease: [0.23, 1, 0.32, 1] }}
           className="max-w-3xl mb-14 sm:mb-16"
         >
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-champagne">
-            {t.eyebrow}
-          </p>
           <h2
             id="solutions-heading"
-            className="mt-4 font-display text-3xl sm:text-5xl font-bold tracking-tight text-silver [text-wrap:balance]"
+            className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-silver [text-wrap:balance]"
           >
             {renderSplitHeading(t.heading)}
           </h2>
@@ -471,12 +446,7 @@ export function Solutions() {
               >
                 <div className="flex flex-col h-full justify-between gap-6">
                   <div>
-                    <div className="flex items-center justify-between gap-3 mb-4">
-                      <CipherText
-                        text={card.cipher}
-                        trigger="both"
-                        className="font-mono text-champagne text-xs tracking-wider"
-                      />
+                    <div className="flex items-center justify-end mb-4">
                       <span
                         aria-hidden="true"
                         className="font-mono text-[11px] text-silver-muted/60"

@@ -3,7 +3,6 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { COPY } from '../../content/synx'
 import { useAppSettings } from '../../context/AppSettings'
 import ScrollStack, { ScrollStackItem } from '../reactbits/ScrollStack'
-import CipherText from '../reactbits/CipherText'
 
 function renderSplitHeading(text) {
   const words = (text || '').trim().split(/\s+/)
@@ -22,7 +21,7 @@ function renderSplitHeading(text) {
   )
 }
 
-function StepCardBody({ step, index, total }) {
+function StepCardBody({ step }) {
   return (
     <div className="relative overflow-hidden">
       {/* Subtle top highlight */}
@@ -32,14 +31,9 @@ function StepCardBody({ step, index, total }) {
       />
 
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[180px_1fr_320px] gap-6 lg:gap-10 items-start">
-        <div className="flex items-baseline lg:flex-col justify-between gap-3">
-          <CipherText
-            text={step.number}
-            trigger="view"
-            className="font-mono text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-none text-synx-metallic [&>span]:text-synx-metallic"
-          />
-          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-silver-muted">
-            STEP // 0{index + 1} — 0{total}
+        <div>
+          <span className="font-mono text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-none text-synx-metallic">
+            {step.number}
           </span>
         </div>
 
@@ -96,8 +90,6 @@ export function Method() {
     return () => mq.removeListener(handleChange)
   }, [])
 
-  const totalSteps = t.steps.length
-
   return (
     <section
       id="method"
@@ -112,12 +104,9 @@ export function Method() {
           transition={{ duration: 0.55, ease: [0.23, 1, 0.32, 1] }}
           className="max-w-3xl mb-14 sm:mb-16"
         >
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-champagne">
-            {t.eyebrow}
-          </p>
           <h2
             id="method-heading"
-            className="mt-4 font-display text-3xl sm:text-5xl font-bold tracking-tight text-silver [text-wrap:balance]"
+            className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-silver [text-wrap:balance]"
           >
             {renderSplitHeading(t.heading)}
           </h2>
@@ -134,7 +123,7 @@ export function Method() {
                 topOffset={96 + index * 28}
                 className="p-8 sm:p-10 lg:p-12 bg-surface/95 backdrop-blur-xl"
               >
-                <StepCardBody step={step} index={index} total={totalSteps} />
+                <StepCardBody step={step} />
               </ScrollStackItem>
             ))}
           </ScrollStack>
@@ -153,7 +142,7 @@ export function Method() {
                 }}
                 className="relative w-full rounded-3xl bg-surface border hairline p-6 sm:p-8 shadow-2xl"
               >
-                <StepCardBody step={step} index={index} total={totalSteps} />
+                <StepCardBody step={step} />
               </motion.article>
             ))}
           </div>
