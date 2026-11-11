@@ -171,22 +171,8 @@ export default function Hero() {
             {t.hero.subheadline}
           </motion.p>
 
-          <motion.ul
-            {...fadeUp(1)}
-            className="mt-7 flex max-w-2xl flex-wrap items-center justify-center gap-2"
-          >
-            {t.hero.focus.map((item) => (
-              <li
-                key={item}
-                className="hairline rounded-full border bg-obsidian/65 px-3.5 py-1 text-xs font-medium text-silver backdrop-blur-md"
-              >
-                {item}
-              </li>
-            ))}
-          </motion.ul>
-
           <motion.div
-            {...fadeUp(2)}
+            {...fadeUp(1)}
             className="mt-10 flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4"
           >
             <a

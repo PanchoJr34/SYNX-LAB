@@ -103,29 +103,19 @@ function MediaPreviewContainer({
   )
 }
 
-/* 1. Preview visual para Sistemas Empresariales (ERP / CRM) */
+/* 1. Preview visual para Sistemas Empresariales (ERP / CRM): Video en aspect ratio original 1500x450 (10:3) */
 function ErpPreviewVisual() {
   return (
-    <MediaPreviewContainer
-      imageSrc="/images/projects/crm-mantenimiento-dashboard.png"
-      caption="Panel central de control y órdenes"
-      badge="Operación en vivo"
-      alt="Tablero del sistema ERP y CRM en tiempo real"
-    >
-      <div className="p-4 w-full h-full flex flex-col justify-between">
-        <div className="grid grid-cols-3 gap-2">
-          {['Ventas y CRM', 'Inventarios', 'Finanzas'].map((col, idx) => (
-            <div key={idx} className="rounded-lg border hairline bg-surface/80 p-2 text-center">
-              <span className="font-mono text-[10px] text-silver font-semibold">{col}</span>
-            </div>
-          ))}
-        </div>
-        <div className="space-y-1.5">
-          <div className="h-2 w-3/4 rounded bg-synx-glow/30" />
-          <div className="h-2 w-1/2 rounded bg-champagne/30" />
-        </div>
-      </div>
-    </MediaPreviewContainer>
+    <div className="relative aspect-[10/3] w-full overflow-hidden rounded-xl border hairline bg-black shadow-inner flex items-center justify-center">
+      <video
+        src="/videos/sistemas.webm"
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="h-full w-full object-contain"
+      />
+    </div>
   )
 }
 
@@ -294,22 +284,8 @@ export function Solutions() {
                     </p>
                   </div>
 
-                  <div className="space-y-4">
+                  <div>
                     <PillarCardVisual id={card.id} active={activeVisuals} />
-
-                    <ul
-                      aria-label={card.title}
-                      className="flex flex-wrap gap-2 pt-1"
-                    >
-                      {card.tags.map((tag) => (
-                        <li
-                          key={tag}
-                          className="rounded-full border hairline bg-obsidian/60 px-3 py-1 font-mono text-[11px] text-silver"
-                        >
-                          {tag}
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                 </div>
               </SpotlightCard>

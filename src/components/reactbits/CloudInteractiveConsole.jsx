@@ -27,15 +27,15 @@ export default function CloudInteractiveConsole({ className = '' }) {
         className
       )}
     >
-      {/* Video de nubes limpio y visible sin textos ni botones sobrepuestos */}
-      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border hairline bg-black shadow-inner">
+      {/* Video de nubes completo en su relación de aspecto original (1500x450, 10:3) sin recortar */}
+      <div className="relative aspect-[10/3] w-full overflow-hidden rounded-xl border hairline bg-black shadow-inner flex items-center justify-center">
         <video
           src="/videos/nubes.webm"
           autoPlay
           loop
           muted
           playsInline
-          className="h-full w-full object-cover"
+          className="h-full w-full object-contain"
         />
       </div>
 

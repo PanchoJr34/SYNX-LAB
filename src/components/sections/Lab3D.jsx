@@ -485,17 +485,6 @@ export default function Lab3D() {
                     ))}
                   </ul>
                 </div>
-
-                <div className="pt-4 border-t hairline flex flex-wrap gap-1.5">
-                  {card.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-0.5 rounded-full bg-obsidian/75 border hairline text-[11px] font-mono text-silver-muted"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
               </SpotlightCard>
             )
           })}
