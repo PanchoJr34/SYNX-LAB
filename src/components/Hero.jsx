@@ -1,141 +1,176 @@
-import { motion } from 'framer-motion'
-import { ArrowRight, MessageCircle, MapPin } from 'lucide-react'
-import HeroTerminal from './HeroTerminal'
-import NexoLogo from './NexoLogo'
+import { motion, useReducedMotion } from 'framer-motion'
+import { ArrowRight, ChevronDown, MessageCircle } from 'lucide-react'
+import MicroSlats from './reactbits/MicroSlats'
+import ShinyText from './reactbits/ShinyText'
+import BlurText from './reactbits/BlurText'
+import { COPY } from '../content/synx'
 import { useAppSettings } from '../context/AppSettings'
+import { navigateToHash } from '../router'
 import { PRIMARY_WHATSAPP } from '../whatsapp'
-
-const COPY = {
-  es: {
-    eyebrow: 'Morelos, México — Ingeniería de software B2B',
-    titleStart: 'Software empresarial diseñado ',
-    titleHighlight: 'para operaciones reales.',
-    description:
-      'NexoCore es una firma de ingeniería de software para empresas de manufactura, finanzas e infraestructura. Construimos sistemas internos, plataformas web y automatización de procesos sobre una arquitectura pensada para el negocio, no para una demo.',
-    ctaPrimary: 'Solicitar cotización',
-    ctaSecondary: 'Ver proyectos',
-    ctaWhatsapp: 'Cotizar por WhatsApp',
-    focusLabel: 'Enfoque',
-    focus: ['Manufactura', 'Finanzas', 'Infraestructura', 'Automatización de procesos'],
-  },
-  en: {
-    eyebrow: 'Morelos, Mexico — B2B software engineering',
-    titleStart: 'Enterprise software built ',
-    titleHighlight: 'for real operations.',
-    description:
-      'NexoCore is a software engineering firm for manufacturing, finance, and infrastructure companies. We build internal systems, web platforms, and process automation on an architecture designed for the business, not for a demo.',
-    ctaPrimary: 'Request a quote',
-    ctaSecondary: 'View projects',
-    ctaWhatsapp: 'Quote via WhatsApp',
-    focusLabel: 'Focus',
-    focus: ['Manufacturing', 'Finance', 'Infrastructure', 'Process automation'],
-  },
-}
 
 export default function Hero() {
   const { language } = useAppSettings()
-  const t = COPY[language]
+  const shouldReduceMotion = useReducedMotion()
+  const t = COPY[language] ?? COPY.es
+
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: shouldReduceMotion ? 0 : 0.09,
+        delayChildren: shouldReduceMotion ? 0 : 0.08,
+      },
+    },
+  }
+
+  const itemVariants = {
+    hidden: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: shouldReduceMotion ? 0 : 0.55,
+        ease: [0.23, 1, 0.32, 1],
+      },
+    },
+  }
 
   return (
-    <section id="top" className="relative overflow-hidden px-6 pb-24 pt-36 sm:pt-44">
-      <div className="mx-auto max-w-7xl">
-        <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-[1.05fr_1fr]">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={{
-              hidden: {},
-              visible: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
-            }}
-          >
-            <motion.div
-              variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}
-              transition={{ duration: 0.5 }}
-              className="mb-6 flex items-center gap-3"
-            >
-              <NexoLogo size={36} />
-              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-                <MapPin size={13} className="text-cyan-600 dark:text-cyan-400" />
-                {t.eyebrow}
-              </span>
-            </motion.div>
+    <section
+      id="top"
+      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-obsidian px-4 pb-24 pt-32 sm:px-6 sm:pb-28 sm:pt-36 lg:pt-40"
+    >
+      <MicroSlats className="absolute inset-0" />
 
-            <motion.h1
-              variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }}
-              transition={{ duration: 0.55 }}
-              className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl xl:text-6xl"
-            >
-              {t.titleStart}
-              <span className="text-cyan-600 dark:text-[#00E5FF]">{t.titleHighlight}</span>
-            </motion.h1>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_78%_65%_at_50%_46%,rgba(7,6,14,0.9)_0%,rgba(7,6,14,0.68)_52%,rgba(7,6,14,0.28)_100%)]"
+      />
 
-            <motion.p
-              variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}
-              transition={{ duration: 0.5 }}
-              className="mt-6 max-w-xl text-balance text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg"
-            >
-              {t.description}
-            </motion.p>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-obsidian/75 to-transparent"
+      />
 
-            <motion.div
-              variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}
-              transition={{ duration: 0.5 }}
-              className="mt-6 flex flex-wrap gap-2"
-            >
-              {t.focus.map((f) => (
-                <span
-                  key={f}
-                  className="rounded-md border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 dark:border-white/10 dark:text-slate-400"
-                >
-                  {f}
-                </span>
-              ))}
-            </motion.div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-obsidian via-obsidian/85 to-transparent"
+      />
 
-            <motion.div
-              variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}
-              transition={{ duration: 0.5 }}
-              className="mt-10 flex flex-wrap items-center gap-4"
-            >
-              <motion.a
-                href="#contact"
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                className="group inline-flex items-center gap-2 rounded-md bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-slate-800 hover:shadow-[0_0_20px_-4px_rgba(0,229,255,0.5)] dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100"
-              >
-                {t.ctaPrimary}
-                <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
-              </motion.a>
-              <motion.a
-                href="#projects"
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-2 rounded-md border border-slate-300 px-6 py-3.5 text-sm font-semibold text-slate-700 transition-colors duration-200 hover:border-slate-400 dark:border-white/15 dark:text-slate-200 dark:hover:border-white/30"
-              >
-                {t.ctaSecondary}
-              </motion.a>
-              <a
-                href={PRIMARY_WHATSAPP.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300"
-              >
-                <MessageCircle size={16} />
-                {t.ctaWhatsapp}
-              </a>
-            </motion.div>
+      <div className="relative z-10 mx-auto w-full max-w-5xl">
+        <motion.div
+          key={language}
+          initial="hidden"
+          animate="visible"
+          variants={containerVariants}
+          className="mx-auto flex max-w-4xl flex-col items-center text-center"
+        >
+          <motion.div variants={itemVariants} className="max-w-full">
+            <div className="glass hairline inline-flex max-w-full items-center gap-2.5 rounded-full border px-4 py-1.5 font-mono text-[11px] tracking-[0.2em] shadow-[0_8px_30px_-6px_rgba(124,58,237,0.3)]">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 shrink-0 rounded-full bg-champagne shadow-[0_0_8px_#e6d5b8]"
+              />
+              <ShinyText
+                text={t.hero.badge}
+                className="break-words text-center leading-relaxed"
+              />
+            </div>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="relative w-full max-w-lg mx-auto lg:max-w-none"
-          >
-            <HeroTerminal />
+          <motion.div variants={itemVariants} className="mt-7 w-full">
+            <BlurText
+              as="h1"
+              text={t.hero.headline}
+              highlight={t.hero.headlineHighlightFrom}
+              highlightClassName="text-synx-metallic"
+              className="text-balance font-display text-5xl font-bold leading-[1.02] tracking-tight text-silver sm:text-6xl lg:text-7xl"
+            />
           </motion.div>
-        </div>
+
+          <motion.p
+            variants={itemVariants}
+            className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-silver-muted"
+          >
+            {t.hero.subheadline}
+          </motion.p>
+
+          <motion.ul
+            variants={itemVariants}
+            className="mt-7 flex max-w-2xl flex-wrap items-center justify-center gap-2"
+          >
+            {t.hero.focus.map((item) => (
+              <li
+                key={item}
+                className="hairline rounded-full border bg-obsidian/65 px-3.5 py-1 text-xs font-medium text-silver backdrop-blur-md"
+              >
+                {item}
+              </li>
+            ))}
+          </motion.ul>
+
+          <motion.div
+            variants={itemVariants}
+            className="mt-10 flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4"
+          >
+            <a
+              href="#contact"
+              onClick={navigateToHash('#contact')}
+              className="bg-synx-champagne group inline-flex w-full items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold text-obsidian shadow-[0_10px_32px_-6px_rgba(230,213,184,0.4)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_38px_-6px_rgba(230,213,184,0.55)] active:scale-[0.96] sm:w-auto"
+            >
+              <span>{t.hero.ctaPrimary}</span>
+              <ArrowRight
+                size={16}
+                strokeWidth={2}
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              />
+            </a>
+
+            <a
+              href="#showcase"
+              onClick={navigateToHash('#showcase')}
+              className="glass hairline inline-flex w-full items-center justify-center gap-2 rounded-full border px-7 py-3.5 text-sm font-semibold text-silver transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 hover:border-silver/30 hover:bg-surface/85 active:scale-[0.96] sm:w-auto"
+            >
+              <span>{t.hero.ctaSecondary}</span>
+            </a>
+
+            <a
+              href={PRIMARY_WHATSAPP.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-silver-muted transition-colors duration-200 hover:text-champagne"
+            >
+              <MessageCircle
+                size={16}
+                strokeWidth={1.75}
+                aria-hidden="true"
+                className="text-champagne transition-transform duration-200 group-hover:scale-110"
+              />
+              <span>{t.hero.ctaWhatsapp}</span>
+            </a>
+          </motion.div>
+        </motion.div>
       </div>
+
+      <a
+        href="#showcase"
+        onClick={navigateToHash('#showcase')}
+        aria-label={t.hero.ctaSecondary}
+        className="hairline absolute bottom-6 left-1/2 z-10 hidden h-10 w-6 -translate-x-1/2 items-start justify-center rounded-full border bg-obsidian/50 p-1.5 text-silver-muted backdrop-blur-sm transition-colors duration-200 hover:border-champagne/40 hover:text-champagne sm:inline-flex"
+      >
+        <motion.span
+          animate={shouldReduceMotion ? { y: 0 } : { y: [0, 6, 0] }}
+          transition={
+            shouldReduceMotion
+              ? { duration: 0 }
+              : { duration: 2.2, repeat: Infinity, ease: 'easeInOut' }
+          }
+          className="inline-flex"
+        >
+          <ChevronDown size={12} aria-hidden="true" />
+        </motion.span>
+      </a>
     </section>
   )
 }
