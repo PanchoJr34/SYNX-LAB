@@ -4,6 +4,7 @@ import { COPY } from '../../content/synx'
 import { useAppSettings } from '../../context/AppSettings'
 import SpotlightCard from '../reactbits/SpotlightCard'
 import TiltedCard from '../reactbits/TiltedCard'
+import DotGrid from '../reactbits/DotGrid'
 import { cn } from '../../lib/cn'
 
 function renderSplitHeading(text) {
@@ -409,8 +410,15 @@ export function Solutions() {
     <section
       id="solutions"
       aria-labelledby="solutions-heading"
-      className="relative py-24 sm:py-32"
+      className="relative isolate py-24 sm:py-32"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-90 [mask-image:radial-gradient(ellipse_75%_70%_at_50%_50%,black_40%,transparent_100%)]"
+      >
+        <DotGrid className="absolute inset-0 -z-10" />
+      </div>
+
       <div className="mx-auto max-w-7xl px-6">
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}

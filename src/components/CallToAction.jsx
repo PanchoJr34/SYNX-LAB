@@ -23,6 +23,7 @@ import { Link } from '../router'
 import { PRIMARY_WHATSAPP, WHATSAPP_NUMBERS } from '../whatsapp'
 import ElectricBorder from './reactbits/ElectricBorder'
 import MicroSlats from './reactbits/MicroSlats'
+import DotGrid from './reactbits/DotGrid'
 import SynxLogo from './brand/SynxLogo'
 import { cn } from '../lib/cn'
 
@@ -171,8 +172,15 @@ export function CallToAction() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="mx-auto max-w-6xl px-6 py-24 sm:py-32"
+      className="relative isolate mx-auto max-w-6xl px-6 py-24 sm:py-32"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-90 [mask-image:radial-gradient(ellipse_75%_70%_at_50%_50%,black_40%,transparent_100%)]"
+      >
+        <DotGrid className="absolute inset-0 -z-10" />
+      </div>
+
       <motion.div
         initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
