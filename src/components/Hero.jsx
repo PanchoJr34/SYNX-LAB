@@ -1,7 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ChevronDown, MessageCircle } from 'lucide-react'
 import MicroSlats from './reactbits/MicroSlats'
-import ShinyText from './reactbits/ShinyText'
 import BlurText from './reactbits/BlurText'
 import { COPY } from '../content/synx'
 import { useAppSettings } from '../context/AppSettings'
@@ -71,20 +70,7 @@ export default function Hero() {
           variants={containerVariants}
           className="mx-auto flex max-w-4xl flex-col items-center text-center"
         >
-          <motion.div variants={itemVariants} className="max-w-full">
-            <div className="glass inline-flex max-w-full items-center gap-2.5 rounded-full border border-[rgba(230,213,184,0.25)] px-4 py-1.5 font-mono text-[11px] tracking-[0.2em] shadow-[0_8px_30px_-6px_rgba(124,58,237,0.3)]">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 shrink-0 rounded-full bg-champagne shadow-[0_0_8px_#e6d5b8]"
-              />
-              <ShinyText
-                text={t.hero.badge}
-                className="break-words text-center leading-relaxed sm:whitespace-nowrap"
-              />
-            </div>
-          </motion.div>
-
-          <motion.div variants={itemVariants} className="mt-7 w-full">
+          <motion.div variants={itemVariants} className="w-full">
             <BlurText
               as="h1"
               text={t.hero.headline}
