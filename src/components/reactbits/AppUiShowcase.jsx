@@ -542,14 +542,14 @@ export default function AppUiShowcase({ className }) {
           </span>
 
           {/* LIVE indicator */}
-          <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25">
+          <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-champagne/10 border border-champagne/25">
             <span className="relative flex h-2 w-2">
               {!reducedMotion && isVisible && (
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-champagne opacity-75" />
               )}
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-champagne" />
             </span>
-            <span className="font-mono text-[10px] font-semibold text-emerald-400 tracking-wider">
+            <span className="font-mono text-[10px] font-semibold text-champagne tracking-wider">
               {t.live}
             </span>
           </div>
@@ -607,8 +607,8 @@ export default function AppUiShowcase({ className }) {
         </div>
 
         {/* Tab Content Panels (Fixed stable min-height to prevent layout jump) */}
-        <div className="p-4 sm:p-6 md:p-8 min-h-[520px] sm:min-h-[540px] md:min-h-[560px] flex flex-col justify-start">
-          <AnimatePresence mode="wait">
+        <div className="relative p-4 sm:p-6 md:p-8 min-h-[520px] lg:h-[560px] overflow-hidden flex flex-col justify-start">
+          <AnimatePresence mode="popLayout" initial={false}>
             {/* ========================================================= */}
             {/* TAB 1: IA Y AGENTES */}
             {/* ========================================================= */}
@@ -618,10 +618,10 @@ export default function AppUiShowcase({ className }) {
                 id="panel-agents"
                 role="tabpanel"
                 aria-labelledby="tab-agents"
-                initial={reducedMotion ? false : { opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-                transition={{ duration: 0.2 }}
+                initial={reducedMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={reducedMotion ? undefined : { opacity: 0 }}
+                transition={{ duration: 0.15 }}
                 className="w-full flex-1 flex flex-col space-y-4"
               >
                 {/* Header Context */}
@@ -794,10 +794,10 @@ export default function AppUiShowcase({ className }) {
                 id="panel-telemetry"
                 role="tabpanel"
                 aria-labelledby="tab-telemetry"
-                initial={reducedMotion ? false : { opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-                transition={{ duration: 0.2 }}
+                initial={reducedMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={reducedMotion ? undefined : { opacity: 0 }}
+                transition={{ duration: 0.15 }}
                 className="w-full flex-1 flex flex-col space-y-5"
               >
                 {/* 4 KPIs Grid */}
@@ -876,7 +876,7 @@ export default function AppUiShowcase({ className }) {
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-4 text-xs font-mono">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-xs font-mono">
                       <div className="flex items-center gap-1.5">
                         <span className="h-2.5 w-2.5 rounded-full bg-[#A855F7]" />
                         <span className="text-silver-muted">{t.telemetry.legendPurple}</span>
@@ -1003,17 +1003,17 @@ export default function AppUiShowcase({ className }) {
                 id="panel-workflows"
                 role="tabpanel"
                 aria-labelledby="tab-workflows"
-                initial={reducedMotion ? false : { opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-                transition={{ duration: 0.2 }}
+                initial={reducedMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={reducedMotion ? undefined : { opacity: 0 }}
+                transition={{ duration: 0.15 }}
                 className="w-full flex-1 flex flex-col space-y-4"
               >
                 {/* Search Bar */}
-                <div className="relative">
+                <div className="relative w-full">
                   <Search
                     size={16}
-                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-silver-muted pointer-events-none"
+                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-silver-muted"
                   />
                   <input
                     type="text"
@@ -1021,7 +1021,7 @@ export default function AppUiShowcase({ className }) {
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={t.workflows.searchPlaceholder}
                     aria-label={t.workflows.searchPlaceholder}
-                    className="w-full pl-10 pr-12 py-2.5 rounded-xl bg-surface-2/80 border hairline text-xs sm:text-sm text-white placeholder:text-silver-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+                    className="w-full pl-10 pr-14 py-2.5 rounded-xl bg-surface-2/80 border hairline text-xs sm:text-sm text-white placeholder:text-silver-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
                   />
                   {searchQuery ? (
                     <button
@@ -1033,7 +1033,7 @@ export default function AppUiShowcase({ className }) {
                       <X size={14} />
                     </button>
                   ) : (
-                    <span className="absolute right-3.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-white/5 border hairline text-[10px] font-mono text-silver-muted pointer-events-none">
+                    <span className="absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-white/5 border hairline text-[10px] font-mono text-silver-muted pointer-events-none">
                       ⌘K
                     </span>
                   )}
@@ -1105,7 +1105,7 @@ export default function AppUiShowcase({ className }) {
                   </div>
 
                   {/* Right Column: Mini Integration Diagram */}
-                  <div className="lg:col-span-5 p-4 rounded-2xl bg-surface-2/30 border hairline flex flex-col gap-3">
+                  <div className="hidden md:flex lg:col-span-5 p-4 rounded-2xl bg-surface-2/30 border hairline flex-col gap-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-semibold text-white tracking-tight">
                         {t.workflows.diagram.title}
@@ -1117,10 +1117,10 @@ export default function AppUiShowcase({ className }) {
                     </div>
 
                     {/* SVG Topology Canvas */}
-                    <div className="relative w-full aspect-[340/220] flex items-center justify-center rounded-xl bg-obsidian/70 border hairline overflow-hidden p-2">
+                    <div className="relative w-full flex items-center justify-center rounded-xl bg-obsidian/70 border hairline overflow-hidden p-2">
                       <svg
                         viewBox="0 0 340 220"
-                        className="w-full h-full select-none"
+                        className="w-full h-auto max-h-[420px] select-none"
                       >
                         <defs>
                           <filter id="purpleGlow" x="-30%" y="-30%" width="160%" height="160%">
@@ -1203,7 +1203,7 @@ export default function AppUiShowcase({ className }) {
                           <rect x="239" y="34" width="86" height="34" rx="8" fill="#161329" stroke="rgba(226, 232, 240, 0.12)" />
                           <circle cx="251" cy="51" r="3" fill="#10B981" />
                           <text x="283" y="47" textAnchor="middle" fill="#E2E8F0" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="600">ERP</text>
-                          <text x="283" y="58" textAnchor="middle" fill="#94A3B8" fontSize="7.5" fontFamily="JetBrains Mono, monospace">S/4HANA</text>
+                          <text x="283" y="58" textAnchor="middle" fill="#94A3B8" fontSize="7.5" fontFamily="JetBrains Mono, monospace">Core</text>
                         </g>
 
                         {/* Perimeter Node 3: Docker */}
