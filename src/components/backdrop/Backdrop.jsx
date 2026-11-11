@@ -1,12 +1,7 @@
-import React, { useMemo } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { usePerfTier } from './perf';
 
-// Silk-like ribbons of thin lines, in the spirit of a wireframe wave. Each
-// ribbon is a family of cubic curves interpolated between two edge curves,
-// with a twist so the strands cross. The SVG is built once; the motion is
-// CSS transforms on each ribbon's <svg>, which the GPU composites without
-// repainting, so the animation costs no JavaScript per frame.
-
+// Silk-like wireframe ribbons interpolated from cubic bezier edge curves.
 const lerp = (a, b, t) => a + (b - a) * t;
 
 function ribbonPaths({ from, to, strands, twist, amp }) {
@@ -17,7 +12,7 @@ function ribbonPaths({ from, to, strands, twist, amp }) {
     const pt = (k) => {
       const x = lerp(from[k][0], to[k][0], t);
       let y = lerp(from[k][1], to[k][1], t);
-      // Middle control points swing in opposite directions: strands cross.
+      // Middle control points swing in opposite directions so strands cross.
       if (k === 1) y += wobble;
       if (k === 2) y -= wobble;
       return `${x.toFixed(1)} ${y.toFixed(1)}`;
@@ -27,8 +22,7 @@ function ribbonPaths({ from, to, strands, twist, amp }) {
   return paths;
 }
 
-// Ribbons in a 1600 x 900 canvas: a main sweep from the left up to the top
-// right (like the reference), a crossing one and a faint lower one.
+// Ribbon configurations: main sweep (a), counter-crossing (b), and lower subtle band (c).
 const RIBBONS = [
   {
     id: 'a',
@@ -38,7 +32,7 @@ const RIBBONS = [
     twist: 1.3,
     amp: 170,
     width: 0.9,
-    opacity: 0.55,
+    opacity: 0.35,
     anim: 'ribbon-a 22s ease-in-out infinite alternate',
   },
   {
@@ -49,7 +43,7 @@ const RIBBONS = [
     twist: 1.8,
     amp: 90,
     width: 0.8,
-    opacity: 0.4,
+    opacity: 0.25,
     anim: 'ribbon-b 28s ease-in-out infinite alternate',
   },
   {
@@ -60,13 +54,12 @@ const RIBBONS = [
     twist: 1.1,
     amp: 70,
     width: 0.8,
-    opacity: 0.22,
+    opacity: 0.15,
     anim: 'ribbon-c 34s ease-in-out infinite alternate',
   },
 ];
 
-// One layer per ribbon: the CSS transform runs on a plain <div> wrapper,
-// which the GPU composites (on SVG content it would repaint every frame).
+// GPU-composited ribbon layer: CSS transforms run on wrapper divs.
 function Ribbons({ moving }) {
   const ribbons = useMemo(() => RIBBONS.map((r) => ({ ...r, paths: ribbonPaths(r) })), []);
   return ribbons.map((r) => (
@@ -75,53 +68,70 @@ function Ribbons({ moving }) {
       className={`absolute inset-[-8%] ${moving(r.id) ? 'will-change-transform' : ''}`}
       style={{ opacity: r.opacity, animation: moving(r.id) ? r.anim : undefined }}
     >
-    <svg className="h-full w-full" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none">
-      <defs>
-        {/* Strands fade in from the left, violet in the middle, blue to the right */}
-        <linearGradient id={`ribbon-${r.id}`} x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#c4b5fd" stopOpacity="0" />
-          <stop offset="0.25" stopColor="#c4b5fd" stopOpacity="0.9" />
-          <stop offset="0.6" stopColor="#a78bfa" />
-          <stop offset="1" stopColor="#60a5fa" stopOpacity="0.85" />
-        </linearGradient>
-      </defs>
-      <g stroke={`url(#ribbon-${r.id})`} strokeWidth={r.width}>
-        {r.paths.map((d, i) => (
-          <path key={i} d={d} />
-        ))}
-      </g>
-    </svg>
+      <svg className="h-full w-full" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <defs>
+          {/* Strand gradient: transparent to silver to purple glow to champagne gold */}
+          <linearGradient id={`ribbon-${r.id}`} x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#e2e8f0" stopOpacity="0" />
+            <stop offset="0.25" stopColor="#e2e8f0" stopOpacity="0.85" />
+            <stop offset="0.58" stopColor="#a855f7" stopOpacity="0.9" />
+            <stop offset="1" stopColor="#e6d5b8" stopOpacity="0.8" />
+          </linearGradient>
+        </defs>
+        <g stroke={`url(#ribbon-${r.id})`} strokeWidth={r.width}>
+          {r.paths.map((d, i) => (
+            <path key={i} d={d} />
+          ))}
+        </g>
+      </svg>
     </div>
   ));
 }
 
-// Fixed behind every section: dark base, soft violet/blue light fields and
-// the line ribbons on top.
-// - 'high' (desktop): every ribbon and light field drifts.
-// - 'mid' (phones, tablets): only the main ribbon moves, so the GPU has a
-//   single moving layer to composite while scrolling.
-// - 'low' (reduced motion / data saver): everything stays still.
+// Ambient backdrop: obsidian base, radial glow fields, silk ribbons, and dust.
 export default function Backdrop() {
   const tier = usePerfTier();
+  const [paused, setPaused] = useState(() => (typeof document !== 'undefined' ? document.hidden : false));
+
+  useEffect(() => {
+    const handleVisibility = () => setPaused(document.hidden);
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => document.removeEventListener('visibilitychange', handleVisibility);
+  }, []);
+
   const animated = tier === 'high';
   const drift = animated ? 'will-change-transform' : '';
   const moving = (id) => animated || (tier === 'mid' && id === 'a');
+
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-background">
-      <div className={`absolute -left-1/4 -top-1/4 h-[80vh] w-[90vw] bg-[radial-gradient(closest-side,rgba(124,58,237,0.42),transparent)] ${animated ? 'animate-[field-a_26s_ease-in-out_infinite_alternate]' : ''} ${drift}`} />
-      <div className={`absolute -right-1/4 top-[10vh] h-[75vh] w-[80vw] bg-[radial-gradient(closest-side,rgba(37,99,235,0.34),transparent)] ${animated ? 'animate-[field-b_32s_ease-in-out_infinite_alternate]' : ''} ${drift}`} />
+    <div
+      aria-hidden="true"
+      data-backdrop-paused={paused ? '' : undefined}
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-obsidian"
+    >
+      {/* Field A: deep purple glow */}
+      <div
+        className={`absolute -left-1/4 -top-1/4 h-[80vh] w-[90vw] bg-[radial-gradient(closest-side,rgba(124,58,237,0.32),transparent)] ${drift}`}
+        style={{ animation: animated ? 'field-a 26s ease-in-out infinite alternate' : undefined }}
+      />
+      {/* Field B: subtle warm champagne glow */}
+      <div
+        className={`absolute -right-1/4 top-[10vh] h-[75vh] w-[80vw] bg-[radial-gradient(closest-side,rgba(230,213,184,0.12),transparent)] ${drift}`}
+        style={{ animation: animated ? 'field-b 32s ease-in-out infinite alternate' : undefined }}
+      />
       <Ribbons moving={moving} />
-      {tier !== 'low' && (
+      {tier === 'high' && (
         <>
-          {/* A soft light that travels along the main ribbon */}
-          <div className="bg-glow-travel absolute left-0 top-0 h-[38vh] w-[46vw] bg-[radial-gradient(closest-side,rgba(196,181,253,0.32),rgba(139,92,246,0.12)_55%,transparent)] will-change-transform" />
-          {/* Fine dust drifting upward (one tiled layer, moved by the GPU) */}
+          {/* Light travelling along the main ribbon */}
+          <div className="bg-glow-travel absolute left-0 top-0 h-[38vh] w-[46vw] bg-[radial-gradient(closest-side,rgba(168,85,247,0.26),rgba(230,213,184,0.10)_55%,transparent)] will-change-transform" />
+          {/* Fine dust drifting upward */}
           <div className="bg-dust absolute inset-x-0 top-0 h-[calc(100%+960px)] will-change-transform" />
         </>
       )}
       <div className="noise-overlay absolute inset-0 opacity-[0.04]" />
-      {/* Keeps text contrast steady over the brightest strands */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(7,6,13,0.05),rgba(7,6,13,0.45))]" />
+      {/* Contrast veil ensuring AA text legibility across all sections */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(7,6,14,0.15),rgba(7,6,14,0.55))]" />
     </div>
   );
 }
+

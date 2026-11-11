@@ -1,12 +1,9 @@
 import { useEffect, useState } from 'react';
 
-// Rough device capability tiers, decided once on load.
-// - 'high': desktop-class device with a mouse -> every WebGL effect.
-// - 'mid' : phones, tablets and modest laptops -> one light background only.
-// - 'low' : reduced motion or data saver -> static gradients, no WebGL.
+// Device performance tiers: high (full motion), mid (main ribbon only), low (static).
 export function detectPerfTier() {
   if (typeof window === 'undefined') return 'low';
-  // ?tier=high|mid|low forces a tier, for testing on any device.
+  // Supports ?tier=high|mid|low query param for testing.
   const forced = new URLSearchParams(window.location.search).get('tier');
   if (['high', 'mid', 'low'].includes(forced)) return forced;
   const mq = (q) => window.matchMedia(q).matches;
@@ -29,3 +26,4 @@ export function usePerfTier() {
   }, []);
   return tier;
 }
+

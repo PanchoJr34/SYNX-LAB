@@ -83,9 +83,10 @@ html {
   background: var(--bg-primary);
 }
 
+/* No body background: with one on both html and body, the body's would paint
+   over the fixed -z-10 page backdrop. */
 body {
   margin: 0;
-  background: var(--bg-primary);
   color: var(--metallic-silver);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -157,7 +158,7 @@ textarea:focus-visible,
 }
 
 
-/* Fixed page backdrop (ported from the CV site): ribbons, travelling glow, dust and grain. */
+/* Ambient backdrop: ribbons, travelling glow, dust, and grain. */
 .noise-overlay {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -186,7 +187,7 @@ textarea:focus-visible,
   to { transform: translate3d(3%, -3%, 0) rotate(-1.5deg); }
 }
 
-/* Travelling light along the main ribbon of the background. */
+/* Light travelling along the main ribbon path. */
 .bg-glow-travel {
   animation: glow-travel 16s ease-in-out infinite;
 }
@@ -198,14 +199,12 @@ textarea:focus-visible,
   100% { transform: translate3d(90vw, -10vh, 0); opacity: 0; }
 }
 
-/* Drifting dust: three tiled dot layers of different sizes, so the pattern
-   does not read as a grid. Each loop moves 960px, a multiple of every tile
-   size, so the loop is seamless. */
+/* Drifting dust: seamless tiled particle layers in lavender, champagne, and silver. */
 .bg-dust {
   background-image:
-    radial-gradient(circle at 20% 30%, rgba(196, 181, 253, 0.55) 0 1px, transparent 1.6px),
-    radial-gradient(circle at 70% 80%, rgba(147, 197, 253, 0.45) 0 1px, transparent 1.6px),
-    radial-gradient(circle at 45% 55%, rgba(237, 233, 254, 0.35) 0 0.8px, transparent 1.3px);
+    radial-gradient(circle at 20% 30%, rgba(196, 181, 253, 0.45) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 70% 80%, rgba(230, 213, 184, 0.40) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 45% 55%, rgba(226, 232, 240, 0.35) 0 0.8px, transparent 1.3px);
   background-size: 240px 240px, 320px 320px, 160px 160px;
   -webkit-mask-image: linear-gradient(to bottom, black, transparent 60%);
   mask-image: linear-gradient(to bottom, black, transparent 60%);
@@ -214,4 +213,11 @@ textarea:focus-visible,
 @keyframes dust-rise {
   to { transform: translate3d(0, -960px, 0); }
 }
+
+/* Pauses backdrop motion when the page or tab is hidden. */
+[data-backdrop-paused],
+[data-backdrop-paused] * {
+  animation-play-state: paused !important;
+}
+
 

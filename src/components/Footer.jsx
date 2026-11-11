@@ -12,7 +12,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="hairline relative border-t bg-obsidian text-silver">
+    <footer className="hairline relative border-t bg-obsidian/70 text-silver">
       <div
         aria-hidden="true"
         className="bg-synx-ribbon pointer-events-none absolute inset-x-0 -top-px h-px opacity-35"
