@@ -54,35 +54,35 @@ export default function ParallaxBackdrop() {
         className="absolute inset-0 synx-grid opacity-75 [mask-image:radial-gradient(ellipse_90%_90%_at_50%_50%,black_30%,transparent_90%)]"
       />
 
-      {/* 2. Floating Atmospheric Nebula Orbs (Positioned across the scroll journey) */}
+      {/* 2. Floating Atmospheric Nebula Orbs - Hardware-accelerated radial gradients without expensive GPU blur filters */}
       {/* Orb 1: Top-Left Purple Nebula */}
       <motion.div
         style={{ y: reduce ? 0 : orb1Y }}
-        className="absolute -left-[10%] top-[5%] h-[55vmax] w-[55vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(124,58,237,0.22)_0%,rgba(124,58,237,0.06)_45%,transparent_70%)] blur-3xl"
+        className="pointer-events-none absolute -left-[10%] top-[5%] h-[55vmax] w-[55vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(124,58,237,0.18)_0%,rgba(124,58,237,0.06)_40%,transparent_70%)]"
       />
 
       {/* Orb 2: Mid-Right Champagne Warm Glow */}
       <motion.div
         style={{ y: reduce ? 0 : orb2Y }}
-        className="absolute -right-[15%] top-[25%] h-[50vmax] w-[50vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(230,213,184,0.14)_0%,rgba(230,213,184,0.03)_50%,transparent_70%)] blur-3xl"
+        className="pointer-events-none absolute -right-[15%] top-[25%] h-[50vmax] w-[50vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(230,213,184,0.12)_0%,rgba(230,213,184,0.03)_45%,transparent_70%)]"
       />
 
       {/* Orb 3: Center Cyber Glow (Covers Solutions & Showcase) */}
       <motion.div
         style={{ y: reduce ? 0 : orb3Y }}
-        className="absolute left-[20%] top-[45%] h-[45vmax] w-[45vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.18)_0%,rgba(124,58,237,0.05)_45%,transparent_70%)] blur-3xl"
+        className="pointer-events-none absolute left-[20%] top-[45%] h-[45vmax] w-[45vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.15)_0%,rgba(124,58,237,0.04)_45%,transparent_70%)]"
       />
 
       {/* Orb 4: Lower Cyan / Deep Indigo Accent (Covers Lab 3D & Mentorias) */}
       <motion.div
         style={{ y: reduce ? 0 : orb4Y }}
-        className="absolute -left-[10%] top-[65%] h-[55vmax] w-[55vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(6,182,212,0.10)_0%,rgba(124,58,237,0.08)_40%,transparent_70%)] blur-3xl"
+        className="pointer-events-none absolute -left-[10%] top-[65%] h-[55vmax] w-[55vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(6,182,212,0.08)_0%,rgba(124,58,237,0.05)_40%,transparent_70%)]"
       />
 
       {/* Orb 5: Bottom Champagne Warmth for Pricing & CTA */}
       <motion.div
         style={{ y: reduce ? 0 : orb1Y }}
-        className="absolute right-[5%] bottom-[5%] h-[48vmax] w-[48vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(230,213,184,0.16)_0%,rgba(168,85,247,0.08)_50%,transparent_70%)] blur-3xl"
+        className="pointer-events-none absolute right-[5%] bottom-[5%] h-[48vmax] w-[48vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(230,213,184,0.14)_0%,rgba(168,85,247,0.06)_45%,transparent_70%)]"
       />
 
       {/* 3. Subtle cybernetic horizontal light beams */}
