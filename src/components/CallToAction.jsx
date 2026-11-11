@@ -26,7 +26,7 @@ import MicroSlats from './reactbits/MicroSlats'
 import SynxLogo from './brand/SynxLogo'
 import { cn } from '../lib/cn'
 
-const BUDGETS = ['$5K – 15K', '$15K – 50K', '$50K – 150K', '$150K+']
+const BUDGETS = ['$5K a $15K', '$15K a $50K', '$50K a $150K', '$150K+']
 const TRUST_ICONS = [Clock, ShieldCheck, MapPin]
 
 function renderSplitHeading(text) {
@@ -152,7 +152,7 @@ export function CallToAction() {
       `${t.subject}: ${sanitize(form.name) || t.newContact}`,
       `${t.email}: ${sanitize(form.email)}`,
       `${t.budgetLabel}: ${BUDGETS[budget]}`,
-      `${t.typeLabel}: ${selectedTypes.join(', ') || '—'}`,
+      `${t.typeLabel}: ${selectedTypes.join(', ') || 'Sin especificar'}`,
       '',
       sanitize(form.message),
     ].join('\n')

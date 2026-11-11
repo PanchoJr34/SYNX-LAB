@@ -1,102 +1,152 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight, ChevronDown, MessageCircle } from 'lucide-react'
 import MicroSlats from './reactbits/MicroSlats'
-import ShinyText from './reactbits/ShinyText'
 import BlurText from './reactbits/BlurText'
+import SynxLogo from './brand/SynxLogo'
 import { COPY } from '../content/synx'
 import { useAppSettings } from '../context/AppSettings'
 import { navigateToHash } from '../router'
 import { PRIMARY_WHATSAPP } from '../whatsapp'
 
+const CINEMA_EASE = [0.16, 1, 0.3, 1]
+
 export default function Hero() {
   const { language } = useAppSettings()
   const shouldReduceMotion = useReducedMotion()
   const t = COPY[language] ?? COPY.es
+  const sectionRef = useRef(null)
 
-  const containerVariants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: shouldReduceMotion ? 0 : 0.09,
-        delayChildren: shouldReduceMotion ? 0 : 0.08,
-      },
-    },
-  }
+  // Hero-local parallax: the slats sink slower than the page, the copy drifts
+  // up and fades, so leaving the hero feels like a camera pulling back.
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] })
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '28%'])
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08])
+  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '-14%'])
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
+  const vignette = useTransform(scrollYProgress, [0, 1], [0.6, 0.95])
 
-  const itemVariants = {
-    hidden: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: shouldReduceMotion ? 0 : 0.55,
-        ease: [0.23, 1, 0.32, 1],
-      },
+  const headlineWords = (t.hero.headline || '').split(' ').length
+  // Everything under the title waits for the title to land.
+  const afterTitle = shouldReduceMotion ? 0 : 0.35 + headlineWords * 0.12 + 0.2
+
+  const fadeUp = (order = 0) => ({
+    initial: shouldReduceMotion ? false : { opacity: 0, y: 14, filter: 'blur(6px)' },
+    animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+    transition: {
+      duration: shouldReduceMotion ? 0 : 0.8,
+      ease: CINEMA_EASE,
+      delay: afterTitle + order * 0.1,
     },
-  }
+  })
+
+  const eyebrow = t.hero.eyebrow ?? ''
 
   return (
     <section
+      ref={sectionRef}
       id="top"
       className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-obsidian px-4 pb-24 pt-32 sm:px-6 sm:pb-28 sm:pt-36 lg:pt-40"
     >
-      <MicroSlats className="absolute inset-0" />
-
-      <div
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_78%_65%_at_50%_46%,rgba(7,6,14,0.9)_0%,rgba(7,6,14,0.68)_52%,rgba(7,6,14,0.28)_100%)]"
+        style={shouldReduceMotion ? undefined : { y: bgY, scale: bgScale }}
+        className="absolute inset-0"
+      >
+        <MicroSlats className="absolute inset-0" />
+      </motion.div>
+
+      <motion.div
+        aria-hidden="true"
+        style={shouldReduceMotion ? undefined : { opacity: vignette }}
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_78%_65%_at_50%_46%,rgba(7,6,14,0.95)_0%,rgba(7,6,14,0.7)_52%,rgba(7,6,14,0.3)_100%)]"
       />
+
+      {/* Letterbox bars: a quiet nod to the "title card" opening */}
+      {!shouldReduceMotion && (
+        <>
+          <motion.div
+            aria-hidden="true"
+            initial={{ scaleY: 1 }}
+            animate={{ scaleY: 0 }}
+            transition={{ duration: 1.4, ease: CINEMA_EASE, delay: 0.1 }}
+            style={{ transformOrigin: 'top' }}
+            className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[12vh] bg-obsidian"
+          />
+          <motion.div
+            aria-hidden="true"
+            initial={{ scaleY: 1 }}
+            animate={{ scaleY: 0 }}
+            transition={{ duration: 1.4, ease: CINEMA_EASE, delay: 0.1 }}
+            style={{ transformOrigin: 'bottom' }}
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[12vh] bg-obsidian"
+          />
+        </>
+      )}
 
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-obsidian/75 to-transparent"
       />
-
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-obsidian via-obsidian/85 to-transparent"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-5xl">
-        <motion.div
-          key={language}
-          initial="hidden"
-          animate="visible"
-          variants={containerVariants}
-          className="mx-auto flex max-w-4xl flex-col items-center text-center"
-        >
-          <motion.div variants={itemVariants} className="max-w-full">
-            <div className="glass hairline inline-flex max-w-full items-center gap-2.5 rounded-full border px-4 py-1.5 font-mono text-[11px] tracking-[0.2em] shadow-[0_8px_30px_-6px_rgba(124,58,237,0.3)]">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 shrink-0 rounded-full bg-champagne shadow-[0_0_8px_#e6d5b8]"
-              />
-              <ShinyText
-                text={t.hero.badge}
-                className="break-words text-center leading-relaxed"
-              />
+      <motion.div
+        style={shouldReduceMotion ? undefined : { y: contentY, opacity: contentOpacity }}
+        className="relative z-10 mx-auto w-full max-w-5xl"
+      >
+        <div key={language} className="mx-auto flex max-w-4xl flex-col items-center text-center">
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: -12, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.8, ease: CINEMA_EASE, delay: 0.05 }}
+            className="mb-6 inline-flex items-center justify-center"
+          >
+            <div className="group/logo relative rounded-2xl border hairline bg-surface/85 px-4 py-2 sm:px-5 sm:py-2.5 backdrop-blur-xl shadow-[0_8px_32px_-6px_rgba(168,85,247,0.35)] transition-all duration-300 hover:border-champagne/40 hover:shadow-[0_12px_40px_-6px_rgba(168,85,247,0.55)]">
+              <SynxLogo size={38} wordmarkClassName="text-xl sm:text-2xl font-bold tracking-tight" />
             </div>
           </motion.div>
 
-          <motion.div variants={itemVariants} className="mt-7 w-full">
+          {eyebrow && (
+            <motion.p
+              initial={shouldReduceMotion ? false : { opacity: 0, letterSpacing: '0.5em' }}
+              animate={{ opacity: 1, letterSpacing: '0.28em' }}
+              transition={{ duration: shouldReduceMotion ? 0 : 1.6, ease: CINEMA_EASE, delay: 0.15 }}
+              className="flex items-center gap-3 text-[11px] font-medium uppercase text-champagne/90"
+            >
+              <span aria-hidden="true" className="h-px w-8 bg-gradient-to-r from-transparent to-champagne/60" />
+              <span>{eyebrow}</span>
+              <span aria-hidden="true" className="h-px w-8 bg-gradient-to-l from-transparent to-champagne/60" />
+            </motion.p>
+          )}
+
+          <div className="mt-7 w-full">
             <BlurText
               as="h1"
+              cinematic
               text={t.hero.headline}
               highlight={t.hero.headlineHighlightFrom}
               highlightClassName="text-synx-metallic"
+              blur={14}
+              offsetY={18}
+              duration={1.1}
+              delay={120}
+              startDelay={0.35}
               className="text-balance font-display text-5xl font-bold leading-[1.02] tracking-tight text-silver sm:text-6xl lg:text-7xl"
             />
-          </motion.div>
+          </div>
 
           <motion.p
-            variants={itemVariants}
+            {...fadeUp(0)}
             className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-silver-muted"
           >
             {t.hero.subheadline}
           </motion.p>
 
           <motion.ul
-            variants={itemVariants}
+            {...fadeUp(1)}
             className="mt-7 flex max-w-2xl flex-wrap items-center justify-center gap-2"
           >
             {t.hero.focus.map((item) => (
@@ -110,7 +160,7 @@ export default function Hero() {
           </motion.ul>
 
           <motion.div
-            variants={itemVariants}
+            {...fadeUp(2)}
             className="mt-10 flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4"
           >
             <a
@@ -150,8 +200,8 @@ export default function Hero() {
               <span>{t.hero.ctaWhatsapp}</span>
             </a>
           </motion.div>
-        </motion.div>
-      </div>
+        </div>
+      </motion.div>
 
       <a
         href="#showcase"

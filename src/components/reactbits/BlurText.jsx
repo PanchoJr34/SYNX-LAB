@@ -2,6 +2,9 @@ import { useRef } from 'react'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { cn } from '../../lib/cn'
 
+// Cinematic ease: fast start, very long settle, like a title card fading in.
+const CINEMA_EASE = [0.16, 1, 0.3, 1]
+
 export default function BlurText({
   text = '',
   as: Component = 'h1',
@@ -11,6 +14,11 @@ export default function BlurText({
   wordClassName = '',
   highlight,
   highlightClassName = 'text-synx-metallic',
+  blur = 10,
+  offsetY = 14,
+  duration = 0.45,
+  startDelay = 0,
+  cinematic = false,
   ...rest
 }) {
   const containerRef = useRef(null)
@@ -30,6 +38,15 @@ export default function BlurText({
     if (typeof highlight === 'function') return highlight(token, index)
     return Boolean(highlight)
   }
+
+  // In cinematic mode each word also starts slightly wider-tracked and
+  // smaller, then settles: the "title card" feel.
+  const hidden = cinematic
+    ? { opacity: 0, filter: `blur(${blur}px)`, y: offsetY, scale: 1.04, letterSpacing: '0.04em' }
+    : { opacity: 0, filter: `blur(${blur}px)`, y: offsetY }
+  const shown = cinematic
+    ? { opacity: 1, filter: 'blur(0px)', y: 0, scale: 1, letterSpacing: '0em' }
+    : { opacity: 1, filter: 'blur(0px)', y: 0 }
 
   return (
     <Component
@@ -59,20 +76,12 @@ export default function BlurText({
                 wordClassName,
                 highlighted && highlightClassName
               )}
-              initial={
-                shouldReduceMotion
-                  ? { opacity: 1, filter: 'blur(0px)', y: 0 }
-                  : { opacity: 0, filter: 'blur(10px)', y: 14 }
-              }
-              animate={
-                shouldReduceMotion || isInView
-                  ? { opacity: 1, filter: 'blur(0px)', y: 0 }
-                  : { opacity: 0, filter: 'blur(10px)', y: 14 }
-              }
+              initial={shouldReduceMotion ? shown : hidden}
+              animate={shouldReduceMotion || isInView ? shown : hidden}
               transition={{
-                duration: shouldReduceMotion ? 0 : 0.45,
-                ease: [0.23, 1, 0.32, 1],
-                delay: shouldReduceMotion ? 0 : (index * delay) / 1000,
+                duration: shouldReduceMotion ? 0 : duration,
+                ease: cinematic ? CINEMA_EASE : [0.23, 1, 0.32, 1],
+                delay: shouldReduceMotion ? 0 : startDelay + (index * delay) / 1000,
               }}
             >
               {token}

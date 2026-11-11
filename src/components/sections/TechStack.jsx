@@ -11,7 +11,7 @@ import {
   Workflow,
 } from 'lucide-react'
 import { useAppSettings } from '../../context/AppSettings'
-import Marquee from '../reactbits/Marquee'
+import VelocityMarquee from '../reactbits/VelocityMarquee'
 import SpotlightCard from '../reactbits/SpotlightCard'
 import TrueFocus from '../reactbits/TrueFocus'
 import WhenVisible from '../reactbits/WhenVisible'
@@ -19,8 +19,10 @@ import WhenVisible from '../reactbits/WhenVisible'
 const MARQUEE_ROW_1 = [
   { title: 'Node.js', slug: 'nodedotjs' },
   { title: 'Python', slug: 'python' },
+  { title: 'AWS', slug: 'aws' },
   { title: 'Rust', slug: 'rust' },
   { title: 'Tauri', slug: 'tauri' },
+  { title: 'Microsoft Azure', slug: 'azure' },
   { title: 'Electron', slug: 'electron' },
   { title: 'Tailwind CSS', slug: 'tailwindcss' },
   { title: 'Vite', slug: 'vite' },
@@ -29,10 +31,11 @@ const MARQUEE_ROW_1 = [
 ]
 
 const MARQUEE_ROW_2 = [
+  { title: 'Power BI', slug: 'powerbi' },
   { title: 'MySQL', slug: 'mysql' },
   { title: 'SQLite', slug: 'sqlite' },
   { title: 'Android', slug: 'android' },
-  { title: 'Google Cloud', slug: 'googlecloud' },
+  { title: 'Google Cloud (GCP)', slug: 'googlecloud' },
   { title: 'Firebase', slug: 'firebase' },
   { title: 'Docker', slug: 'docker' },
   { title: 'Cloudflare', slug: 'cloudflare' },
@@ -45,114 +48,114 @@ const COPY = {
     eyebrow: 'Stack y normativas',
     title: 'Stack tecnológico, infraestructura y normativas',
     description:
-      'Las herramientas, lenguajes y normativas con las que construimos, desplegamos y auditamos sistemas en producción.',
+      'Herramientas probadas, nubes empresariales y estándares de calidad con los que construimos y auditamos sistemas en producción.',
     focusWords: 'Construimos Desplegamos Auditamos',
     marqueeAria: 'Tecnologías principales',
     cards: [
       {
-        title: 'Backend, Runtimes y Redes',
-        icon: Server,
-        items: [
-          { name: 'Python', slug: 'python', use: 'Automatización y pipelines' },
-          { name: 'Node.js', slug: 'nodedotjs', use: 'Servicios y agentes' },
-          { name: 'Laravel · PHP', slug: 'laravel', use: 'APIs REST y paneles' },
-          { name: 'Tauri · Rust', slug: 'tauri', use: 'Escritorio <15 MB RAM' },
-          { name: 'Electron', slug: 'electron', use: 'Apps de planta en Windows' },
-          { name: 'MySQL · SQLite', slug: 'mysql', use: 'Datos y offline-first' },
-        ],
-      },
-      {
-        title: 'Frontend y Multiplataforma',
-        icon: LayoutTemplate,
-        items: [
-          { name: 'React', slug: 'react', use: 'SPAs y dashboards' },
-          { name: 'TypeScript', slug: 'typescript', use: 'Código tipado' },
-          { name: 'Tailwind CSS', slug: 'tailwindcss', use: 'Sistemas de diseño' },
-          { name: 'Vue.js', slug: 'vuedotjs', use: 'Interfaces web' },
-          { name: 'Android · Kotlin', slug: 'android', use: 'Apps y Bluetooth' },
-          { name: 'WordPress', slug: 'wordpress', use: 'Sitios corporativos' },
-        ],
-      },
-      {
-        title: 'Cloud, Seguridad e IA',
+        title: 'Cloud, Datos y Analítica',
         icon: BrainCircuit,
         items: [
-          { name: 'Google Cloud & Firebase', slug: 'googlecloud', use: 'Firestore, Auth, Storage' },
-          { name: 'Cloudflare', slug: 'cloudflare', use: 'Pages, Workers, CDN' },
-          { name: 'Docker', slug: 'docker', use: 'Contenedores y despliegues' },
-          { name: 'Gemini · Claude', slug: 'googlegemini', use: 'Agentes y automatización' },
-          { name: 'CSP · HSTS', icon: ShieldCheck, use: 'Cabeceras de seguridad' },
-          { name: 'Git & GitHub', slug: 'git', use: 'Control de versiones y CI' },
+          { name: 'AWS (Amazon Web Services)', slug: 'aws', use: 'Cómputo y almacenamiento seguro' },
+          { name: 'Microsoft Azure', slug: 'azure', use: 'Servicios de identidad y cloud' },
+          { name: 'Google Cloud (GCP)', slug: 'googlecloud', use: 'Cloud Run, APIs y BigQuery' },
+          { name: 'Firebase', slug: 'firebase', use: 'Firestore en tiempo real y Auth' },
+          { name: 'Power BI', slug: 'powerbi', use: 'Tableros analíticos de planta y negocio' },
+          { name: 'Docker y Git', slug: 'docker', use: 'Contenedores y despliegues CI/CD' },
+        ],
+      },
+      {
+        title: 'Backend y Runtimes de Alto Rendimiento',
+        icon: Server,
+        items: [
+          { name: 'Python', slug: 'python', use: 'Automatización y flujos de datos' },
+          { name: 'Node.js', slug: 'nodedotjs', use: 'Microservicios y agentes autónomos' },
+          { name: 'Laravel · PHP', slug: 'laravel', use: 'Paneles de gestión y APIs REST' },
+          { name: 'Tauri · Rust', slug: 'tauri', use: 'Apps de escritorio ultraligeras' },
+          { name: 'Electron', slug: 'electron', use: 'Sistemas de planta para Windows' },
+          { name: 'MySQL · SQLite', slug: 'mysql', use: 'Bases de datos y modo sin conexión' },
+        ],
+      },
+      {
+        title: 'Frontend, Móvil e IA Aplicada',
+        icon: LayoutTemplate,
+        items: [
+          { name: 'React', slug: 'react', use: 'Paneles operativos y dashboards' },
+          { name: 'TypeScript', slug: 'typescript', use: 'Código tipado y mantenible' },
+          { name: 'Tailwind CSS', slug: 'tailwindcss', use: 'Sistemas de diseño ágiles' },
+          { name: 'Android · Kotlin', slug: 'android', use: 'Apps móviles y Bluetooth' },
+          { name: 'Modelos de IA', slug: 'googlegemini', use: 'Automatización y clasificación' },
+          { name: 'Cloudflare', slug: 'cloudflare', use: 'Workers, seguridad y CDN' },
         ],
       },
       {
         title: 'Trazabilidad, Normativas y Calidad',
         icon: ShieldCheck,
         items: [
-          { name: 'NOM-059-SSA1', icon: ShieldCheck, use: 'Requisitos de trazabilidad' },
-          { name: 'ISO 9001:2015', icon: BadgeCheck, use: 'Formatos y control de calidad' },
-          { name: 'Scrum & Agile', icon: Workflow, use: 'Sprints y roadmaps' },
-          { name: 'Licitaciones TI', icon: FileText, use: 'Gobierno y empresas' },
-          { name: 'Cumplimiento LFPDPPP', icon: Lock, use: 'Datos personales' },
-          { name: 'Auditoría de código', icon: SearchCheck, use: 'Revisión y refactorización' },
+          { name: 'NOM-059-SSA1', icon: ShieldCheck, use: 'Trazabilidad y bitácoras auditables' },
+          { name: 'ISO 9001:2015', icon: BadgeCheck, use: 'Control de procesos y formatos' },
+          { name: 'Scrum y Agile', icon: Workflow, use: 'Sprints y entregas continuas' },
+          { name: 'Licitaciones de TI', icon: FileText, use: 'Carpetas técnicas para empresas y gobierno' },
+          { name: 'Cumplimiento LFPDPPP', icon: Lock, use: 'Protección estricta de datos personales' },
+          { name: 'Auditoría de código', icon: SearchCheck, use: 'Detección de vulnerabilidades y refactor' },
         ],
       },
     ],
   },
   en: {
     eyebrow: 'Stack & compliance',
-    title: 'Technology stack, infrastructure & compliance',
+    title: 'Technology stack, cloud infrastructure & compliance',
     description:
-      'The tools, languages and standards we use to build, deploy and audit production systems.',
+      'Proven tools, enterprise clouds, and quality standards we use to build and audit production software.',
     focusWords: 'Build Deploy Audit',
     marqueeAria: 'Core technologies',
     cards: [
       {
-        title: 'Backend, Runtimes & Networking',
-        icon: Server,
-        items: [
-          { name: 'Python', slug: 'python', use: 'Automation & pipelines' },
-          { name: 'Node.js', slug: 'nodedotjs', use: 'Services & agents' },
-          { name: 'Laravel · PHP', slug: 'laravel', use: 'REST APIs & admin panels' },
-          { name: 'Tauri · Rust', slug: 'tauri', use: 'Desktop <15 MB RAM' },
-          { name: 'Electron', slug: 'electron', use: 'Shop-floor Windows apps' },
-          { name: 'MySQL · SQLite', slug: 'mysql', use: 'Data & offline-first' },
-        ],
-      },
-      {
-        title: 'Frontend & Cross-platform',
-        icon: LayoutTemplate,
-        items: [
-          { name: 'React', slug: 'react', use: 'SPAs & dashboards' },
-          { name: 'TypeScript', slug: 'typescript', use: 'Typed codebase' },
-          { name: 'Tailwind CSS', slug: 'tailwindcss', use: 'Design systems' },
-          { name: 'Vue.js', slug: 'vuedotjs', use: 'Web interfaces' },
-          { name: 'Android · Kotlin', slug: 'android', use: 'Mobile apps & Bluetooth' },
-          { name: 'WordPress', slug: 'wordpress', use: 'Corporate websites' },
-        ],
-      },
-      {
-        title: 'Cloud, Security & AI',
+        title: 'Cloud, Data & Business Intelligence',
         icon: BrainCircuit,
         items: [
-          { name: 'Google Cloud & Firebase', slug: 'googlecloud', use: 'Firestore, Auth, Storage' },
-          { name: 'Cloudflare', slug: 'cloudflare', use: 'Pages, Workers, CDN' },
-          { name: 'Docker', slug: 'docker', use: 'Containers & deployments' },
-          { name: 'Gemini · Claude', slug: 'googlegemini', use: 'Agents & automation' },
-          { name: 'CSP · HSTS', icon: ShieldCheck, use: 'Security headers' },
-          { name: 'Git & GitHub', slug: 'git', use: 'Version control & CI' },
+          { name: 'AWS (Amazon Web Services)', slug: 'aws', use: 'Secure cloud compute and storage' },
+          { name: 'Microsoft Azure', slug: 'azure', use: 'Enterprise identity & cloud hosting' },
+          { name: 'Google Cloud (GCP)', slug: 'googlecloud', use: 'Cloud Run, APIs & BigQuery' },
+          { name: 'Firebase', slug: 'firebase', use: 'Real-time Firestore & Auth' },
+          { name: 'Power BI', slug: 'powerbi', use: 'Plant operations & business analytics' },
+          { name: 'Docker & Git', slug: 'docker', use: 'Containers & CI/CD deployment' },
+        ],
+      },
+      {
+        title: 'Backend & High-Performance Runtimes',
+        icon: Server,
+        items: [
+          { name: 'Python', slug: 'python', use: 'Automation & data processing pipelines' },
+          { name: 'Node.js', slug: 'nodedotjs', use: 'Microservices & autonomous agents' },
+          { name: 'Laravel · PHP', slug: 'laravel', use: 'Enterprise panels & REST APIs' },
+          { name: 'Tauri · Rust', slug: 'tauri', use: 'Ultra-lightweight desktop apps' },
+          { name: 'Electron', slug: 'electron', use: 'Industrial Windows shop-floor apps' },
+          { name: 'MySQL · SQLite', slug: 'mysql', use: 'Relational data & offline resilience' },
+        ],
+      },
+      {
+        title: 'Frontend, Mobile & Applied AI',
+        icon: LayoutTemplate,
+        items: [
+          { name: 'React', slug: 'react', use: 'Operational SPAs & responsive dashboards' },
+          { name: 'TypeScript', slug: 'typescript', use: 'Strict typing & reliable architecture' },
+          { name: 'Tailwind CSS', slug: 'tailwindcss', use: 'Clean, accessible design systems' },
+          { name: 'Android · Kotlin', slug: 'android', use: 'Native mobile & Bluetooth scanning' },
+          { name: 'Applied AI Models', slug: 'googlegemini', use: 'Intelligent automation & parsing' },
+          { name: 'Cloudflare', slug: 'cloudflare', use: 'Edge Workers, security & global CDN' },
         ],
       },
       {
         title: 'Traceability, Compliance & Quality',
         icon: ShieldCheck,
         items: [
-          { name: 'NOM-059-SSA1', icon: ShieldCheck, use: 'Traceability requirements' },
-          { name: 'ISO 9001:2015', icon: BadgeCheck, use: 'Quality control & templates' },
-          { name: 'Scrum & Agile', icon: Workflow, use: 'Sprints & roadmaps' },
-          { name: 'IT Tenders', icon: FileText, use: 'Government & enterprise' },
-          { name: 'LFPDPPP Compliance', icon: Lock, use: 'Personal data protection' },
-          { name: 'Code Auditing', icon: SearchCheck, use: 'Review & refactoring' },
+          { name: 'NOM-059-SSA1', icon: ShieldCheck, use: 'Pharma & plant traceability rules' },
+          { name: 'ISO 9001:2015', icon: BadgeCheck, use: 'Quality control procedures & records' },
+          { name: 'Scrum & Agile', icon: Workflow, use: 'Clear sprints & predictable delivery' },
+          { name: 'IT Tenders', icon: FileText, use: 'Government & enterprise proposals' },
+          { name: 'LFPDPPP Compliance', icon: Lock, use: 'Strict personal data protection' },
+          { name: 'Code Auditing', icon: SearchCheck, use: 'Vulnerability scans & refactoring' },
         ],
       },
     ],
@@ -172,7 +175,7 @@ function TechPill({ item }) {
           <img
             src={`/icons/tech/${item.slug}.svg`}
             alt=""
-            className="h-[18px] w-[18px]"
+            className="h-[18px] w-[18px] object-contain"
             loading="lazy"
             decoding="async"
           />
@@ -232,48 +235,47 @@ export function TechStack() {
           />
         </WhenVisible>
 
+        {/* Marquesinas fluidas con velocidad reactiva al scroll */}
         <div
           className="-mx-6 mb-14 space-y-6 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
-          role="list"
+          role="region"
           aria-label={t.marqueeAria}
         >
-          <Marquee direction="left" duration={38} pauseOnHover>
-            {[...MARQUEE_ROW_1, ...MARQUEE_ROW_1].map((item, idx) => (
+          <VelocityMarquee baseVelocity={1.8} copies={4}>
+            {MARQUEE_ROW_1.map((item, idx) => (
               <span
                 key={`${item.slug}-r1-${idx}`}
-                role="listitem"
                 className="mr-14 inline-flex items-center gap-3 whitespace-nowrap text-sm font-medium text-silver-muted transition-transform duration-300 hover:scale-110 hover:text-silver"
               >
                 <img
                   src={`/icons/tech/${item.slug}.svg`}
                   alt=""
-                  className="h-[30px] w-[30px]"
+                  className="h-[28px] w-[28px] object-contain"
                   loading="lazy"
                   decoding="async"
                 />
                 {item.title}
               </span>
             ))}
-          </Marquee>
+          </VelocityMarquee>
 
-          <Marquee direction="right" duration={34} pauseOnHover>
-            {[...MARQUEE_ROW_2, ...MARQUEE_ROW_2].map((item, idx) => (
+          <VelocityMarquee baseVelocity={-1.8} copies={4}>
+            {MARQUEE_ROW_2.map((item, idx) => (
               <span
                 key={`${item.slug}-r2-${idx}`}
-                role="listitem"
                 className="mr-14 inline-flex items-center gap-3 whitespace-nowrap text-sm font-medium text-silver-muted transition-transform duration-300 hover:scale-110 hover:text-silver"
               >
                 <img
                   src={`/icons/tech/${item.slug}.svg`}
                   alt=""
-                  className="h-[30px] w-[30px]"
+                  className="h-[28px] w-[28px] object-contain"
                   loading="lazy"
                   decoding="async"
                 />
                 {item.title}
               </span>
             ))}
-          </Marquee>
+          </VelocityMarquee>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">

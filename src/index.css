@@ -146,6 +146,16 @@ textarea:focus-visible,
   }
 }
 
+/* Engineering grid used by the parallax backdrop */
+.synx-grid {
+  background-image:
+    linear-gradient(rgba(226, 232, 240, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(226, 232, 240, 0.055) 1px, transparent 1px),
+    linear-gradient(rgba(168, 85, 247, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.08) 1px, transparent 1px);
+  background-size: 36px 36px, 36px 36px, 180px 180px, 180px 180px;
+}
+
 .marquee-track {
   animation: marquee var(--marquee-duration, 40s) linear infinite;
   will-change: transform;
