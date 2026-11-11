@@ -8,7 +8,7 @@ const COPY = {
     sections: [
       {
         h: '1. Responsable del Tratamiento',
-        p: 'NexoCore, con operaciones en el estado de Morelos, México, es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP).',
+        p: 'SYNX LAB, con operaciones en el estado de Morelos, México, es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP).',
       },
       {
         h: '2. Datos que Recabamos',
@@ -50,7 +50,7 @@ const COPY = {
     sections: [
       {
         h: '1. Data Controller',
-        p: 'NexoCore, operating in Morelos state, Mexico, is responsible for processing your personal data in accordance with the Federal Law on Protection of Personal Data Held by Private Parties (LFPDPPP).',
+        p: 'SYNX LAB, operating in Morelos state, Mexico, is responsible for processing your personal data in accordance with the Federal Law on Protection of Personal Data Held by Private Parties (LFPDPPP).',
       },
       {
         h: '2. Data We Collect',
