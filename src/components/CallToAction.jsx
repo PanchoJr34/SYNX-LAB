@@ -22,11 +22,10 @@ import { useAppSettings } from '../context/AppSettings'
 import { Link } from '../router'
 import { PRIMARY_WHATSAPP, WHATSAPP_NUMBERS } from '../whatsapp'
 import ElectricBorder from './reactbits/ElectricBorder'
-import MicroSlats from './reactbits/MicroSlats'
 import SynxLogo from './brand/SynxLogo'
 import { cn } from '../lib/cn'
 
-const BUDGETS = ['$5K – 15K', '$15K – 50K', '$50K – 150K', '$150K+']
+const BUDGETS = ['$5K a $15K', '$15K a $50K', '$50K a $150K', '$150K+']
 const TRUST_ICONS = [Clock, ShieldCheck, MapPin]
 
 function renderSplitHeading(text) {
@@ -152,7 +151,7 @@ export function CallToAction() {
       `${t.subject}: ${sanitize(form.name) || t.newContact}`,
       `${t.email}: ${sanitize(form.email)}`,
       `${t.budgetLabel}: ${BUDGETS[budget]}`,
-      `${t.typeLabel}: ${selectedTypes.join(', ') || '—'}`,
+      `${t.typeLabel}: ${selectedTypes.join(', ') || 'Sin especificar'}`,
       '',
       sanitize(form.message),
     ].join('\n')
@@ -187,18 +186,10 @@ export function CallToAction() {
           className="rounded-[2rem]"
         >
           <div className="relative overflow-hidden rounded-[2rem]">
-            {/* WebGL Signal Background */}
+            {/* Ambient Violet Glow Background */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-40"
-            >
-              <MicroSlats preset="signal" />
-            </div>
-
-            {/* Dark Obsidian Veil for AA Readability */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-obsidian/80 backdrop-blur-[2px]"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(168,85,247,0.12),transparent_70%)]"
             />
 
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr]">

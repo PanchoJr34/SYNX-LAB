@@ -8,10 +8,10 @@ import SpotlightCard from './reactbits/SpotlightCard'
 const PROJECTS = [
   {
     id: 'crm-amdo',
-    title: 'CRM de Mantenimiento & Producción',
-    titleEn: 'Maintenance & Production CRM',
-    client: 'Grupo AMDOSA — planta de envases farmacéuticos',
-    clientEn: 'Grupo AMDOSA — pharmaceutical packaging plant',
+    title: 'CRM de mantenimiento y producción',
+    titleEn: 'Maintenance and production CRM',
+    client: 'Grupo AMDOSA, planta de envases farmacéuticos',
+    clientEn: 'Grupo AMDOSA, pharmaceutical packaging plant',
     images: [
       '/images/projects/crm-mantenimiento-dashboard.png',
       '/images/projects/crm-listado-sla.png',
@@ -19,61 +19,61 @@ const PROJECTS = [
       '/images/projects/crm-control-maquinas.png',
     ],
     problem:
-      'Las averías de maquinaria se reportaban por radio o papel, con demoras de hasta 35 minutos antes de que un técnico atendiera la máquina. No existía trazabilidad electrónica para auditorías bajo NOM-059-SSA1.',
+      'Las averías de maquinaria se reportaban por radio o en papel, lo que generaba demoras de hasta 35 minutos para atender una falla. Además, la planta no tenía registros electrónicos para responder a auditorías bajo la norma NOM-059-SSA1.',
     problemEn:
-      'Equipment breakdowns were reported via radio or handwritten logs, causing up to 35-minute delays before a technician reached the machine. There was no electronic audit trail for NOM-059-SSA1 compliance.',
+      'Machine breakdowns were reported over two-way radio or on paper slips, causing delays of up to 35 minutes before a technician arrived. The plant also lacked electronic logs to answer NOM-059-SSA1 regulatory audits.',
     solution:
-      'Plataforma multiplataforma (Web, Windows con Tauri/Rust y Android con Capacitor) con Firestore en tiempo real: escaneo de QR por cámara, semáforo de SLA con alarma a los 5 minutos, catálogo de fallas con solución sugerida y firma digital de Calidad.',
+      'Sistema con acceso en web, Windows y Android sincronizado con Firestore. Incluye escaneo de códigos QR en cada máquina, alerta visual de tiempo de atención a los 5 minutos, catálogo de soluciones frecuentes y firma digital para el área de Calidad.',
     solutionEn:
-      'Cross-platform system (Web, Windows via Tauri/Rust, Android via Capacitor) with real-time Firestore: camera QR scanning, 5-minute SLA traffic-light alarm, preloaded fault catalog with suggested fixes, and QA digital sign-off.',
-    impact: 'Reducción del 68% en tiempo de respuesta técnica (MTTR). 100% de trazabilidad electrónica para auditorías NOM-059-SSA1.',
-    impactEn: '68% reduction in Mean Time to Repair (MTTR). 100% electronic traceability for NOM-059-SSA1 audits.',
+      'Cross-platform application for web, Windows, and Android backed by Firestore. Features machine QR scanning, a 5-minute response timer with visual alerts, a preloaded troubleshooting guide, and digital sign-offs for QA.',
+    impact: 'El tiempo de respuesta técnica disminuyó un 68% y la planta obtuvo trazabilidad electrónica completa para auditorías NOM-059-SSA1.',
+    impactEn: 'Technical response time dropped by 68%, giving the plant complete electronic traceability for NOM-059-SSA1 audits.',
     stack: ['Tauri (Rust)', 'Capacitor', 'Firebase Firestore', 'Chart.js', 'QR / Barcode'],
   },
   {
     id: 'web-amdo',
-    title: 'Portal Corporativo & Panel de RH',
-    titleEn: 'Corporate Portal & HR Dashboard',
+    title: 'Portal corporativo y panel de recursos humanos',
+    titleEn: 'Corporate portal and HR panel',
     client: 'Grupo AMDOSA',
     clientEn: 'Grupo AMDOSA',
     images: ['/images/projects/amdo-web-preview.png', '/images/projects/amdo-sistemas-log.png'],
     problem:
-      'La empresa necesitaba renovar su presencia digital ante clientes farmacéuticos, digitalizar la captación de talento y publicar alertas sanitarias oficiales de COFEPRIS sin depender de redacción manual.',
+      'La empresa requería renovar su sitio web frente a laboratorios farmacéuticos, recibir postulaciones laborales directamente y publicar alertas oficiales de COFEPRIS sin redactarlas a mano.',
     problemEn:
-      'The company needed to modernize its digital presence for pharmaceutical clients, streamline hiring, and publish official COFEPRIS sanitary alerts without manual editorial work.',
+      'The company needed to update its website for pharmaceutical clients, receive job applications directly, and publish official COFEPRIS regulatory notices without manual drafting.',
     solution:
-      'Portal corporativo en React + Vite + Tailwind con datos en tiempo real en Firestore, panel de RH con autenticación y carga de imágenes a Firebase Storage, y un agente automatizado que publica alertas sanitarias de COFEPRIS.',
+      'Sitio web en React con base de datos en Firestore, panel privado para que Recursos Humanos gestione vacantes y un agente que publica de forma automática las alertas de COFEPRIS.',
     solutionEn:
-      'Corporate portal built with React + Vite + Tailwind, real-time Firestore data, an authenticated HR admin panel with Firebase Storage uploads, and an automated agent publishing COFEPRIS sanitary alerts.',
-    impact: 'Incremento del 140% en prospectos y CVs calificados recibidos. Seguridad reforzada con CSP, HSTS y honeypots anti-spam.',
-    impactEn: '140% increase in inbound leads and qualified CVs received. Hardened with CSP, HSTS, and anti-spam honeypots.',
+      'Fast React website backed by Firestore, an authenticated private portal for HR to post openings, and an automated agent that syncs COFEPRIS alerts directly.',
+    impact: 'La recepción de prospectos y currículums calificados aumentó un 140%. El sitio cuenta con protección contra spam y cabeceras de seguridad activas.',
+    impactEn: 'Qualified leads and job applications grew by 140%. The site includes anti-spam safeguards and strict security headers.',
     stack: ['React', 'Vite', 'Tailwind CSS', 'Firebase', 'Apache / .htaccess'],
   },
   {
     id: 'checklist-amdo',
-    title: 'Checklist de Producto Terminado',
-    titleEn: 'Finished Goods Checklist System',
+    title: 'Control de inspección para producto terminado',
+    titleEn: 'Finished goods inspection system',
     client: 'Grupo AMDOSA',
     clientEn: 'Grupo AMDOSA',
     images: ['/images/projects/checklist-pt-scan.png', '/images/projects/checklist-pt-modes.png'],
     problem:
-      'El llenado de hojas de inspección de tarimas (Formato FOR-GC-056-00) era 100% manual, provocando errores de conteo de cajas y riesgo en auditorías ISO 9001:2015.',
+      'Las hojas de inspección de tarimas (formato FOR-GC-056-00) se llenaban a mano. Esto causaba errores al contar cajas y generaba observaciones durante auditorías bajo ISO 9001:2015.',
     problemEn:
-      'Pallet inspection sheets (Form FOR-GC-056-00) were 100% handwritten, causing box-count errors and ISO 9001:2015 audit risk.',
+      'Pallet inspection sheets (form FOR-GC-056-00) were filled out by hand, creating box-count discrepancies and audit risks under ISO 9001:2015.',
     solution:
-      'Aplicación multiplataforma (Windows y Android) con lectores de código de barras Bluetooth, base de datos local SQLite (sql.js) para operar sin internet en planta y sincronización automática a Firebase.',
+      'Aplicación para Windows y Android conectada a lectores de código de barras Bluetooth. Guarda los registros en una base de datos local para trabajar sin conexión en zonas muertas de planta y los sincroniza a Firebase al reconectarse.',
     solutionEn:
-      'Multiplatform app (Windows and Android) with Bluetooth barcode scanners, offline-first local SQLite (sql.js) storage for plant dead zones, and automatic sync to Firebase.',
-    impact: 'Eliminación del 100% del papel en inspección de producto terminado. Cero discrepancias de conteo por tarima.',
-    impactEn: '100% paper elimination in finished-goods inspection. Zero box-count discrepancies per pallet.',
+      'Application for Windows and Android paired with Bluetooth barcode scanners. It saves data to a local database during plant signal drops and automatically uploads to Firebase when reconnected.',
+    impact: 'Se eliminó por completo el uso de papel en la inspección de tarimas y se redujeron a cero las discrepancias en el conteo de cajas.',
+    impactEn: 'Paper sheets were completely eliminated from pallet inspections, bringing box-count discrepancies down to zero.',
     stack: ['Electron', 'Capacitor', 'SQLite (sql.js)', 'Firebase', 'Bluetooth API'],
   },
   {
     id: 'sicae',
-    title: 'SICAE — Plataforma Contra el Acoso Escolar',
-    titleEn: 'SICAE — Anti-Bullying Platform',
-    client: 'Proyecto de titulación — UPEMOR',
-    clientEn: 'Bachelor thesis project — UPEMOR',
+    title: 'SICAE: plataforma para atención de acoso escolar',
+    titleEn: 'SICAE: school bullying prevention platform',
+    client: 'Proyecto de titulación en UPEMOR',
+    clientEn: 'Engineering thesis project at UPEMOR',
     images: [
       '/images/projects/sicae-login.jpg',
       '/images/projects/sicae-inteligencia.jpg',
@@ -81,15 +81,15 @@ const PROJECTS = [
       '/images/projects/sicae-usuarios.jpg',
     ],
     problem:
-      'Más del 70% de las víctimas de acoso escolar temen denunciar por miedo a represalias. Las instituciones no contaban con un canal anónimo para dar seguimiento a los casos.',
+      'La mayoría de estudiantes afectados por acoso escolar no denuncian por temor a represalias, y las instituciones educativas carecen de canales anónimos para dar seguimiento puntual a cada situación.',
     problemEn:
-      'Over 70% of school bullying victims fear reporting due to retaliation. Institutions lacked a truly anonymous channel to follow up on cases.',
+      'Most students experiencing school harassment do not report it due to fear of retaliation, and schools lack private channels to track reports securely.',
     solution:
-      'Plataforma Full-Stack en Laravel + React con canal de denuncia bidireccional anónimo, centro de inteligencia con analítica de incidencias y banco de encuestas psicopedagógicas.',
+      'Plataforma web con canal de comunicación anónimo de dos vías, panel de seguimiento de casos con gráficas de incidencias y encuestas psicopedagógicas periódicas.',
     solutionEn:
-      'Full-Stack platform in Laravel + React with a two-way anonymous reporting channel, an intelligence center with incident analytics, and a psychopedagogical survey engine.',
-    impact: 'Desplegado como proyecto de titulación en UPEMOR. 100% de anonimato protegido para los denunciantes.',
-    impactEn: 'Deployed as a graduation thesis project at UPEMOR. 100% anonymity protection for reporters.',
+      'Web platform with a two-way anonymous reporting system, incident tracking dashboards, and scheduled psychological survey tools.',
+    impact: 'Aprobado como proyecto de titulación en UPEMOR, protegiendo la identidad de cada reporte registrado.',
+    impactEn: 'Completed and defended as an engineering thesis project at UPEMOR, maintaining strict reporter anonymity.',
     stack: ['React', 'Laravel', 'MySQL', 'Chart.js'],
     repoUrl: 'https://github.com/PanchoJr34',
   },
@@ -97,19 +97,19 @@ const PROJECTS = [
     id: 'mcs',
     title: 'Mexico Contemporary Studios',
     titleEn: 'Mexico Contemporary Studios',
-    client: 'Estudio de diseño digital — proyecto personal',
-    clientEn: 'Digital design studio — personal project',
+    client: 'Estudio de diseño digital (proyecto personal)',
+    clientEn: 'Digital design studio (personal project)',
     images: ['/images/projects/mcs-preview.png'],
     problem:
-      'El estudio necesitaba un sitio insignia capaz de reflejar su liderazgo en diseño digital y soportar tráfico masivo con latencias mínimas.',
+      'El proyecto requería una interfaz web que cargara de inmediato, ofreciera transiciones fluidas entre secciones y mantuviera tiempos de respuesta estables bajo visitas constantes.',
     problemEn:
-      'The studio needed a flagship site reflecting its digital design leadership while handling massive traffic with minimal latency.',
+      'The project needed a fast web interface with smooth transitions between pages that could handle consistent traffic without slowing down.',
     solution:
-      'Frontend con View Transitions API para navegación cinematográfica, espacio de color OKLCH y CSS Container Queries, desplegado en el edge de Cloudflare Pages.',
+      'Frontend desarrollado con la API de View Transitions, colorimetría moderna OKLCH y componentes adaptables con Container Queries, alojado en Cloudflare Pages.',
     solutionEn:
-      'Frontend using the View Transitions API for cinematic navigation, OKLCH color space, and CSS Container Queries, deployed on the Cloudflare Pages edge.',
-    impact: 'Más de 10M de visitas totales y 50K+ miembros activos, con 100/100 en Google Lighthouse.',
-    impactEn: '10M+ total visits and 50K+ active members, with a 100/100 Google Lighthouse score.',
+      'Frontend built with the View Transitions API, OKLCH color profiles, and adaptive components using Container Queries, hosted on Cloudflare Pages.',
+    impact: 'Más de 10 millones de visitas registradas, comunidad activa y calificación de 100 sobre 100 en Google Lighthouse.',
+    impactEn: 'Over 10 million total visits recorded, an active user community, and a 100 out of 100 performance score on Google Lighthouse.',
     stack: ['View Transitions API', 'OKLCH', 'Container Queries', 'Cloudflare Pages'],
     demoUrl: 'https://mexico-contemporary-studios.pages.dev',
     repoUrl: 'https://github.com/PanchoJr34/Mexico-Contemporary-Studios',
@@ -118,19 +118,19 @@ const PROJECTS = [
     id: 'integralco',
     title: 'IntegralCO',
     titleEn: 'IntegralCO',
-    client: 'Mobiliario y diseño arquitectónico',
-    clientEn: 'Furniture & architectural design',
+    client: 'Distribuidora de mobiliario corporativo y residencial',
+    clientEn: 'Corporate and office furniture distributor',
     images: ['/images/projects/integralco-preview.png'],
     problem:
-      'La empresa comercializaba mobiliario corporativo con catálogos impresos estáticos, dificultando la cotización ágil de proyectos.',
+      'La empresa mostraba su mobiliario únicamente en catálogos impresos en papel, lo que volvía lenta la selección de modelos y la entrega de cotizaciones a clientes.',
     problemEn:
-      'The company sold corporate furniture via static print catalogs, slowing down project quoting.',
+      'The business presented its furniture through printed catalogs, which slowed down product selection and quote delivery for clients.',
     solution:
-      'Portal web con estética glassmorphic, navbar flotante interactivo, filtrado dinámico de catálogo y módulo de cotización directa.',
+      'Catálogo digital interactivo con buscador por categoría de producto, ficha técnica descargable y botón directo para solicitar presupuesto por WhatsApp.',
     solutionEn:
-      'Web portal with a glassmorphic aesthetic, interactive floating navbar, dynamic catalog filtering, and a direct quotation module.',
-    impact: 'Reducción del 50% en el tiempo de generación de cotizaciones.',
-    impactEn: '50% reduction in quotation turnaround time.',
+      'Interactive digital catalog with category filters, downloadable product specs, and direct WhatsApp quote requests.',
+    impact: 'El tiempo necesario para armar y enviar una cotización a clientes se redujo a la mitad.',
+    impactEn: 'The time required to compile and send quotes to clients was cut in half.',
     stack: ['JavaScript', 'Cloudflare Pages', 'Responsive CSS'],
     demoUrl: 'https://integralco.pages.dev',
     repoUrl: 'https://github.com/PanchoJr34/IntegralCO',
@@ -140,17 +140,17 @@ const PROJECTS = [
 const LABELS = {
   es: {
     heading: 'Proyectos',
-    subheading: 'Sistemas reales, ya operando en planta.',
+    subheading: 'Sistemas con código propio funcionando en empresas y proyectos entregados.',
     problem: 'Problema',
     solution: 'Solución',
     impact: 'Impacto',
     demo: 'Ver demo',
     repo: 'Ver código',
-    zoom: 'Clic para ampliar',
+    zoom: 'Ampliar captura',
   },
   en: {
     heading: 'Projects',
-    subheading: 'Real systems, already running on the plant floor.',
+    subheading: 'Custom systems operating in production environments and delivered client projects.',
     problem: 'Problem',
     solution: 'Solution',
     impact: 'Impact',
@@ -212,7 +212,7 @@ function ProjectCard({ project, t, lang }) {
           >
             <img
               src={project.images[active]}
-              alt={`${lang === 'es' ? project.title : project.titleEn} — captura ${active + 1}`}
+              alt={`${lang === 'es' ? project.title : project.titleEn}, captura ${active + 1}`}
               loading="lazy"
               decoding="async"
               width={1024}
@@ -315,15 +315,13 @@ function ProjectCard({ project, t, lang }) {
         </div>
       </SpotlightCard>
 
-      {createPortal(
+      {typeof document !== 'undefined' && lightboxOpen && createPortal(
         <AnimatePresence>
-          {lightboxOpen && (
-            <Lightbox
-              src={project.images[active]}
-              alt={lang === 'es' ? project.title : project.titleEn}
-              onClose={() => setLightboxOpen(false)}
-            />
-          )}
+          <Lightbox
+            src={project.images[active]}
+            alt={lang === 'es' ? project.title : project.titleEn}
+            onClose={() => setLightboxOpen(false)}
+          />
         </AnimatePresence>,
         document.body
       )}
