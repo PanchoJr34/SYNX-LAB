@@ -5,6 +5,7 @@ import { useAppSettings } from '../../context/AppSettings'
 import SpotlightCard from '../reactbits/SpotlightCard'
 import IPhoneAppDemo from '../reactbits/IPhoneAppDemo'
 import AiWorkflowSimulation from '../reactbits/AiWorkflowSimulation'
+import CloudInteractiveConsole from '../reactbits/CloudInteractiveConsole'
 import { cn } from '../../lib/cn'
 
 function renderSplitHeading(text) {
@@ -155,50 +156,7 @@ function ScadaPreviewVisual() {
 
 /* 4. Preview visual para Arquitectura Cloud e Integraciones (AWS, Azure, GCP, Firebase, Power BI) */
 function CloudPreviewVisual() {
-  const cloudStack = [
-    { name: 'AWS', icon: '/icons/tech/aws.svg', desc: 'S3, Lambda y EC2' },
-    { name: 'Azure', icon: '/icons/tech/azure.svg', desc: 'Servicios de identidad' },
-    { name: 'Google Cloud', icon: '/icons/tech/googlecloud.svg', desc: 'Cloud Run y APIs' },
-    { name: 'Firebase', icon: '/icons/tech/firebase.svg', desc: 'Firestore en tiempo real' },
-    { name: 'Power BI', icon: '/icons/tech/powerbi.svg', desc: 'Dashboards analíticos' },
-  ]
-
-  return (
-    <div
-      aria-hidden="true"
-      className="relative w-full rounded-2xl border hairline bg-obsidian/75 p-3.5 overflow-hidden"
-    >
-      <div className="flex items-center justify-between pb-2 mb-2 border-b hairline text-[11px] font-mono text-silver-muted">
-        <span>Infraestructura conectada</span>
-        <span className="text-champagne font-semibold">Alta disponibilidad</span>
-      </div>
-
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-        {cloudStack.map((cloud) => (
-          <div
-            key={cloud.name}
-            className="flex items-center gap-2 rounded-xl border hairline bg-surface/90 px-2.5 py-2 transition-all duration-200 hover:border-synx-glow/40 hover:bg-synx-glow/5"
-          >
-            <img
-              src={cloud.icon}
-              alt=""
-              className="h-5 w-5 shrink-0 object-contain"
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="min-w-0">
-              <div className="font-display text-xs font-semibold text-silver truncate">
-                {cloud.name}
-              </div>
-              <div className="font-mono text-[9px] text-silver-muted truncate">
-                {cloud.desc}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
+  return <CloudInteractiveConsole />
 }
 
 /* 5. Tarjeta de Desarrollo Web y Móvil (Integra el iPhone interactivo) */

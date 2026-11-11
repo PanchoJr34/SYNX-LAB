@@ -99,14 +99,40 @@ export default function Hero() {
       >
         <div key={language} className="mx-auto flex max-w-4xl flex-col items-center text-center">
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: -12, scale: 0.95 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: -16, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.8, ease: CINEMA_EASE, delay: 0.05 }}
-            className="mb-6 inline-flex items-center justify-center"
+            transition={{ duration: shouldReduceMotion ? 0 : 0.9, ease: CINEMA_EASE, delay: 0.05 }}
+            className="relative mb-6 inline-flex flex-col items-center justify-center select-none"
           >
-            <div className="group/logo relative rounded-2xl border hairline bg-surface/85 px-4 py-2 sm:px-5 sm:py-2.5 backdrop-blur-xl shadow-[0_8px_32px_-6px_rgba(168,85,247,0.35)] transition-all duration-300 hover:border-champagne/40 hover:shadow-[0_12px_40px_-6px_rgba(168,85,247,0.55)]">
-              <SynxLogo size={38} wordmarkClassName="text-xl sm:text-2xl font-bold tracking-tight" />
-            </div>
+            {/* Ambient chromatic aura - unboxed and floating with cinematic depth */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-8 -z-10 rounded-full bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.32)_0%,rgba(230,213,184,0.12)_45%,transparent_75%)] blur-2xl"
+            />
+
+            <a
+              href="#top"
+              aria-label="SYNX LAB"
+              className="group/hero-logo inline-flex items-center gap-3.5 sm:gap-4 transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
+            >
+              <img
+                src="/brand/synx-isotype.webp"
+                alt=""
+                width={56}
+                height={56}
+                decoding="async"
+                className="h-12 w-12 sm:h-14 sm:w-14 shrink-0 object-contain drop-shadow-[0_8px_24px_rgba(168,85,247,0.5)] transition-all duration-300 group-hover/hero-logo:drop-shadow-[0_12px_36px_rgba(168,85,247,0.8)]"
+              />
+
+              <div className="flex items-baseline gap-2 leading-none">
+                <span className="text-synx-metallic font-display text-3xl sm:text-4xl font-black tracking-tight drop-shadow-[0_2px_14px_rgba(255,255,255,0.18)]">
+                  SYNX
+                </span>
+                <span className="font-display text-xs sm:text-sm font-semibold tracking-[0.32em] text-champagne uppercase drop-shadow-[0_0_12px_rgba(230,213,184,0.45)]">
+                  LAB
+                </span>
+              </div>
+            </a>
           </motion.div>
 
           {eyebrow && (
