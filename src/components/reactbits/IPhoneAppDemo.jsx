@@ -1,19 +1,66 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
-  Activity,
   Check,
   ChevronLeft,
   ChevronRight,
-  ClipboardList,
   MapPin,
   Minus,
   Plus,
   RefreshCw,
   ShieldCheck,
-  SlidersHorizontal,
   Wifi,
 } from 'lucide-react'
+
+// Custom tab icons drawn for this app (work-order ticket, gauge, toggles).
+function TabIcon({ children, strokeWidth = 1.8, className = '' }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      {children}
+    </svg>
+  )
+}
+
+function OrdersIcon(props) {
+  return (
+    <TabIcon {...props}>
+      <path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5V14a2 2 0 0 0 0-4z" />
+      <path d="M9 6v12" strokeDasharray="1.5 2" />
+      <path d="M12.5 10h4M12.5 14h2.5" />
+    </TabIcon>
+  )
+}
+
+function MonitorIcon(props) {
+  return (
+    <TabIcon {...props}>
+      <path d="M4.5 17a8.5 8.5 0 1 1 15 0" />
+      <path d="M12 14.5l3.5-4" />
+      <circle cx="12" cy="14.5" r="1.2" fill="currentColor" stroke="none" />
+      <path d="M7 12.5h1M12 7.5v1M16 12.5h1" />
+    </TabIcon>
+  )
+}
+
+function SettingsIcon(props) {
+  return (
+    <TabIcon {...props}>
+      <rect x="3.5" y="4.5" width="17" height="6.5" rx="3.25" />
+      <circle cx="16.75" cy="7.75" r="1.75" fill="currentColor" stroke="none" />
+      <rect x="3.5" y="13" width="17" height="6.5" rx="3.25" />
+      <circle cx="7.25" cy="16.25" r="1.75" />
+    </TabIcon>
+  )
+}
 import { useAppSettings } from '../../context/AppSettings'
 import { cn } from '../../lib/cn'
 
@@ -393,9 +440,9 @@ export default function IPhoneAppDemo({ className = '', active = true }) {
       : copy.orders.items
 
   const tabs = [
-    { id: 'orders', label: copy.tabs.orders, icon: ClipboardList },
-    { id: 'telemetry', label: copy.tabs.telemetry, icon: Activity },
-    { id: 'status', label: copy.tabs.status, icon: SlidersHorizontal },
+    { id: 'orders', label: copy.tabs.orders, icon: OrdersIcon },
+    { id: 'telemetry', label: copy.tabs.telemetry, icon: MonitorIcon },
+    { id: 'status', label: copy.tabs.status, icon: SettingsIcon },
   ]
 
   return (
@@ -437,7 +484,7 @@ export default function IPhoneAppDemo({ className = '', active = true }) {
         <div className="relative w-full h-full rounded-[44px] sm:rounded-[48px] p-[5px] sm:p-[6px] bg-gradient-to-b from-[#444152] via-[#22202e] to-[#363444] shadow-[0_20px_50px_-12px_rgba(0,0,0,0.92),0_0_24px_rgba(168,85,247,0.14),inset_0_1px_1.5px_rgba(255,255,255,0.35),inset_0_-1px_1.5px_rgba(0,0,0,0.8)] border border-neutral-700/50">
           {/* Inner Screen Surface */}
           <div
-            className="relative w-full h-full rounded-[39px] sm:rounded-[42px] overflow-hidden bg-black flex flex-col text-slate-100 border border-black/80"
+            className="relative isolate w-full h-full rounded-[39px] sm:rounded-[42px] overflow-hidden [clip-path:inset(0_round_39px)] sm:[clip-path:inset(0_round_42px)] bg-black flex flex-col text-slate-100 border border-black/80"
             style={{
               fontFamily:
                 '-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif',
@@ -1058,7 +1105,7 @@ export default function IPhoneAppDemo({ className = '', active = true }) {
             <div
               role="tablist"
               aria-label="Navegación de la aplicación"
-              className="relative z-30 h-12 bg-[#0c0a18]/95 backdrop-blur-md border-t border-white/[0.08] px-2 flex items-center justify-around shrink-0"
+              className="relative z-30 h-[50px] bg-[#0c0a18] border-t border-white/[0.08] px-4 flex items-center justify-around shrink-0"
             >
               {tabs.map((tab) => {
                 const isSelected = currentTab === tab.id
@@ -1072,23 +1119,29 @@ export default function IPhoneAppDemo({ className = '', active = true }) {
                     aria-label={tab.label}
                     onClick={() => handleTabClick(tab.id)}
                     className={cn(
-                      'flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all relative active:scale-[0.94] min-w-[56px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-champagne',
+                      'flex flex-col items-center justify-center gap-0.5 px-3 rounded-xl relative min-w-[56px] transition-[color,transform] duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-champagne',
                       isSelected
                         ? 'text-champagne font-semibold'
                         : 'text-slate-400 hover:text-slate-200'
                     )}
                   >
-                    <Icon className="w-4 h-4 mb-0.5" strokeWidth={isSelected ? 2.2 : 1.8} />
+                    <span className="relative flex h-6 w-11 items-center justify-center">
+                      {isSelected && (
+                        <motion.span
+                          layoutId="tab-indicator"
+                          aria-hidden="true"
+                          className="absolute inset-0 rounded-full bg-champagne/15"
+                          transition={{ type: 'spring', duration: 0.35, bounce: 0.15 }}
+                        />
+                      )}
+                      <Icon
+                        className="relative w-[17px] h-[17px]"
+                        strokeWidth={isSelected ? 2 : 1.7}
+                      />
+                    </span>
                     <span className="text-[8.5px] tracking-tight leading-none">
                       {tab.label}
                     </span>
-                    {isSelected && (
-                      <motion.span
-                        layoutId="tab-indicator"
-                        className="absolute -bottom-0.5 w-1 h-1 rounded-full bg-champagne"
-                        transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                      />
-                    )}
                   </button>
                 )
               })}
@@ -1097,9 +1150,9 @@ export default function IPhoneAppDemo({ className = '', active = true }) {
             {/* Home Indicator Bar */}
             <div
               aria-hidden="true"
-              className="relative z-30 h-3 flex items-center justify-center bg-[#0c0a18]/95 shrink-0"
+              className="relative z-30 h-[18px] flex items-start justify-center pt-[6px] bg-[#0c0a18] shrink-0"
             >
-              <div className="w-24 h-1 rounded-full bg-white/40 pointer-events-none" />
+              <div className="w-24 h-1 rounded-full bg-white/35 pointer-events-none" />
             </div>
           </div>
         </div>

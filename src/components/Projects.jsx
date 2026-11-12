@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ExternalLink, Code2, X } from 'lucide-react'
 import { useAppSettings } from '../context/AppSettings'
-import SpotlightCard from './reactbits/SpotlightCard'
 
 const PROJECTS = [
   {
@@ -18,16 +17,10 @@ const PROJECTS = [
       '/images/projects/crm-qr-scan.png',
       '/images/projects/crm-control-maquinas.png',
     ],
-    problem:
-      'Las averías de maquinaria se reportaban por radio o en papel, lo que generaba demoras de hasta 35 minutos para atender una falla. Además, la planta no tenía registros electrónicos para responder a auditorías bajo la norma NOM-059-SSA1.',
-    problemEn:
-      'Machine breakdowns were reported over two-way radio or on paper slips, causing delays of up to 35 minutes before a technician arrived. The plant also lacked electronic logs to answer NOM-059-SSA1 regulatory audits.',
-    solution:
-      'Sistema con acceso en web, Windows y Android sincronizado con Firestore. Incluye escaneo de códigos QR en cada máquina, alerta visual de tiempo de atención a los 5 minutos, catálogo de soluciones frecuentes y firma digital para el área de Calidad.',
-    solutionEn:
-      'Cross-platform application for web, Windows, and Android backed by Firestore. Features machine QR scanning, a 5-minute response timer with visual alerts, a preloaded troubleshooting guide, and digital sign-offs for QA.',
-    impact: 'El tiempo de respuesta técnica disminuyó un 68% y la planta obtuvo trazabilidad electrónica completa para auditorías NOM-059-SSA1.',
-    impactEn: 'Technical response time dropped by 68%, giving the plant complete electronic traceability for NOM-059-SSA1 audits.',
+    summary:
+      'Sistema de mantenimiento para la planta de envases farmacéuticos de Grupo AMDOSA. Cada máquina tiene un código QR para reportar la falla, un contador marca el tiempo de atención con alerta a los 5 minutos y Calidad firma de forma digital. Funciona en web, Windows y Android sobre Firestore, y el tiempo de respuesta bajó 68%.',
+    summaryEn:
+      'Maintenance system for the Grupo AMDOSA pharmaceutical packaging plant. Each machine has a QR code to report a fault, a timer tracks response time with an alert at 5 minutes, and QA signs off digitally. It runs on web, Windows and Android over Firestore, and response time dropped 68%.',
     stack: ['Tauri (Rust)', 'Capacitor', 'Firebase Firestore', 'Chart.js', 'QR / Barcode'],
   },
   {
@@ -37,16 +30,10 @@ const PROJECTS = [
     client: 'Grupo AMDOSA',
     clientEn: 'Grupo AMDOSA',
     images: ['/images/projects/amdo-web-preview.png', '/images/projects/amdo-sistemas-log.png'],
-    problem:
-      'La empresa requería renovar su sitio web frente a laboratorios farmacéuticos, recibir postulaciones laborales directamente y publicar alertas oficiales de COFEPRIS sin redactarlas a mano.',
-    problemEn:
-      'The company needed to update its website for pharmaceutical clients, receive job applications directly, and publish official COFEPRIS regulatory notices without manual drafting.',
-    solution:
-      'Sitio web en React con base de datos en Firestore, panel privado para que Recursos Humanos gestione vacantes y un agente que publica de forma automática las alertas de COFEPRIS.',
-    solutionEn:
-      'Fast React website backed by Firestore, an authenticated private portal for HR to post openings, and an automated agent that syncs COFEPRIS alerts directly.',
-    impact: 'La recepción de prospectos y currículums calificados aumentó un 140%. El sitio cuenta con protección contra spam y cabeceras de seguridad activas.',
-    impactEn: 'Qualified leads and job applications grew by 140%. The site includes anti-spam safeguards and strict security headers.',
+    summary:
+      'Sitio corporativo en React con Firestore para Grupo AMDOSA. Recursos Humanos gestiona las vacantes desde un panel privado y un agente publica solo las alertas de COFEPRIS. Tiene protección contra spam y cabeceras de seguridad, y la recepción de prospectos y currículums subió 140%.',
+    summaryEn:
+      'Corporate site in React with Firestore for Grupo AMDOSA. HR manages job openings from a private panel and an agent publishes COFEPRIS notices on its own. It has anti-spam protection and security headers, and incoming leads and applications grew 140%.',
     stack: ['React', 'Vite', 'Tailwind CSS', 'Firebase', 'Apache / .htaccess'],
   },
   {
@@ -56,16 +43,10 @@ const PROJECTS = [
     client: 'Grupo AMDOSA',
     clientEn: 'Grupo AMDOSA',
     images: ['/images/projects/checklist-pt-scan.png', '/images/projects/checklist-pt-modes.png'],
-    problem:
-      'Las hojas de inspección de tarimas (formato FOR-GC-056-00) se llenaban a mano. Esto causaba errores al contar cajas y generaba observaciones durante auditorías bajo ISO 9001:2015.',
-    problemEn:
-      'Pallet inspection sheets (form FOR-GC-056-00) were filled out by hand, creating box-count discrepancies and audit risks under ISO 9001:2015.',
-    solution:
-      'Aplicación para Windows y Android conectada a lectores de código de barras Bluetooth. Guarda los registros en una base de datos local para trabajar sin conexión en zonas muertas de planta y los sincroniza a Firebase al reconectarse.',
-    solutionEn:
-      'Application for Windows and Android paired with Bluetooth barcode scanners. It saves data to a local database during plant signal drops and automatically uploads to Firebase when reconnected.',
-    impact: 'Se eliminó por completo el uso de papel en la inspección de tarimas y se redujeron a cero las discrepancias en el conteo de cajas.',
-    impactEn: 'Paper sheets were completely eliminated from pallet inspections, bringing box-count discrepancies down to zero.',
+    summary:
+      'Aplicación de Windows y Android que reemplazó las hojas en papel de inspección de tarimas (FOR-GC-056-00). Se conecta a lectores de código de barras Bluetooth, guarda en local cuando la planta pierde señal y sincroniza con Firebase al reconectar. Ya no se usa papel y no hay diferencias en el conteo de cajas.',
+    summaryEn:
+      'Windows and Android app that replaced the paper pallet inspection sheets (form FOR-GC-056-00). It pairs with Bluetooth barcode scanners, saves locally when the plant loses signal and syncs to Firebase once reconnected. Paper is gone and box counts no longer disagree.',
     stack: ['Electron', 'Capacitor', 'SQLite (sql.js)', 'Firebase', 'Bluetooth API'],
   },
   {
@@ -80,16 +61,10 @@ const PROJECTS = [
       '/images/projects/sicae-bitacora.png',
       '/images/projects/sicae-usuarios.jpg',
     ],
-    problem:
-      'La mayoría de estudiantes afectados por acoso escolar no denuncian por temor a represalias, y las instituciones educativas carecen de canales anónimos para dar seguimiento puntual a cada situación.',
-    problemEn:
-      'Most students experiencing school harassment do not report it due to fear of retaliation, and schools lack private channels to track reports securely.',
-    solution:
-      'Plataforma web con canal de comunicación anónimo de dos vías, panel de seguimiento de casos con gráficas de incidencias y encuestas psicopedagógicas periódicas.',
-    solutionEn:
-      'Web platform with a two-way anonymous reporting system, incident tracking dashboards, and scheduled psychological survey tools.',
-    impact: 'Aprobado como proyecto de titulación en UPEMOR, protegiendo la identidad de cada reporte registrado.',
-    impactEn: 'Completed and defended as an engineering thesis project at UPEMOR, maintaining strict reporter anonymity.',
+    summary:
+      'Plataforma web para dar seguimiento a casos de acoso escolar, hecha como proyecto de titulación en UPEMOR. Los estudiantes reportan de forma anónima y pueden conversar en ambos sentidos con la escuela, que lleva los casos en un panel con gráficas y aplica encuestas psicopedagógicas periódicas.',
+    summaryEn:
+      'Web platform for tracking school bullying cases, built as an engineering thesis at UPEMOR. Students report anonymously and can talk back and forth with the school, which follows cases in a dashboard with charts and runs periodic psychological surveys.',
     stack: ['React', 'Laravel', 'MySQL', 'Chart.js'],
     repoUrl: 'https://github.com/PanchoJr34',
   },
@@ -100,16 +75,10 @@ const PROJECTS = [
     client: 'Estudio de diseño digital (proyecto personal)',
     clientEn: 'Digital design studio (personal project)',
     images: ['/images/projects/mcs-preview.png'],
-    problem:
-      'El proyecto requería una interfaz web que cargara de inmediato, ofreciera transiciones fluidas entre secciones y mantuviera tiempos de respuesta estables bajo visitas constantes.',
-    problemEn:
-      'The project needed a fast web interface with smooth transitions between pages that could handle consistent traffic without slowing down.',
-    solution:
-      'Frontend desarrollado con la API de View Transitions, colorimetría moderna OKLCH y componentes adaptables con Container Queries, alojado en Cloudflare Pages.',
-    solutionEn:
-      'Frontend built with the View Transitions API, OKLCH color profiles, and adaptive components using Container Queries, hosted on Cloudflare Pages.',
-    impact: 'Más de 10 millones de visitas registradas, comunidad activa y calificación de 100 sobre 100 en Google Lighthouse.',
-    impactEn: 'Over 10 million total visits recorded, an active user community, and a 100 out of 100 performance score on Google Lighthouse.',
+    summary:
+      'Frontend para un estudio de diseño digital, pensado para cargar rápido y cambiar de sección con transiciones fluidas. Usa View Transitions, colores en OKLCH y Container Queries, y está en Cloudflare Pages. Suma más de 10 millones de visitas y 100 de 100 en Lighthouse.',
+    summaryEn:
+      'Frontend for a digital design studio, built to load fast and move between sections with smooth transitions. It uses View Transitions, OKLCH colors and Container Queries, and is hosted on Cloudflare Pages. It has passed 10 million visits and scores 100 out of 100 on Lighthouse.',
     stack: ['View Transitions API', 'OKLCH', 'Container Queries', 'Cloudflare Pages'],
     demoUrl: 'https://mexico-contemporary-studios.pages.dev',
     repoUrl: 'https://github.com/PanchoJr34/Mexico-Contemporary-Studios',
@@ -121,16 +90,10 @@ const PROJECTS = [
     client: 'Distribuidora de mobiliario corporativo y residencial',
     clientEn: 'Corporate and office furniture distributor',
     images: ['/images/projects/integralco-preview.png'],
-    problem:
-      'La empresa mostraba su mobiliario únicamente en catálogos impresos en papel, lo que volvía lenta la selección de modelos y la entrega de cotizaciones a clientes.',
-    problemEn:
-      'The business presented its furniture through printed catalogs, which slowed down product selection and quote delivery for clients.',
-    solution:
-      'Catálogo digital interactivo con buscador por categoría de producto, ficha técnica descargable y botón directo para solicitar presupuesto por WhatsApp.',
-    solutionEn:
-      'Interactive digital catalog with category filters, downloadable product specs, and direct WhatsApp quote requests.',
-    impact: 'El tiempo necesario para armar y enviar una cotización a clientes se redujo a la mitad.',
-    impactEn: 'The time required to compile and send quotes to clients was cut in half.',
+    summary:
+      'Catálogo digital para una distribuidora de mobiliario que antes mostraba todo en catálogos impresos. Se filtra por categoría, cada producto tiene ficha técnica descargable y un botón pide presupuesto por WhatsApp. Armar y enviar una cotización ahora toma la mitad del tiempo.',
+    summaryEn:
+      'Digital catalog for a furniture distributor that used to show everything in printed catalogs. Products filter by category, each has a downloadable spec sheet, and a button requests a quote on WhatsApp. Putting together and sending a quote now takes half the time.',
     stack: ['JavaScript', 'Cloudflare Pages', 'Responsive CSS'],
     demoUrl: 'https://integralco.pages.dev',
     repoUrl: 'https://github.com/PanchoJr34/IntegralCO',
@@ -141,9 +104,6 @@ const LABELS = {
   es: {
     heading: 'Proyectos',
     subheading: 'Sistemas con código propio funcionando en empresas y proyectos entregados.',
-    problem: 'Problema',
-    solution: 'Solución',
-    impact: 'Impacto',
     demo: 'Ver demo',
     repo: 'Ver código',
     zoom: 'Ampliar captura',
@@ -151,9 +111,6 @@ const LABELS = {
   en: {
     heading: 'Projects',
     subheading: 'Custom systems operating in production environments and delivered client projects.',
-    problem: 'Problem',
-    solution: 'Solution',
-    impact: 'Impact',
     demo: 'View demo',
     repo: 'View code',
     zoom: 'Click to enlarge',
@@ -173,7 +130,7 @@ function Lightbox({ src, alt, onClose }) {
         type="button"
         onClick={onClose}
         aria-label="Cerrar"
-        className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border hairline bg-surface/80 text-silver transition-colors hover:bg-surface-2 hover:text-champagne"
+        className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-zinc-900/80 text-zinc-300 transition-[background-color,color,transform] duration-150 hover:bg-zinc-800 hover:text-white active:scale-[0.97]"
       >
         <X size={20} />
       </button>
@@ -183,7 +140,7 @@ function Lightbox({ src, alt, onClose }) {
         src={src}
         alt={alt}
         onClick={(e) => e.stopPropagation()}
-        className="max-h-full max-w-full rounded-2xl border hairline object-contain shadow-2xl shadow-obsidian"
+        className="max-h-full max-w-full rounded-xl border border-white/10 object-contain"
       />
     </motion.div>
   )
@@ -192,136 +149,95 @@ function Lightbox({ src, alt, onClose }) {
 function ProjectCard({ project, t, lang }) {
   const [active, setActive] = useState(0)
   const [lightboxOpen, setLightboxOpen] = useState(false)
+  const reduce = useReducedMotion()
+  const es = lang === 'es'
+  const title = es ? project.title : project.titleEn
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 24, scale: 0.98 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      whileHover={{ y: -4 }}
+      initial={reduce ? false : { opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.5 }}
-      className="h-full"
+      transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
+      className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/40"
     >
-      <SpotlightCard className="flex h-full flex-col rounded-2xl border hairline bg-surface hover:border-champagne/40">
-        <div className="flex h-full flex-col">
-          <button
-            type="button"
-            onClick={() => setLightboxOpen(true)}
-            aria-label={t.zoom}
-            className="group/img relative block aspect-video w-full overflow-hidden bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
-          >
-            <img
-              src={project.images[active]}
-              alt={`${lang === 'es' ? project.title : project.titleEn}, captura ${active + 1}`}
-              loading="lazy"
-              decoding="async"
-              width={1024}
-              height={576}
-              className="h-full w-full object-cover object-top transition-transform duration-500 group-hover/img:scale-105"
-            />
-            <span className="absolute inset-0 flex items-center justify-center bg-obsidian/50 font-mono text-xs font-semibold text-champagne opacity-0 backdrop-blur-[2px] transition-opacity duration-200 group-hover/img:opacity-100">
-              {t.zoom}
-            </span>
-          </button>
+      <button
+        type="button"
+        onClick={() => setLightboxOpen(true)}
+        aria-label={t.zoom}
+        className="relative block aspect-video w-full overflow-hidden bg-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zinc-300"
+      >
+        <img
+          src={project.images[active]}
+          alt={`${title}, captura ${active + 1}`}
+          loading="lazy"
+          decoding="async"
+          width={1024}
+          height={576}
+          className="h-full w-full object-cover object-top"
+        />
+      </button>
 
-          {project.images.length > 1 && (
-            <div className="flex gap-1.5 overflow-x-auto border-b hairline bg-surface-2/60 p-2">
-              {project.images.map((src, i) => (
-                <button
-                  key={src}
-                  type="button"
-                  onClick={() => setActive(i)}
-                  aria-label={`${lang === 'es' ? 'Ver captura' : 'View screenshot'} ${i + 1}`}
-                  aria-pressed={active === i}
-                  className={`h-12 w-16 shrink-0 overflow-hidden rounded-md border transition-colors ${
-                    active === i
-                      ? 'border-champagne ring-1 ring-champagne/40'
-                      : 'border-transparent opacity-50 hover:opacity-100'
-                  }`}
-                >
-                  <img src={src} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
-                </button>
-              ))}
-            </div>
-          )}
+      {project.images.length > 1 && (
+        <div className="flex gap-1.5 overflow-x-auto p-2">
+          {project.images.map((src, i) => (
+            <button
+              key={src}
+              type="button"
+              onClick={() => setActive(i)}
+              aria-label={`${es ? 'Ver captura' : 'View screenshot'} ${i + 1}`}
+              aria-pressed={active === i}
+              className={`h-12 w-16 shrink-0 overflow-hidden rounded-md transition-opacity duration-150 active:scale-[0.97] ${
+                active === i ? 'opacity-100 ring-1 ring-zinc-300' : 'opacity-50 hover:opacity-100'
+              }`}
+            >
+              <img src={src} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+            </button>
+          ))}
+        </div>
+      )}
 
-          <div className="flex flex-1 flex-col p-6 sm:p-8">
-            <h3 className="font-display text-lg font-bold text-silver">
-              {lang === 'es' ? project.title : project.titleEn}
-            </h3>
-            <p className="mt-1 font-mono text-xs font-medium uppercase tracking-wider text-champagne-deep">
-              {lang === 'es' ? project.client : project.clientEn}
-            </p>
+      <div className="flex flex-1 flex-col p-6">
+        <h3 className="font-display text-lg font-semibold text-zinc-100">{title}</h3>
+        <p className="mt-1 text-sm text-zinc-500">{es ? project.client : project.clientEn}</p>
 
-            <div className="mt-5 flex-1 space-y-4">
-              <div>
-                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-silver-muted">{t.problem}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-silver-muted">
-                  {lang === 'es' ? project.problem : project.problemEn}
-                </p>
-              </div>
-              <div>
-                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-synx-glow">{t.solution}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-silver-muted">
-                  {lang === 'es' ? project.solution : project.solutionEn}
-                </p>
-              </div>
-              <div>
-                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-champagne">{t.impact}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-silver">
-                  {lang === 'es' ? project.impact : project.impactEn}
-                </p>
-              </div>
-            </div>
+        <p className="mt-4 flex-1 text-sm leading-relaxed text-zinc-400">
+          {es ? project.summary : project.summaryEn}
+        </p>
 
-            <div className="mt-6 flex flex-wrap gap-2 border-t hairline pt-5">
-              {project.stack.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-md border hairline bg-surface-2 px-2.5 py-1 font-mono text-xs font-medium text-silver-muted"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
+        <p className="mt-5 text-xs text-zinc-500">{project.stack.join(' · ')}</p>
 
-            {(project.demoUrl || project.repoUrl) && (
-              <div className="mt-5 flex flex-wrap gap-4 border-t hairline pt-5">
-                {project.demoUrl && (
-                  <a
-                    href={project.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-champagne transition-colors hover:text-champagne-deep"
-                  >
-                    <ExternalLink size={14} />
-                    {t.demo}
-                  </a>
-                )}
-                {project.repoUrl && (
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-silver-muted transition-colors hover:text-silver"
-                  >
-                    <Code2 size={14} />
-                    {t.repo}
-                  </a>
-                )}
-              </div>
+        {(project.demoUrl || project.repoUrl) && (
+          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-100 transition-[color,transform] duration-150 hover:text-white active:scale-[0.97]"
+              >
+                <ExternalLink size={14} aria-hidden="true" />
+                {t.demo}
+              </a>
+            )}
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-400 transition-[color,transform] duration-150 hover:text-zinc-100 active:scale-[0.97]"
+              >
+                <Code2 size={14} aria-hidden="true" />
+                {t.repo}
+              </a>
             )}
           </div>
-        </div>
-      </SpotlightCard>
+        )}
+      </div>
 
       {typeof document !== 'undefined' && lightboxOpen && createPortal(
         <AnimatePresence>
-          <Lightbox
-            src={project.images[active]}
-            alt={lang === 'es' ? project.title : project.titleEn}
-            onClose={() => setLightboxOpen(false)}
-          />
+          <Lightbox src={project.images[active]} alt={title} onClose={() => setLightboxOpen(false)} />
         </AnimatePresence>,
         document.body
       )}
@@ -332,20 +248,21 @@ function ProjectCard({ project, t, lang }) {
 export default function Projects() {
   const { language } = useAppSettings()
   const t = LABELS[language]
+  const reduce = useReducedMotion()
 
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-6 py-24">
+    <section id="projects" className="mx-auto max-w-6xl px-6 py-24 md:py-32">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={reduce ? false : { opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.5 }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
         className="mb-14 max-w-2xl"
       >
-        <h2 className="font-display text-3xl font-bold tracking-tight text-silver sm:text-4xl">
-          {t.heading}
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">{t.heading}</p>
+        <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-zinc-100 [text-wrap:balance] sm:text-4xl">
+          {t.subheading}
         </h2>
-        <p className="mt-3 text-silver-muted">{t.subheading}</p>
       </motion.div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3">

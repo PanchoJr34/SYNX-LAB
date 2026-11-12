@@ -37,7 +37,7 @@ export function Impact() {
     <section
       id="impact"
       aria-labelledby="impact-heading"
-      className="relative py-24 sm:py-32"
+      className="relative py-24 md:py-32"
     >
       <div className="mx-auto max-w-7xl px-6">
         <motion.div
@@ -47,7 +47,7 @@ export function Impact() {
           transition={{ duration: 0.55, ease: [0.23, 1, 0.32, 1] }}
           className="max-w-3xl mb-14 sm:mb-16"
         >
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-champagne">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
             {t.eyebrow}
           </p>
           <h2

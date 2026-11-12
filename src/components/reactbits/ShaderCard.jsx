@@ -206,6 +206,10 @@ export default function ShaderCard({
   const springY = useSpring(rotY, { stiffness: 320, damping: 28 })
   const [isHovered, setIsHovered] = useState(false)
   const hoverRiseVal = useRef(0)
+  const isHoveredRef = useRef(false)
+  useEffect(() => {
+    isHoveredRef.current = isHovered
+  }, [isHovered])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -221,10 +225,12 @@ export default function ShaderCard({
         dpr: Math.min(window.devicePixelRatio || 1, dpr),
       })
     } catch {
+      canvas.style.display = 'none'
       return undefined
     }
 
     const gl = renderer.gl
+    canvas.style.display = ''
     gl.clearColor(0, 0, 0, 0)
 
     const geometry = new Triangle(gl)
@@ -263,6 +269,13 @@ export default function ShaderCard({
       depthTest: false,
     })
 
+    // If the shader failed to compile/link (or the context is lost), skip the
+    // effect instead of throwing on every frame.
+    if (!program.uniformLocations || gl.isContextLost()) {
+      canvas.style.display = 'none'
+      return undefined
+    }
+
     const mesh = new Mesh(gl, { geometry, program })
 
     const resize = () => {
@@ -287,10 +300,15 @@ export default function ShaderCard({
       program.uniforms.uTime.value = elapsed
 
       // Smooth hover rise
-      const targetHover = isHovered ? hoverRise : 0
+      const targetHover = isHoveredRef.current ? hoverRise : 0
       hoverRiseVal.current += (targetHover - hoverRiseVal.current) * 0.08
       program.uniforms.uHoverRise.value = hoverRiseVal.current
 
+      if (gl.isContextLost()) {
+        cancelAnimationFrame(animId)
+        canvas.style.display = 'none'
+        return
+      }
       renderer.render({ scene: mesh })
     }
 
@@ -325,7 +343,6 @@ export default function ShaderCard({
     isPaused,
     dpr,
     fragmentShader,
-    isHovered,
   ])
 
   const handlePointerMove = (e) => {

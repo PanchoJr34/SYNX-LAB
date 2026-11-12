@@ -21,7 +21,6 @@ import { COPY } from '../content/synx'
 import { useAppSettings } from '../context/AppSettings'
 import { Link } from '../router'
 import { PRIMARY_WHATSAPP, WHATSAPP_NUMBERS } from '../whatsapp'
-import ElectricBorder from './reactbits/ElectricBorder'
 import SynxLogo from './brand/SynxLogo'
 import { cn } from '../lib/cn'
 
@@ -170,7 +169,7 @@ export function CallToAction() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="mx-auto max-w-6xl px-6 py-24 sm:py-32"
+      className="mx-auto max-w-6xl px-6 py-24 md:py-32"
     >
       <motion.div
         initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
@@ -178,13 +177,7 @@ export function CallToAction() {
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
       >
-        <ElectricBorder
-          color="#A855F7"
-          chaos={0.8}
-          thickness={1.5}
-          borderRadius={32}
-          className="rounded-[2rem]"
-        >
+        <div className="rounded-[2rem] border border-white/10 transition-colors duration-300 hover:border-white/20">
           <div className="relative overflow-hidden rounded-[2rem]">
             {/* Ambient Violet Glow Background */}
             <div
@@ -198,7 +191,7 @@ export function CallToAction() {
                 <div>
                   <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
                     <SynxLogo size={32} />
-                    <span className="font-mono text-xs uppercase tracking-[0.25em] text-champagne">
+                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
                       {t.eyebrow}
                     </span>
                   </div>
@@ -239,7 +232,7 @@ export function CallToAction() {
                 </div>
 
                 <div className="mt-10 border-t hairline pt-7">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver-muted">
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
                     {t.directLabel}
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-4">
@@ -249,7 +242,7 @@ export function CallToAction() {
                         href={num.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border hairline bg-surface/70 px-4 py-2 font-mono text-xs sm:text-sm text-champagne transition-colors duration-200 hover:border-champagne/50 hover:text-white"
+                        className="inline-flex items-center gap-2 rounded-full border hairline bg-surface/70 px-4 py-2 text-xs sm:text-sm font-medium text-zinc-200 transition-colors duration-200 hover:border-champagne/50 hover:text-white"
                       >
                         {num.label}
                       </a>
@@ -302,7 +295,7 @@ export function CallToAction() {
 
                   {/* Budget Picker */}
                   <fieldset className="border-0 p-0 m-0">
-                    <legend className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-silver-muted">
+                    <legend className="mb-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
                       {t.budgetLabel}
                     </legend>
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -315,7 +308,7 @@ export function CallToAction() {
                             aria-pressed={isSelected}
                             onClick={() => setBudget(i)}
                             className={cn(
-                              'rounded-full border px-3 py-2.5 text-center font-mono text-xs font-medium tabular-nums transition-colors duration-200 active:scale-[0.96]',
+                              'rounded-full border px-3 py-2.5 text-center text-xs font-medium tabular-nums transition-colors duration-200 active:scale-[0.96]',
                               isSelected
                                 ? 'border-champagne/60 bg-champagne/10 text-champagne'
                                 : 'hairline bg-surface/80 text-silver-muted hover:text-silver'
@@ -330,7 +323,7 @@ export function CallToAction() {
 
                   {/* Project Types Picker */}
                   <fieldset className="border-0 p-0 m-0">
-                    <legend className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-silver-muted">
+                    <legend className="mb-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
                       {t.typeLabel}
                     </legend>
                     <div className="flex flex-wrap gap-2">
@@ -462,7 +455,7 @@ export function CallToAction() {
               </div>
             </div>
           </div>
-        </ElectricBorder>
+        </div>
       </motion.div>
     </section>
   )

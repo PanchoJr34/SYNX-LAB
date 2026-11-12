@@ -261,7 +261,7 @@ export default function Lab3D() {
     <section
       id="lab"
       aria-labelledby="lab-heading"
-      className="relative py-24 sm:py-32 overflow-hidden bg-obsidian text-silver"
+      className="relative py-24 md:py-32 overflow-hidden bg-obsidian text-silver"
     >
       {/* Background ambient lighting accents */}
       <div
@@ -276,7 +276,7 @@ export default function Lab3D() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         {/* Section Header */}
         <div className="max-w-3xl mb-12 sm:mb-16">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-champagne mb-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400 mb-3">
             {t.eyebrow}
           </p>
           <h2
@@ -295,11 +295,10 @@ export default function Lab3D() {
           {/* Simulator Top Control Bar */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
             <div className="flex items-center gap-3">
-              <span className="inline-block h-2.5 w-2.5 rounded-full bg-champagne shadow-[0_0_10px_rgba(230,213,184,0.7)]" />
               <h3 className="font-display text-lg sm:text-xl font-bold tracking-tight text-silver">
                 {t.simulator.title}
               </h3>
-              <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-synx-purple/15 border hairline font-mono text-[11px] text-synx-glow">
+              <span className="hidden sm:inline-block text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
                 {t.simulator.badge}
               </span>
             </div>
@@ -322,7 +321,7 @@ export default function Lab3D() {
                     aria-controls="simulator-view-panel"
                     tabIndex={isSelected ? 0 : -1}
                     onClick={() => handleSelectPhase(idx)}
-                    className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-mono transition-colors duration-200 active:scale-[0.96] ${
+                    className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors duration-200 active:scale-[0.96] ${
                       isSelected
                         ? 'bg-synx-purple/25 text-champagne border border-champagne/40 shadow-[0_0_14px_rgba(168,85,247,0.3)]'
                         : 'text-silver-muted hover:text-silver hover:bg-surface-2/60 border border-transparent'
@@ -353,7 +352,7 @@ export default function Lab3D() {
           {/* Interactive Range Slider */}
           <div className="mt-6 pt-5 border-t hairline">
             <div className="w-full max-w-2xl mx-auto flex flex-col gap-2.5">
-              <div className="flex items-center justify-between text-xs font-mono text-silver-muted">
+              <div className="flex items-center justify-between text-xs text-silver-muted">
                 <span className="flex items-center gap-2">
                   <SlidersHorizontal className="h-3.5 w-3.5 text-champagne" />
                   <label htmlFor={sliderId} className="cursor-pointer text-silver font-medium">
@@ -379,7 +378,7 @@ export default function Lab3D() {
                 className="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-surface-2 accent-[#a855f7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
               />
 
-              <div className="flex justify-between text-[11px] font-mono text-silver-muted px-1">
+              <div className="flex justify-between text-[11px] text-silver-muted px-1">
                 <button
                   type="button"
                   onClick={() => setProgress(0)}
@@ -409,7 +408,7 @@ export default function Lab3D() {
           <div className="mt-6 pt-6 border-t hairline grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-6 items-center">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <span className="font-mono text-xs uppercase tracking-wider font-semibold text-champagne">
+                <span className="text-xs uppercase tracking-wider font-semibold text-zinc-300">
                   {currentPhaseData.name}
                 </span>
               </div>
@@ -424,21 +423,20 @@ export default function Lab3D() {
                 {currentPhaseData.tools.map((tool) => (
                   <span
                     key={tool}
-                    className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono bg-obsidian/85 border hairline text-silver shadow-sm"
+                    className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-obsidian/85 border hairline text-silver"
                   >
-                    <span className="mr-1.5 h-1.5 w-1.5 rounded-full bg-champagne" />
                     {tool}
                   </span>
                 ))}
               </div>
 
               {/* Telemetry Chips */}
-              <div className="flex items-center gap-2 font-mono text-xs text-silver-muted bg-surface-2/60 px-3 py-1.5 rounded-lg border hairline">
+              <div className="flex items-center gap-2 text-xs text-silver-muted">
                 {currentPhaseData.telemetry.map((tel, idx) => (
                   <span key={tel.label} className="inline-flex items-center gap-1">
                     {idx > 0 && <span className="text-silver-muted/30">|</span>}
                     <span className="text-silver-muted/70">{tel.label}:</span>
-                    <span className="text-champagne tabular-nums font-semibold">{tel.value}</span>
+                    <span className="font-mono text-zinc-300 tabular-nums font-semibold">{tel.value}</span>
                   </span>
                 ))}
               </div>
@@ -468,7 +466,7 @@ export default function Lab3D() {
                   <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-silver mb-1 [text-wrap:balance]">
                     {card.title}
                   </h3>
-                  <p className="font-mono text-xs text-synx-glow font-medium mb-4">
+                  <p className="text-xs font-medium text-zinc-400 mb-4">
                     {card.subtitle}
                   </p>
 

@@ -265,7 +265,7 @@ export function Solutions() {
     <section
       id="solutions"
       aria-labelledby="solutions-heading"
-      className="relative py-24 sm:py-32"
+      className="relative py-24 md:py-32"
     >
       <div className="mx-auto max-w-7xl px-6">
         <motion.div
@@ -275,7 +275,7 @@ export function Solutions() {
           transition={{ duration: 0.55, ease: [0.23, 1, 0.32, 1] }}
           className="max-w-3xl mb-14 sm:mb-16"
         >
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-champagne">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
             {t.eyebrow}
           </p>
           <h2
@@ -306,7 +306,7 @@ export function Solutions() {
                 <div className="flex flex-col h-full justify-between gap-6">
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-4">
-                      <span className="font-mono text-xs font-semibold text-champagne bg-obsidian px-2.5 py-1 rounded-md border hairline">
+                      <span className="text-xs font-semibold tabular-nums text-zinc-400">
                         0{index + 1}
                       </span>
                     </div>

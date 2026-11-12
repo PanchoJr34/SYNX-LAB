@@ -19,23 +19,22 @@ export const COPY = {
       closeMenu: 'Cerrar menú',
     },
     hero: {
-      eyebrow: 'Ingeniería de software · Transformación digital · IA aplicada',
+      eyebrow: 'Ingeniería de software y automatización en Morelos',
       get badge() {
         return this.eyebrow
       },
-      headline: 'Transformamos operaciones en papel en sistemas autónomos impulsados por IA',
-      headlineHighlightFrom: 5,
+      headline: 'Digitalizamos la operación de tu empresa. Sin papel ni captura manual.',
+      headlineHighlightFrom: 6,
       subheadline:
-        'Diseñamos, desplegamos y mantenemos software crítico en producción, agentes de IA que automatizan la extracción de datos de tu ERP, trazabilidad en planta e infraestructura bajo normas internacionales.',
+        'Desarrollamos software a la medida, conectamos tu ERP con agentes de IA y desplegamos infraestructura directamente en piso de planta y oficinas.',
       ctaPrimary: 'Agendar diagnóstico de automatización',
       ctaSecondary: 'Explorar arquitectura y equipo',
       ctaWhatsapp: 'Escribir por WhatsApp',
-      consoleLabel: 'synx://operaciones',
-      console: [
-        { key: 'ERP → reporte diario', value: 'automatizado', state: 'ok' },
-        { key: 'Trazabilidad en planta', value: 'en línea', state: 'ok' },
-        { key: 'Captura manual', value: 'eliminada', state: 'ok' },
-        { key: 'Agente IA · extracción', value: 'ejecutando', state: 'run' },
+      capabilities: [
+        { title: 'Extracción automatizada ERP', text: 'Pipelines en Python e IA que reemplazan la captura manual.' },
+        { title: 'Sistemas web en piso', text: 'CRMs de mantenimiento, órdenes de trabajo y lectura QR/1D/2D.' },
+        { title: 'Cumplimiento normativo', text: 'Plataformas y procesos alineados a ISO 9001 y NOM-059-SSA1.' },
+        { title: 'Infraestructura física', text: 'Redes industriales, SITE, CCTV y soporte directo en Morelos.' },
       ],
       focus: [
         'Sistemas internos y CRM',
@@ -245,7 +244,7 @@ export const COPY = {
       ctaButton: 'Agendar diagnóstico',
       copyEmail: 'Copiar correo',
       emailCopied: 'Correo copiado ✓',
-      status: 'Sistemas operativos · Cuernavaca / Jiutepec, Morelos, MX',
+      base: 'Con base en Jiutepec y Cuernavaca, Morelos. Atendemos proyectos en planta y remoto en todo México.',
       columns: [
         {
           title: 'Servicios',
@@ -296,23 +295,22 @@ export const COPY = {
       closeMenu: 'Close menu',
     },
     hero: {
-      eyebrow: 'Software engineering · Digital transformation · Applied AI',
+      eyebrow: 'Software engineering and automation in Morelos, Mexico',
       get badge() {
         return this.eyebrow
       },
-      headline: 'We turn paper-based operations into autonomous, AI-driven systems',
-      headlineHighlightFrom: 5,
+      headline: 'We digitize how your company runs. No paper, no manual data entry.',
+      headlineHighlightFrom: 6,
       subheadline:
-        'We design, deploy, and maintain mission-critical production software, AI agents that automate data extraction from your ERP, plant-floor traceability, and infrastructure built to international standards.',
+        'We build custom software, connect your ERP to AI agents, and deploy infrastructure right on the plant floor and in your offices.',
       ctaPrimary: 'Book an automation assessment',
       ctaSecondary: 'Explore architecture and team',
       ctaWhatsapp: 'Chat on WhatsApp',
-      consoleLabel: 'synx://operations',
-      console: [
-        { key: 'ERP → daily report', value: 'automated', state: 'ok' },
-        { key: 'Plant traceability', value: 'online', state: 'ok' },
-        { key: 'Manual data entry', value: 'eliminated', state: 'ok' },
-        { key: 'AI agent · extraction', value: 'running', state: 'run' },
+      capabilities: [
+        { title: 'Automated ERP extraction', text: 'Python and AI pipelines that replace manual data entry.' },
+        { title: 'Shop-floor web systems', text: 'Maintenance CRMs, work orders and QR/1D/2D scanning.' },
+        { title: 'Regulatory compliance', text: 'Platforms and processes aligned with ISO 9001 and NOM-059-SSA1.' },
+        { title: 'Physical infrastructure', text: 'Industrial networks, server rooms, CCTV and on-site support in Morelos.' },
       ],
       focus: [
         'Internal tools and CRM',
@@ -522,7 +520,7 @@ export const COPY = {
       ctaButton: 'Book an assessment',
       copyEmail: 'Copy email',
       emailCopied: 'Email copied ✓',
-      status: 'Systems operational · Cuernavaca / Jiutepec, Morelos, MX',
+      base: 'Based in Jiutepec and Cuernavaca, Morelos. We take on on-site and remote projects across Mexico.',
       columns: [
         {
           title: 'Services',

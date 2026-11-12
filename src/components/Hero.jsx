@@ -1,13 +1,11 @@
-import { useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, ChevronDown, MessageCircle } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import { ArrowRight, ChevronDown } from 'lucide-react'
 import MicroSlats from './reactbits/MicroSlats'
 import BlurText from './reactbits/BlurText'
-import SynxLogo from './brand/SynxLogo'
 import { COPY } from '../content/synx'
 import { useAppSettings } from '../context/AppSettings'
 import { navigateToHash } from '../router'
-import { PRIMARY_WHATSAPP } from '../whatsapp'
 
 const CINEMA_EASE = [0.16, 1, 0.3, 1]
 
@@ -17,24 +15,22 @@ export default function Hero() {
   const t = COPY[language] ?? COPY.es
   const sectionRef = useRef(null)
 
-  // Hero-local parallax: the slats sink slower than the page, the copy drifts
-  // up and fades, so leaving the hero feels like a camera pulling back.
+  // Hero parallax: the slats sink slower than the page, the content drifts up slightly
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] })
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '28%'])
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08])
-  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '-14%'])
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
-  const vignette = useTransform(scrollYProgress, [0, 1], [0.6, 0.95])
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '24%'])
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.06])
+  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '-10%'])
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0])
 
   const headlineWords = (t.hero.headline || '').split(' ').length
-  // Everything under the title waits for the title to land.
-  const afterTitle = shouldReduceMotion ? 0 : 0.35 + headlineWords * 0.12 + 0.2
+  // Everything under the title waits for the title reveal to settle.
+  const afterTitle = shouldReduceMotion ? 0 : 0.25 + headlineWords * 0.09 + 0.15
 
   const fadeUp = (order = 0) => ({
     initial: shouldReduceMotion ? false : { opacity: 0, y: 14, filter: 'blur(6px)' },
     animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
     transition: {
-      duration: shouldReduceMotion ? 0 : 0.8,
+      duration: shouldReduceMotion ? 0 : 0.75,
       ease: CINEMA_EASE,
       delay: afterTitle + order * 0.1,
     },
@@ -42,192 +38,184 @@ export default function Hero() {
 
   const eyebrow = t.hero.eyebrow ?? ''
 
+  // Isotype hover: brightens slightly and tilts toward the cursor on a spring.
+  const [markHover, setMarkHover] = useState(false)
+  const tiltX = useMotionValue(0)
+  const tiltY = useMotionValue(0)
+  const springX = useSpring(tiltX, { stiffness: 120, damping: 18 })
+  const springY = useSpring(tiltY, { stiffness: 120, damping: 18 })
+  const onMarkMove = (e) => {
+    if (e.pointerType !== 'mouse' || shouldReduceMotion) return
+    const r = e.currentTarget.getBoundingClientRect()
+    const px = (e.clientX - r.left) / r.width - 0.5
+    const py = (e.clientY - r.top) / r.height - 0.5
+    tiltX.set(py * -10)
+    tiltY.set(px * 10)
+  }
+  const onMarkEnter = (e) => {
+    if (e.pointerType === 'mouse') setMarkHover(true)
+  }
+  const onMarkLeave = () => {
+    setMarkHover(false)
+    tiltX.set(0)
+    tiltY.set(0)
+  }
+
   return (
     <section
       ref={sectionRef}
       id="top"
-      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-obsidian px-4 pb-24 pt-32 sm:px-6 sm:pb-28 sm:pt-36 lg:pt-40"
+      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-obsidian px-4 pb-20 pt-28 sm:px-6 sm:pb-24 sm:pt-32 lg:pb-28 lg:pt-36"
     >
-      {/* Original MicroSlats wave background from nexocore */}
+      {/* Background MicroSlats with fade-out mask to blend seamlessly into bg-obsidian */}
       <motion.div
         aria-hidden="true"
         style={shouldReduceMotion ? undefined : { y: bgY, scale: bgScale }}
-        className="absolute inset-0"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        <MicroSlats className="absolute inset-0" />
-      </motion.div>
-
-      {/* Balanced radial mask: ensures 100% text legibility in the center while keeping the purple wave slats luminous and vibrant on flanks & bottom */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_78%_65%_at_50%_46%,rgba(7,6,14,0.85)_0%,rgba(7,6,14,0.55)_50%,rgba(7,6,14,0.12)_100%)]"
-      />
-
-      {/* Letterbox bars: a quiet nod to the "title card" opening */}
-      {!shouldReduceMotion && (
-        <>
-          <motion.div
-            aria-hidden="true"
-            initial={{ scaleY: 1 }}
-            animate={{ scaleY: 0 }}
-            transition={{ duration: 1.4, ease: CINEMA_EASE, delay: 0.1 }}
-            style={{ transformOrigin: 'top' }}
-            className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[12vh] bg-obsidian"
-          />
-          <motion.div
-            aria-hidden="true"
-            initial={{ scaleY: 1 }}
-            animate={{ scaleY: 0 }}
-            transition={{ duration: 1.4, ease: CINEMA_EASE, delay: 0.1 }}
-            style={{ transformOrigin: 'bottom' }}
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[12vh] bg-obsidian"
-          />
-        </>
-      )}
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-obsidian/75 to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-obsidian via-obsidian/60 to-transparent"
-      />
-
-      <motion.div
-        style={shouldReduceMotion ? undefined : { y: contentY, opacity: contentOpacity }}
-        className="relative z-10 mx-auto w-full max-w-5xl"
-      >
-        <div key={language} className="mx-auto flex max-w-4xl flex-col items-center text-center">
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: -16, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.9, ease: CINEMA_EASE, delay: 0.05 }}
-            className="relative mb-6 inline-flex flex-col items-center justify-center select-none"
-          >
-            {/* Ambient chromatic aura - unboxed and floating with cinematic depth */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-8 -z-10 rounded-full bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.32)_0%,rgba(230,213,184,0.12)_45%,transparent_75%)] blur-2xl"
-            />
-
-            <a
-              href="#top"
-              aria-label="SYNX LAB"
-              className="group/hero-logo inline-flex items-center gap-3.5 sm:gap-4 transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
-            >
-              <img
-                src="/brand/synx-isotype.webp"
-                alt=""
-                width={56}
-                height={56}
-                decoding="async"
-                className="h-12 w-12 sm:h-14 sm:w-14 shrink-0 object-contain drop-shadow-[0_8px_24px_rgba(168,85,247,0.5)] transition-all duration-300 group-hover/hero-logo:drop-shadow-[0_12px_36px_rgba(168,85,247,0.8)]"
-              />
-
-              <div className="flex items-baseline gap-2 leading-none">
-                <span className="text-synx-metallic font-display text-3xl sm:text-4xl font-black tracking-tight drop-shadow-[0_2px_14px_rgba(255,255,255,0.18)]">
-                  SYNX
-                </span>
-                <span className="font-display text-xs sm:text-sm font-semibold tracking-[0.32em] text-champagne uppercase drop-shadow-[0_0_12px_rgba(230,213,184,0.45)]">
-                  LAB
-                </span>
-              </div>
-            </a>
-          </motion.div>
-
-          {eyebrow && (
-            <motion.p
-              initial={shouldReduceMotion ? false : { opacity: 0, letterSpacing: '0.5em' }}
-              animate={{ opacity: 1, letterSpacing: '0.28em' }}
-              transition={{ duration: shouldReduceMotion ? 0 : 1.6, ease: CINEMA_EASE, delay: 0.15 }}
-              className="flex items-center gap-3 text-[11px] font-medium uppercase text-champagne/90"
-            >
-              <span aria-hidden="true" className="h-px w-8 bg-gradient-to-r from-transparent to-champagne/60" />
-              <span>{eyebrow}</span>
-              <span aria-hidden="true" className="h-px w-8 bg-gradient-to-l from-transparent to-champagne/60" />
-            </motion.p>
-          )}
-
-          <div className="mt-7 w-full">
-            <BlurText
-              as="h1"
-              cinematic
-              text={t.hero.headline}
-              highlight={t.hero.headlineHighlightFrom}
-              highlightClassName="text-synx-metallic"
-              blur={14}
-              offsetY={18}
-              duration={1.1}
-              delay={120}
-              startDelay={0.35}
-              className="text-balance font-display text-5xl font-bold leading-[1.02] tracking-tight text-silver sm:text-6xl lg:text-7xl"
-            />
-          </div>
-
-          <motion.p
-            {...fadeUp(0)}
-            className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-silver-muted"
-          >
-            {t.hero.subheadline}
-          </motion.p>
-
-          <motion.div
-            {...fadeUp(1)}
-            className="mt-10 flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4"
-          >
-            <a
-              href="#contact"
-              onClick={navigateToHash('#contact')}
-              className="bg-synx-champagne group inline-flex w-full items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold text-obsidian shadow-[0_10px_32px_-6px_rgba(230,213,184,0.4)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_38px_-6px_rgba(230,213,184,0.55)] active:scale-[0.96] sm:w-auto"
-            >
-              <span>{t.hero.ctaPrimary}</span>
-              <ArrowRight
-                size={16}
-                strokeWidth={2}
-                aria-hidden="true"
-                className="transition-transform duration-200 group-hover:translate-x-1"
-              />
-            </a>
-
-            <a
-              href="#showcase"
-              onClick={navigateToHash('#showcase')}
-              className="glass hairline inline-flex w-full items-center justify-center gap-2 rounded-full border px-7 py-3.5 text-sm font-semibold text-silver transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 hover:border-silver/30 hover:bg-surface/85 active:scale-[0.96] sm:w-auto"
-            >
-              <span>{t.hero.ctaSecondary}</span>
-            </a>
-
-            <a
-              href={PRIMARY_WHATSAPP.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-silver-muted transition-colors duration-200 hover:text-champagne"
-            >
-              <MessageCircle
-                size={16}
-                strokeWidth={1.75}
-                aria-hidden="true"
-                className="text-champagne transition-transform duration-200 group-hover:scale-110"
-              />
-              <span>{t.hero.ctaWhatsapp}</span>
-            </a>
-          </motion.div>
+        <div
+          className="hero-shader-wrapper absolute inset-0 opacity-45"
+          style={{
+            maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%)',
+          }}
+        >
+          <MicroSlats className="absolute inset-0" />
         </div>
       </motion.div>
 
+      {/* Hero content */}
+      <motion.div
+        style={shouldReduceMotion ? undefined : { y: contentY, opacity: contentOpacity }}
+        className="relative z-10 mx-auto w-full max-w-6xl"
+      >
+        <div key={language}>
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="flex max-w-4xl flex-col items-start text-left lg:col-span-8">
+            {eyebrow && (
+              <motion.p
+                initial={shouldReduceMotion ? false : { opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.5, ease: CINEMA_EASE, delay: 0.1 }}
+                className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400"
+              >
+                {eyebrow}
+              </motion.p>
+            )}
+
+            <div className="mt-6 w-full">
+              <BlurText
+                as="h1"
+                cinematic
+                text={t.hero.headline}
+                highlight={t.hero.headlineHighlightFrom}
+                highlightClassName="text-zinc-500"
+                blur={12}
+                offsetY={16}
+                duration={0.9}
+                delay={90}
+                startDelay={0.2}
+                className="block w-full font-display text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl xl:text-[4rem]"
+              />
+            </div>
+
+            <motion.p
+              {...fadeUp(0)}
+              className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-zinc-400 sm:text-lg"
+            >
+              {t.hero.subheadline}
+            </motion.p>
+
+            <motion.div
+              {...fadeUp(1)}
+              className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4"
+            >
+              <a
+                href="#contact"
+                onClick={navigateToHash('#contact')}
+                className="group inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-medium text-zinc-950 transition-[color,background-color,border-color,transform] duration-150 ease-out hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian active:scale-[0.97]"
+              >
+                <span>{t.hero.ctaPrimary}</span>
+                <ArrowRight
+                  size={16}
+                  strokeWidth={2}
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-x-0.5"
+                />
+              </a>
+
+              <a
+                href="#equipo"
+                onClick={navigateToHash('#equipo')}
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-zinc-900/80 px-6 py-3 text-sm font-medium text-zinc-300 backdrop-blur-md transition-[color,background-color,border-color,transform] duration-150 ease-out hover:border-white/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian active:scale-[0.97]"
+              >
+                <span>{t.hero.ctaSecondary}</span>
+              </a>
+            </motion.div>
+          </div>
+
+          {/* Isotype as a translucent engraving over the shader (lg only) */}
+          <motion.div
+            aria-hidden="true"
+            initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 1.2, ease: CINEMA_EASE, delay: afterTitle }}
+            className="relative hidden items-center justify-center lg:col-span-4 lg:flex"
+          >
+            <div
+              onPointerEnter={onMarkEnter}
+              onPointerMove={onMarkMove}
+              onPointerLeave={onMarkLeave}
+              className="relative flex h-[22rem] w-[22rem] items-center justify-center [perspective:900px] xl:h-[25rem] xl:w-[25rem]"
+            >
+              <span className="absolute inset-0 rounded-full border border-dashed border-white/[0.07] motion-safe:animate-[spin_60s_linear_infinite]" />
+              <span className="absolute inset-8 rounded-full border border-dashed border-white/[0.07] motion-safe:animate-[spin_90s_linear_infinite_reverse]" />
+              <span className="absolute inset-16 rounded-full backdrop-blur-[2px]" />
+              <motion.img
+                src="/brand/synx-isotype.webp"
+                alt=""
+                width={320}
+                height={320}
+                decoding="async"
+                draggable={false}
+                style={{ rotateX: springX, rotateY: springY }}
+                className={`relative h-72 w-72 select-none object-contain mix-blend-screen transition-[opacity,filter] duration-500 ease-out xl:h-80 xl:w-80 ${
+                  markHover
+                    ? 'opacity-90 [filter:grayscale(0)_brightness(1.15)_drop-shadow(0_0_28px_rgba(168,85,247,0.55))_drop-shadow(0_0_80px_rgba(168,85,247,0.25))]'
+                    : 'opacity-25 [filter:grayscale(1)_brightness(1.5)_contrast(1.15)_drop-shadow(0_0_1px_rgba(255,255,255,0.2))]'
+                }`}
+              />
+            </div>
+          </motion.div>
+          </div>
+
+          <motion.dl
+            {...fadeUp(2)}
+            className="mt-16 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-white/10 pt-8 md:grid-cols-4 md:gap-8"
+          >
+            {(t.hero.capabilities ?? []).map((item) => (
+              <div key={item.title}>
+                <dt className="text-sm font-medium text-white">{item.title}</dt>
+                <dd className="mt-1 text-xs leading-relaxed text-zinc-400">{item.text}</dd>
+              </div>
+            ))}
+          </motion.dl>
+        </div>
+      </motion.div>
+
+      {/* Discreet bottom scroll indicator pointing to #solutions */}
       <a
-        href="#showcase"
-        onClick={navigateToHash('#showcase')}
-        aria-label={t.hero.ctaSecondary}
-        className="hairline absolute bottom-6 left-1/2 z-10 hidden h-10 w-6 -translate-x-1/2 items-start justify-center rounded-full border bg-obsidian/50 p-1.5 text-silver-muted backdrop-blur-sm transition-colors duration-200 hover:border-champagne/40 hover:text-champagne sm:inline-flex"
+        href="#solutions"
+        onClick={navigateToHash('#solutions')}
+        aria-label={language === 'en' ? 'Scroll to solutions' : 'Desplazarse a servicios'}
+        className="absolute bottom-6 left-1/2 z-10 hidden h-9 w-5 -translate-x-1/2 items-start justify-center rounded-full border border-white/10 bg-zinc-950/50 p-1 text-zinc-500 backdrop-blur-sm transition-colors duration-200 hover:border-white/20 hover:text-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:inline-flex"
       >
         <motion.span
-          animate={shouldReduceMotion ? { y: 0 } : { y: [0, 6, 0] }}
+          animate={shouldReduceMotion ? { y: 0 } : { y: [0, 4, 0] }}
           transition={
             shouldReduceMotion
               ? { duration: 0 }
-              : { duration: 2.2, repeat: Infinity, ease: 'easeInOut' }
+              : { duration: 2, repeat: Infinity, ease: 'easeInOut' }
           }
           className="inline-flex"
         >

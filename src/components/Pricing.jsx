@@ -106,7 +106,7 @@ export default function Pricing() {
   const t = COPY[language]
 
   return (
-    <section id="pricing" className="mx-auto max-w-6xl px-6 py-24">
+    <section id="pricing" className="mx-auto max-w-6xl px-6 py-24 md:py-32">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -149,7 +149,7 @@ export default function Pricing() {
                   className="border-champagne/60 shadow-[0_0_50px_-15px_rgba(124,58,237,0.35)] ring-1 ring-champagne/30 bg-[#0f0d1c]"
                 >
                   <div className="absolute top-0 left-0 right-0 flex justify-center -mt-6">
-                    <span className="rounded-b-lg bg-synx-champagne px-4 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-obsidian shadow-sm">
+                    <span className="rounded-b-lg bg-synx-champagne px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-obsidian shadow-sm">
                       {t.mostPopular}
                     </span>
                   </div>
@@ -158,7 +158,7 @@ export default function Pricing() {
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-champagne/40 bg-synx-purple/20 text-champagne">
                       <Icon size={20} strokeWidth={2} />
                     </div>
-                    <span className="font-mono text-[10px] tracking-widest text-silver-muted">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-400">
                       {plan.code}
                     </span>
                   </div>
@@ -212,7 +212,7 @@ export default function Pricing() {
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border hairline bg-surface-2 text-silver-muted">
                   <Icon size={20} strokeWidth={2} />
                 </div>
-                <span className="font-mono text-[10px] tracking-widest text-silver-muted">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-400">
                   {plan.code}
                 </span>
               </div>

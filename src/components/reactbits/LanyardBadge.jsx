@@ -13,9 +13,10 @@ export default function LanyardBadge({
   name = 'Ingeniero',
   role = 'Core Engineering',
   id = 'SNX-001',
-  specialty = 'Sistemas & Automatización',
+  specialty = '',
   bandColor = '#5227ff',
   accentColor = '#a855f7',
+  photo = null,
   avatar = null,
   initials = 'SX',
   details = {},
@@ -196,9 +197,30 @@ export default function LanyardBadge({
   }, [isFlipped, wakePhysics]);
 
   // Pointer drag events
-  const handlePointerDown = e => {
-    e.preventDefault();
+  // Touch: no drag, so the browser keeps vertical scroll (touch-pan-y). Only tap-to-flip.
+  const handleTouchEnd = e => {
     const s = stateRef.current;
+    window.removeEventListener('pointerup', handleTouchEnd);
+    window.removeEventListener('pointercancel', handleTouchCancel);
+    const moved = Math.abs(e.clientX - s.dragStartX) > 8 || Math.abs(e.clientY - s.dragStartY) > 8;
+    if (!moved) setIsFlipped(prev => !prev);
+  };
+
+  const handleTouchCancel = () => {
+    window.removeEventListener('pointerup', handleTouchEnd);
+    window.removeEventListener('pointercancel', handleTouchCancel);
+  };
+
+  const handlePointerDown = e => {
+    const s = stateRef.current;
+    if (e.pointerType === 'touch') {
+      s.dragStartX = e.clientX;
+      s.dragStartY = e.clientY;
+      window.addEventListener('pointerup', handleTouchEnd);
+      window.addEventListener('pointercancel', handleTouchCancel);
+      return;
+    }
+    e.preventDefault();
     s.isDragging = true;
     setIsDragging(true);
 
@@ -286,7 +308,7 @@ export default function LanyardBadge({
         <defs>
           {/* Woven strap pattern */}
           <pattern
-            id={`strap-weave-${name.toLowerCase()}`}
+            id={`strap-weave-${name.toLowerCase().replace(/\s+/g, '-')}`}
             width="8"
             height="8"
             patternUnits="userSpaceOnUse"
@@ -298,7 +320,7 @@ export default function LanyardBadge({
               strokeWidth="0.8"
             />
           </pattern>
-          <filter id={`strap-shadow-${name.toLowerCase()}`}>
+          <filter id={`strap-shadow-${name.toLowerCase().replace(/\s+/g, '-')}`}>
             <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="rgba(0,0,0,0.6)" />
           </filter>
         </defs>
@@ -311,7 +333,7 @@ export default function LanyardBadge({
           stroke={bandColor}
           strokeWidth="20"
           strokeLinecap="round"
-          filter={`url(#strap-shadow-${name.toLowerCase()})`}
+          filter={`url(#strap-shadow-${name.toLowerCase().replace(/\s+/g, '-')})`}
         />
 
         {/* Inner fabric weave texture highlight */}
@@ -341,7 +363,7 @@ export default function LanyardBadge({
       <div
         ref={cardRef}
         onPointerDown={handlePointerDown}
-        className={`absolute z-10 cursor-grab active:cursor-grabbing will-change-transform touch-none ${
+        className={`absolute z-10 cursor-grab active:cursor-grabbing will-change-transform touch-pan-y ${
           isDragging ? 'scale-[1.02]' : 'transition-transform duration-75'
         }`}
         style={{
@@ -400,7 +422,7 @@ export default function LanyardBadge({
           {/* Top Header: Badge Slot & Brand */}
           <div className="relative z-10 flex items-center justify-between pt-1">
             <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
               <span className="text-[10px] font-mono tracking-widest text-emerald-300 uppercase">
                 {id}
               </span>
@@ -415,12 +437,16 @@ export default function LanyardBadge({
             {/* Holographic Ring Avatar */}
             <div className="relative mb-3 flex items-center justify-center">
               <div
-                className="w-18 h-18 rounded-2xl flex items-center justify-center font-bold text-xl text-white shadow-xl border border-white/20"
+                className="w-18 h-18 rounded-2xl flex items-center justify-center overflow-hidden font-bold text-xl text-white shadow-xl border border-white/20"
                 style={{
                   background: `linear-gradient(135deg, ${bandColor} 0%, #1e1b38 100%)`,
                 }}
               >
-                {initials}
+                {photo ? (
+                  <img src={photo} alt="" className="h-full w-full object-cover grayscale" />
+                ) : (
+                  initials
+                )}
               </div>
               <div
                 className="pointer-events-none absolute -inset-1 rounded-2xl border border-white/30 opacity-50 blur-[1px]"
@@ -433,10 +459,12 @@ export default function LanyardBadge({
             <h3 className="text-xl font-bold tracking-tight text-white capitalize leading-tight">
               {name}
             </h3>
-            <p className="mt-1 text-xs font-medium text-purple-300 tracking-wide">{role}</p>
-            <div className="mt-2.5 inline-flex items-center px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[10px] text-zinc-300 font-mono">
-              {specialty}
-            </div>
+            <p className="mt-1 text-xs font-medium text-purple-300 tracking-wide line-clamp-3">{role}</p>
+            {specialty && (
+              <div className="mt-2.5 inline-flex items-center px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[10px] text-zinc-300">
+                {specialty}
+              </div>
+            )}
           </div>
 
           {/* Bottom Footer: Barcode & Security Seal */}
@@ -452,7 +480,7 @@ export default function LanyardBadge({
               ))}
             </div>
 
-            <span className="text-[9px] font-mono text-zinc-400">TOUCH TO FLIP ↻</span>
+            <span className="text-[9px] text-zinc-400">Toca para voltear ↻</span>
           </div>
         </div>
 
@@ -469,9 +497,7 @@ export default function LanyardBadge({
         >
           {/* Magnetic Stripe on Top */}
           <div className="relative -mx-5 -mt-1 h-8 bg-black/80 border-y border-white/10 flex items-center px-4">
-            <span className="text-[8px] font-mono tracking-widest text-zinc-500">
-              MAGNETIC STRIPE // SYNX LAB CORE ACCESS
-            </span>
+            <span className="text-[9px] tracking-wide text-zinc-500">SYNX LAB</span>
           </div>
 
           {/* Security Chip & NFC Symbol */}
@@ -505,18 +531,8 @@ export default function LanyardBadge({
           {/* Verification Hash & Signature */}
           <div className="relative z-10 my-auto text-left space-y-2">
             <div>
-              <span className="text-[9px] font-mono text-zinc-400 block uppercase">
-                Credencial Verificada
-              </span>
-              <span className="text-xs font-mono font-bold text-white tracking-wider">
-                {name.toUpperCase()}
-              </span>
-            </div>
-            <div>
-              <span className="text-[8px] font-mono text-zinc-500 block">HASH DE FIRMA</span>
-              <span className="text-[9px] font-mono text-purple-300/80 break-all">
-                0x7F4A...{name.slice(0, 3).toUpperCase()}...89E2
-              </span>
+              <span className="text-[9px] text-zinc-400 block">Integrante del equipo</span>
+              <span className="text-sm font-semibold text-white tracking-wide">{name}</span>
             </div>
             <p className="text-[9px] text-zinc-400 leading-relaxed">
               Propiedad de SYNX LAB. Uso exclusivo en despliegues e infraestructura de clientes.
@@ -525,7 +541,7 @@ export default function LanyardBadge({
 
           {/* Bottom Flip back prompt */}
           <div className="relative z-10 pt-2 border-t border-white/10 text-center">
-            <span className="text-[9px] font-mono text-purple-400 hover:text-white transition-colors">
+            <span className="text-[9px] text-purple-400 hover:text-white transition-colors">
               ↺ Toca para ver frente
             </span>
           </div>

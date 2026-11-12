@@ -6,7 +6,6 @@ import WhatsAppFloat from './components/WhatsAppFloat'
 import TermsPage from './components/TermsPage'
 import PrivacyPage from './components/PrivacyPage'
 import ParallaxBackdrop from './components/reactbits/ParallaxBackdrop'
-import ThreeDTextReveal from './components/reactbits/ThreeDTextReveal'
 import Hero from './components/Hero'
 import Solutions from './components/sections/Solutions'
 import Showcase from './components/sections/Showcase'
@@ -38,7 +37,6 @@ export default function App() {
         <Solutions />
         <Showcase />
         <TechStack />
-        <ThreeDTextReveal />
         <TeamLanyard />
         <Projects />
         <Lab3D />

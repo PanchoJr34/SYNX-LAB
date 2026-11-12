@@ -13,8 +13,6 @@ import {
 import { useAppSettings } from '../../context/AppSettings'
 import LogoLoop from '../reactbits/LogoLoop'
 import SpotlightCard from '../reactbits/SpotlightCard'
-import TrueFocus from '../reactbits/TrueFocus'
-import WhenVisible from '../reactbits/WhenVisible'
 
 const MARQUEE_ROW_1 = [
   { title: 'Node.js', slug: 'nodedotjs' },
@@ -61,7 +59,7 @@ const COPY = {
     title: 'Stack tecnológico, infraestructura y normativas',
     description:
       'Herramientas probadas, nubes empresariales y estándares de calidad con los que construimos y auditamos sistemas en producción.',
-    focusWords: 'Construimos Desplegamos Auditamos',
+    focusWords: 'Construimos · Desplegamos · Auditamos',
     marqueeAria: 'Tecnologías principales',
     cards: [
       {
@@ -119,7 +117,7 @@ const COPY = {
     title: 'Technology stack, cloud infrastructure & compliance',
     description:
       'Proven tools, enterprise clouds, and quality standards we use to build and audit production software.',
-    focusWords: 'Build Deploy Audit',
+    focusWords: 'Build · Deploy · Audit',
     marqueeAria: 'Core technologies',
     cards: [
       {
@@ -212,11 +210,11 @@ export function TechStack() {
     <section
       id="stack"
       aria-labelledby="stack-heading"
-      className="relative scroll-mt-28 overflow-x-clip"
+      className="relative scroll-mt-28 overflow-x-clip py-24 md:py-32"
     >
-      <div className="mx-auto max-w-7xl px-6 py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-6">
         <div className="mb-10">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-champagne">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
             {t.eyebrow}
           </p>
           <h2
@@ -231,21 +229,9 @@ export function TechStack() {
           </p>
         </div>
 
-        <WhenVisible
-          className="mb-12 min-h-[3rem] font-display text-2xl font-semibold text-silver sm:text-3xl"
-          fallback={<span className="opacity-40">{t.focusWords}</span>}
-        >
-          <TrueFocus
-            sentence={t.focusWords}
-            borderColor="#E6D5B8"
-            glowColor="rgba(168,85,247,0.6)"
-            blurAmount={2}
-            animationDuration={0.6}
-            pauseBetweenAnimations={1.2}
-            cornerSize={10}
-            borderWidth={2}
-          />
-        </WhenVisible>
+        <p className="mb-12 text-sm font-semibold uppercase tracking-[0.12em] text-zinc-400 sm:text-base">
+          {t.focusWords}
+        </p>
 
         {/* Marquesinas interactivas con arrastre y aceleración fluida (ReactBits LogoLoop) */}
         <div

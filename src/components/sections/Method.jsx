@@ -38,8 +38,8 @@ function StepCardBody({ step, index, total }) {
             trigger="view"
             className="font-mono text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-none text-synx-metallic [&>span]:text-synx-metallic"
           />
-          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-silver-muted">
-            STEP // 0{index + 1} — 0{total}
+          <span className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
+            0{index + 1} / 0{total}
           </span>
         </div>
 
@@ -102,7 +102,7 @@ export function Method() {
     <section
       id="method"
       aria-labelledby="method-heading"
-      className="relative py-24 sm:py-32"
+      className="relative py-24 md:py-32"
     >
       <div className="mx-auto max-w-6xl px-6">
         <motion.div
@@ -112,7 +112,7 @@ export function Method() {
           transition={{ duration: 0.55, ease: [0.23, 1, 0.32, 1] }}
           className="max-w-3xl mb-14 sm:mb-16"
         >
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-champagne">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
             {t.eyebrow}
           </p>
           <h2

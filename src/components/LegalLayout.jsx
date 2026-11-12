@@ -22,7 +22,7 @@ export default function LegalLayout({ title, updated, children }) {
         <div className="mx-auto max-w-3xl">
           <Link
             to="/"
-            className="mb-8 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-champagne transition-colors hover:text-champagne-deep"
+            className="mb-8 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400 transition-colors hover:text-champagne-deep"
           >
             <ArrowLeft size={15} />
             {BACK_LABEL[language]}
@@ -36,7 +36,7 @@ export default function LegalLayout({ title, updated, children }) {
             <h1 className="font-display text-3xl font-bold tracking-tight text-silver sm:text-4xl">
               {title}
             </h1>
-            <p className="mt-2 font-mono text-xs text-silver-muted">{updated}</p>
+            <p className="mt-2 text-xs text-silver-muted">{updated}</p>
 
             <div className="font-body prose-legal mt-10 space-y-8 text-sm leading-relaxed text-silver-muted sm:text-[15px] [&_h2]:font-display [&_h2]:text-silver [&_a]:text-champagne [&_a]:underline [&_a:hover]:text-champagne-deep">
               {children}
