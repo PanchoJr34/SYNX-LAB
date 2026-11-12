@@ -1,3 +1,6 @@
+// Contact email shown in the footer copy button. Leave empty to hide the button.
+export const CONTACT_EMAIL = ''
+
 export const COPY = {
   es: {
     nav: {
@@ -16,17 +19,24 @@ export const COPY = {
       closeMenu: 'Cerrar menú',
     },
     hero: {
-      eyebrow: 'Estudio de ingeniería de software en Morelos',
+      eyebrow: 'Ingeniería de software · Transformación digital · IA aplicada',
       get badge() {
         return this.eyebrow
       },
-      headline: 'Software bien pensado para operaciones que no paran',
-      headlineHighlightFrom: 4,
+      headline: 'Transformamos operaciones en papel en sistemas autónomos impulsados por IA',
+      headlineHighlightFrom: 5,
       subheadline:
-        'Desarrollamos sistemas internos, automatización y plataformas industriales desde Morelos. Te ayudamos a cambiar hojas de cálculo y papel por software que tu equipo sí use todos los días.',
-      ctaPrimary: 'Cotizar proyecto',
-      ctaSecondary: 'Ver un caso real',
+        'Diseñamos, desplegamos y mantenemos software crítico en producción, agentes de IA que automatizan la extracción de datos de tu ERP, trazabilidad en planta e infraestructura bajo normas internacionales.',
+      ctaPrimary: 'Agendar diagnóstico de automatización',
+      ctaSecondary: 'Explorar arquitectura y equipo',
       ctaWhatsapp: 'Escribir por WhatsApp',
+      consoleLabel: 'synx://operaciones',
+      console: [
+        { key: 'ERP → reporte diario', value: 'automatizado', state: 'ok' },
+        { key: 'Trazabilidad en planta', value: 'en línea', state: 'ok' },
+        { key: 'Captura manual', value: 'eliminada', state: 'ok' },
+        { key: 'Agente IA · extracción', value: 'ejecutando', state: 'run' },
+      ],
       focus: [
         'Sistemas internos y CRM',
         'Automatización e IA',
@@ -231,31 +241,33 @@ export const COPY = {
     footer: {
       tagline:
         'Estudio de ingeniería de software, automatización e infraestructura técnica en Morelos, México.',
+      ctaQuestion: '¿Listo para eliminar el papel y automatizar la operación de tu planta o empresa?',
+      ctaButton: 'Agendar diagnóstico',
+      copyEmail: 'Copiar correo',
+      emailCopied: 'Correo copiado ✓',
+      status: 'Sistemas operativos · Cuernavaca / Jiutepec, Morelos, MX',
       columns: [
         {
-          title: 'Servicios y Lab',
+          title: 'Servicios',
           links: [
             { label: 'Servicios a la medida', href: '#solutions' },
             { label: 'Caso real en planta', href: '#showcase' },
-            { label: 'Laboratorio 3D y simulación', href: '#lab' },
-            { label: 'Mentorías de titulación', href: '#mentorias' },
+            { label: 'Laboratorio 3D', href: '#lab' },
+            { label: 'Mentorías', href: '#mentorias' },
           ],
         },
         {
           title: 'Estudio',
           links: [
-            { label: 'Proyectos entregados', href: '#projects' },
+            { label: 'Proyectos', href: '#projects' },
+            { label: 'Equipo', href: '#equipo' },
             { label: 'Forma de trabajo', href: '#method' },
-            { label: 'Modelos de inversión', href: '#pricing' },
+            { label: 'Inversión', href: '#pricing' },
           ],
         },
         {
           title: 'Contacto',
-          links: [
-            { label: 'Iniciar proyecto', href: '#contact' },
-            { label: 'Cotizar por WhatsApp', href: '#contact' },
-            { label: 'Atención en Morelos', href: '#contact' },
-          ],
+          links: [{ label: 'Iniciar proyecto', href: '#contact' }],
         },
       ],
       legal: [
@@ -284,17 +296,24 @@ export const COPY = {
       closeMenu: 'Close menu',
     },
     hero: {
-      eyebrow: 'Software engineering studio in Morelos, Mexico',
+      eyebrow: 'Software engineering · Digital transformation · Applied AI',
       get badge() {
         return this.eyebrow
       },
-      headline: 'Thoughtful software built for operations that never stop',
-      headlineHighlightFrom: 4,
+      headline: 'We turn paper-based operations into autonomous, AI-driven systems',
+      headlineHighlightFrom: 5,
       subheadline:
-        'We build internal systems, workflow automation, and industrial software from Morelos, Mexico. We replace paper logs and spreadsheets with software your team actually uses every day.',
-      ctaPrimary: 'Request a quote',
-      ctaSecondary: 'See a real case',
+        'We design, deploy, and maintain mission-critical production software, AI agents that automate data extraction from your ERP, plant-floor traceability, and infrastructure built to international standards.',
+      ctaPrimary: 'Book an automation assessment',
+      ctaSecondary: 'Explore architecture and team',
       ctaWhatsapp: 'Chat on WhatsApp',
+      consoleLabel: 'synx://operations',
+      console: [
+        { key: 'ERP → daily report', value: 'automated', state: 'ok' },
+        { key: 'Plant traceability', value: 'online', state: 'ok' },
+        { key: 'Manual data entry', value: 'eliminated', state: 'ok' },
+        { key: 'AI agent · extraction', value: 'running', state: 'run' },
+      ],
       focus: [
         'Internal tools and CRM',
         'Process automation and AI',
@@ -499,31 +518,33 @@ export const COPY = {
     footer: {
       tagline:
         'Software engineering studio, workflow automation, and technical infrastructure in Morelos, Mexico.',
+      ctaQuestion: 'Ready to eliminate paper and automate your plant or company operations?',
+      ctaButton: 'Book an assessment',
+      copyEmail: 'Copy email',
+      emailCopied: 'Email copied ✓',
+      status: 'Systems operational · Cuernavaca / Jiutepec, Morelos, MX',
       columns: [
         {
-          title: 'Services & Lab',
+          title: 'Services',
           links: [
             { label: 'Custom development', href: '#solutions' },
             { label: 'Real plant case', href: '#showcase' },
-            { label: '3D Lab & simulation', href: '#lab' },
-            { label: 'Engineering mentoring', href: '#mentorias' },
+            { label: '3D Lab', href: '#lab' },
+            { label: 'Mentoring', href: '#mentorias' },
           ],
         },
         {
           title: 'Studio',
           links: [
-            { label: 'Delivered projects', href: '#projects' },
+            { label: 'Projects', href: '#projects' },
+            { label: 'Team', href: '#equipo' },
             { label: 'How we work', href: '#method' },
-            { label: 'Investment models', href: '#pricing' },
+            { label: 'Investment', href: '#pricing' },
           ],
         },
         {
           title: 'Contact',
-          links: [
-            { label: 'Start a project', href: '#contact' },
-            { label: 'Quote via WhatsApp', href: '#contact' },
-            { label: 'On-site in Morelos', href: '#contact' },
-          ],
+          links: [{ label: 'Start a project', href: '#contact' }],
         },
       ],
       legal: [
