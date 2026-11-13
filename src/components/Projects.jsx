@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -135,12 +136,95 @@ const PROJECTS = [
     demoUrl: 'https://integralco.pages.dev',
     repoUrl: 'https://github.com/PanchoJr34/IntegralCO',
   },
+
+  {
+    id: 'ferreteria-calandria',
+    title: 'Sistema de Gestión — Ferretería La Calandria',
+    titleEn: 'Management System — La Calandria Hardware Store',
+    client: 'Desarrollo freelance',
+    clientEn: 'Freelance development',
+    images: [
+      '/images/projects/ferreteria-dashboard.png',
+      '/images/projects/ferreteria-inventario.png',
+      '/images/projects/ferreteria-reportes.png',
+      '/images/projects/ferreteria-respaldos.png',
+    ],
+    problem:
+      'La ferretería necesitaba centralizar la administración de productos, inventario, ventas y movimientos para llevar un mejor control de sus operaciones diarias.',
+    problemEn:
+      'The hardware store needed to centralize product, inventory, sales, and stock movement management to improve control over daily operations.',
+    solution:
+      'Sistema web desarrollado de manera independiente para administrar productos, registrar movimientos de inventario, gestionar usuarios y proveedores, y controlar pagos a proveedores.',
+    solutionEn:
+      'Independently developed web system to manage products, record inventory movements, manage users and suppliers, and track supplier payments.',
+    impact:
+      'Implementado y actualmente utilizado en la ferretería para apoyar la administración y el seguimiento de sus operaciones.',
+    impactEn:
+      'Implemented and currently used by the hardware store to support daily management and operational tracking.',
+    stack: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap', 'Select2'],
+    repoUrl: 'https://github.com/GabrielpBSow/ferreteria-la-calandria',
+  },
+
+  {
+    id: 'edutrivia',
+    title: 'Edutrivia — Plataforma Educativa',
+    titleEn: 'Edutrivia — Educational Platform',
+    client: 'Proyecto académico — UPEMOR',
+    clientEn: 'Academic project — UPEMOR',
+    images: [
+      '/images/projects/edutrivia-landing.png',
+      '/images/projects/edutrivia-tablero.png',
+      '/images/projects/edutrivia-memoria.png',
+      '/images/projects/edutrivia-ahorcado.png',
+    ],
+    problem:
+      'Se identificó una falta de interés y participación en asignaturas con gran cantidad de información, lo que podía generar distracciones y dificultar el aprovechamiento de las clases.',
+    problemEn:
+      'A lack of interest and participation was identified in subjects involving large amounts of information, which could lead to distractions and hinder classroom learning.',
+    solution:
+      'Aplicación web desarrollada con PHP y JavaScript que reúne juegos educativos con puntuación: tablero de preguntas por categorías, memoria de parejas, carrera de preguntas con vidas y ahorcado temático de programación.',
+    solutionEn:
+      'Web application built with PHP and JavaScript featuring educational games with scoring: a category-based question board, matching pairs, a question race with lives, and programming-themed hangman.',
+    impact:
+      'Plataforma funcional desarrollada como proyecto académico, incorporando dinámicas de juego para presentar y reforzar contenidos educativos.',
+    impactEn:
+      'Functional platform developed as an academic project, incorporating game mechanics to present and reinforce educational content.',
+    stack: ['PHP', 'JavaScript', 'HTML', 'CSS'],
+    repoUrl: 'https://github.com/GabrielpBSow/Edutrivia',
+  },
+
+  {
+    id: 'verano-cientifico',
+    title: 'Verano Científico — Plataforma de Investigación',
+    titleEn: 'Verano Científico — Research Summer Platform',
+    client: 'Proyecto de tesis — UPEMOR',
+    clientEn: 'Thesis project — UPEMOR',
+    images: [
+      '/images/projects/verano-portada.png',
+      '/images/projects/verano-proceso.png',
+      '/images/projects/verano-panel.png',
+    ],
+    problem:
+      'La plataforma del Verano Internacional de Investigación en Ciencia y Tecnología del TecNM/CENIDET estaba desarrollada en PHP puro, lo que dificultaba su mantenimiento y planteaba retos de seguridad y escalabilidad ante el crecimiento de alumnos y proyectos.',
+    problemEn:
+      'The TecNM/CENIDET International Research Summer platform was built with plain PHP, making maintenance difficult and raising security and scalability challenges as the number of students and projects grew.',
+    solution:
+      'Migración de la plataforma a Laravel, Vue 3 e Inertia.js, incorporando validaciones, gestión de sesiones y consultas parametrizadas, además de un portal público, directorio de integrantes y panel de administración.',
+    solutionEn:
+      'Platform migration to Laravel, Vue 3, and Inertia.js, incorporating validation, session management, and parameterized queries, along with a public portal, members directory, and administration dashboard.',
+    impact:
+      'Proyecto de tesis enfocado en modernizar la arquitectura del sistema y facilitar su mantenimiento, seguridad y crecimiento.',
+    impactEn:
+      'Thesis project focused on modernizing the system architecture and improving its maintainability, security, and scalability.',
+    stack: ['Laravel', 'Vue.js 3', 'Inertia.js', 'Tailwind CSS', 'MySQL', 'Vite'],
+  },
+
 ]
 
 const LABELS = {
   es: {
     heading: 'Proyectos',
-    subheading: 'Sistemas reales, ya operando en planta.',
+    subheading: 'Proyectos reales de distintos equipos y etapas: sistemas en operación, trabajos freelance y desarrollos académicos y personales.',
     problem: 'Problema',
     solution: 'Solución',
     impact: 'Impacto',
@@ -150,7 +234,7 @@ const LABELS = {
   },
   en: {
     heading: 'Projects',
-    subheading: 'Real systems, already running on the plant floor.',
+    subheading: 'Real projects from different teams and stages: production systems, freelance work, and academic and personal developments.',
     problem: 'Problem',
     solution: 'Solution',
     impact: 'Impact',
