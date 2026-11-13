@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { ShieldCheck, Check } from 'lucide-react'
 import { COPY } from '../../content/synx'
 import { useAppSettings } from '../../context/AppSettings'
 import SpotlightCard from '../reactbits/SpotlightCard'
@@ -31,6 +32,7 @@ const BENTO_LAYOUT = [
   { span: 'lg:col-span-3', minHeight: 'min-h-[460px]' },
   { span: 'lg:col-span-3', minHeight: 'min-h-[460px]' },
   { span: 'lg:col-span-3', minHeight: 'min-h-[460px]' },
+  { span: 'lg:col-span-6', minHeight: 'min-h-[300px]' },
 ]
 
 /**
@@ -248,9 +250,75 @@ function PillarCardVisual({ id, active }) {
     case 'mobile-web-engineering':
       return <MobileWebCardVisual active={active} />
     case 'onsite-infrastructure':
+    case 'qa-testing':
+      return <QaTestingPreviewVisual active={active} />
     default:
       return <OnsiteInfraPreviewVisual />
   }
+}
+
+function QaTestingPreviewVisual({ active }) {
+  const { language = 'es' } = useAppSettings()
+  const es = language !== 'en'
+
+  const checks = es
+    ? [
+        { name: 'Integridad transaccional y SQL', detail: 'Validación ACID, bloqueos y rollbacks' },
+        { name: 'Pruebas de carga y estrés en APIs', detail: 'Concurrencia simultánea en flujos críticos' },
+        { name: 'Regresión E2E y permisos por rol', detail: 'Control de accesos y bitácoras auditables' },
+        { name: 'Resiliencia offline y sincronización', detail: 'Colas locales hacia nube sin pérdida de datos' },
+      ]
+    : [
+        { name: 'Transactional & SQL integrity', detail: 'ACID consistency, lock contention, rollbacks' },
+        { name: 'API load & concurrency stress', detail: 'Peak traffic resilience on critical endpoints' },
+        { name: 'E2E regression & RBAC security', detail: 'Role permissions and immutable audit trails' },
+        { name: 'Offline queue & cloud sync checks', detail: 'Local SQLite persistence through drops' },
+      ]
+
+  return (
+    <MediaPreviewContainer
+      caption={es ? 'Matriz de verificación pre-producción' : 'Pre-release QA verification suite'}
+      badge={es ? 'Auditoría QA' : 'QA Audit'}
+    >
+      <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {checks.map((item, idx) => (
+          <div
+            key={item.name}
+            className="rounded-xl border border-white/[0.08] bg-surface/65 p-3.5 transition-colors hover:border-synx-purple/35"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex items-start gap-2.5">
+                <ShieldCheck
+                  className="mt-0.5 h-4 w-4 shrink-0 text-synx-purple-light"
+                  aria-hidden="true"
+                />
+                <div>
+                  <p className="text-xs font-semibold text-silver leading-snug">
+                    {item.name}
+                  </p>
+                  <p className="mt-1 text-[11px] text-silver-muted leading-snug">
+                    {item.detail}
+                  </p>
+                </div>
+              </div>
+              <span
+                className={cn(
+                  'inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors duration-300',
+                  active
+                    ? 'border-emerald-400/35 bg-emerald-400/15 text-emerald-300'
+                    : 'border-white/15 bg-white/5 text-zinc-400'
+                )}
+                style={{ transitionDelay: `${idx * 90}ms` }}
+                aria-hidden="true"
+              >
+                <Check className="h-3.5 w-3.5" />
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </MediaPreviewContainer>
+  )
 }
 
 export function Solutions() {
@@ -303,8 +371,15 @@ export function Solutions() {
                   layout.minHeight
                 )}
               >
-                <div className="flex flex-col h-full justify-between gap-6">
-                  <div>
+                <div
+                  className={cn(
+                    'flex h-full justify-between gap-6',
+                    card.id === 'qa-testing'
+                      ? 'flex-col lg:flex-row lg:items-center lg:gap-10'
+                      : 'flex-col'
+                  )}
+                >
+                  <div className={card.id === 'qa-testing' ? 'lg:w-[42%]' : undefined}>
                     <div className="flex items-center justify-between gap-3 mb-4">
                       <span className="text-xs font-semibold tabular-nums text-zinc-400">
                         0{index + 1}
@@ -320,7 +395,7 @@ export function Solutions() {
                     </p>
                   </div>
 
-                  <div>
+                  <div className={card.id === 'qa-testing' ? 'lg:w-[58%]' : undefined}>
                     <PillarCardVisual id={card.id} active={activeVisuals} />
                   </div>
                 </div>

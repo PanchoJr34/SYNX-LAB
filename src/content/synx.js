@@ -98,6 +98,13 @@ export const COPY = {
             'Cableado de red, instalación de cámaras de seguridad y configuración de servidores locales. Servicio técnico presencial disponible únicamente en Morelos.',
           tags: ['CCTV y cámaras IP', 'Cableado estructurado', 'Solo en Morelos'],
         },
+        {
+          id: 'qa-testing',
+          title: 'Testing técnico y aseguramiento de calidad (QA)',
+          description:
+            'Auditoría funcional, pruebas de carga y estrés, validación de transacciones críticas e integridad de bases de datos y APIs antes de cada despliegue a producción.',
+          tags: ['Pruebas de estrés', 'Integridad SQL y APIs', 'Regresión E2E'],
+        },
       ],
     },
     projects: {
@@ -232,7 +239,8 @@ export const COPY = {
         'Arquitectura cloud y tableros de datos',
         'Desarrollo web y aplicaciones móviles',
         'Infraestructura de TI y cámaras en sitio (Morelos)',
-        '3D, simulación o videojuegos',
+        'Testing técnico y aseguramiento de calidad (QA)',
+        'WebAR, simuladores 3D o modelado industrial',
         'Mentoría (tesis, proyecto escolar o personal)',
         'Otro',
       ],
@@ -374,6 +382,13 @@ export const COPY = {
             'Network cabling, security camera installation, and on-premise server setup. Physical on-site service available exclusively in Morelos.',
           tags: ['CCTV & IP cameras', 'Structured cabling', 'Morelos on-site'],
         },
+        {
+          id: 'qa-testing',
+          title: 'Technical testing and quality assurance (QA)',
+          description:
+            'Functional verification, load and stress testing, critical transaction audits, and database/API integrity checks prior to production release.',
+          tags: ['Load & stress testing', 'SQL & API integrity', 'E2E regression'],
+        },
       ],
     },
     projects: {
@@ -508,7 +523,8 @@ export const COPY = {
         'Cloud architecture and data dashboards',
         'Web development and mobile applications',
         'On-site IT infrastructure and CCTV (Morelos)',
-        '3D, simulation or video games',
+        'Technical testing and quality assurance (QA)',
+        'WebAR, 3D simulators or industrial modeling',
         'Mentoring (thesis, school or personal project)',
         'Other',
       ],

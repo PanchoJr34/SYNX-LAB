@@ -504,9 +504,7 @@ const LABELS = {
     demo: 'Visitar sitio web',
     zoom: 'Ampliar captura',
     privateCode: 'Código propietario (Privado)',
-    problemLabel: 'Qué resuelve el sistema',
-    architectureLabel: 'Módulos y arquitectura técnica',
-    impactLabel: 'Resultado e impacto operativo',
+    outcomeLabel: 'Resultado:',
   },
   en: {
     eyebrow: 'Engineering Portfolio',
@@ -515,9 +513,7 @@ const LABELS = {
     demo: 'Visit live website',
     zoom: 'Click to enlarge',
     privateCode: 'Proprietary code (Private)',
-    problemLabel: 'Operational problem solved',
-    architectureLabel: 'Modules & technical architecture',
-    impactLabel: 'Operational result and impact',
+    outcomeLabel: 'Outcome:',
   },
 }
 
@@ -555,6 +551,7 @@ function Lightbox({ src, alt, onClose }) {
 function ProjectCard({ project, t, lang }) {
   const [active, setActive] = useState(0)
   const [lightboxOpen, setLightboxOpen] = useState(false)
+  const [showDetails, setShowDetails] = useState(false)
   const es = lang === 'es'
   const title = es ? project.title : project.titleEn
   const client = es ? project.client : project.clientEn
@@ -628,45 +625,50 @@ function ProjectCard({ project, t, lang }) {
             </h3>
           </div>
 
-          {/* Overview */}
-          <div className="space-y-1">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-              {t.problemLabel}
-            </h4>
-            <p className="text-sm leading-relaxed text-zinc-300">
-              {overview}
-            </p>
-          </div>
+          {/* Direct natural overview */}
+          <p className="text-sm leading-relaxed text-zinc-300">
+            {overview}
+          </p>
 
-          {/* Detailed Key Modules */}
+          {/* Key technical capabilities without repetitive uppercase headings */}
           {project.details && project.details.length > 0 && (
-            <div className="space-y-2 border-t border-white/[0.08] pt-4">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                {t.architectureLabel}
-              </h4>
-              <ul className="space-y-2">
+            <div className="space-y-2 border-l border-synx-purple/40 pl-3.5">
+              <ul className="space-y-1.5">
                 {project.details.map((d) => (
-                  <li key={d.heading} className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                    <strong className="text-zinc-200 font-medium">
-                      {es ? d.heading : d.headingEn}:
-                    </strong>{' '}
-                    {es ? d.text : d.textEn}
+                  <li key={d.heading} className="text-xs text-zinc-300 leading-relaxed">
+                    <span className="font-medium text-zinc-100">
+                      {es ? d.heading : d.headingEn}
+                    </span>
+                    {showDetails && (
+                      <span className="mt-0.5 block text-zinc-400">
+                        {es ? d.text : d.textEn}
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>
+              <button
+                type="button"
+                onClick={() => setShowDetails((prev) => !prev)}
+                className="text-[11px] font-medium text-synx-champagne hover:text-white transition-colors"
+              >
+                {showDetails
+                  ? es
+                    ? 'Ocultar detalle técnico'
+                    : 'Hide technical detail'
+                  : es
+                    ? 'Ver detalle técnico completo'
+                    : 'View full technical detail'}
+              </button>
             </div>
           )}
 
-          {/* Measured Impact */}
+          {/* Concise highlighted outcome line */}
           {impact && (
-            <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-3.5">
-              <p className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
-                {t.impactLabel}
-              </p>
-              <p className="mt-1 text-xs sm:text-sm text-zinc-200 font-medium leading-relaxed">
-                {impact}
-              </p>
-            </div>
+            <p className="border-t border-white/[0.06] pt-3 text-xs sm:text-sm text-zinc-200 leading-relaxed">
+              <span className="font-semibold text-synx-champagne">{t.outcomeLabel}</span>{' '}
+              {impact}
+            </p>
           )}
         </div>
 

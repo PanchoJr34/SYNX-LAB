@@ -1,484 +1,324 @@
-import { useState, useId } from 'react'
-import {
-  Gamepad2,
-  ShieldCheck,
-  Sparkles,
-  Layers,
-  Box,
-  Check,
-  SlidersHorizontal,
-} from 'lucide-react'
+import { useState } from 'react'
+import { Gamepad2, Layers, Box, Sun, Check } from 'lucide-react'
 import { useAppSettings } from '../../context/AppSettings'
 import SpotlightCard from '../reactbits/SpotlightCard'
 import RenderBuildCanvas from '../reactbits/RenderBuildCanvas'
 
-function renderSplitHeading(text) {
-  const words = (text || '').trim().split(/\s+/)
-  if (words.length <= 2) {
-    return <span className="text-synx-metallic">{text}</span>
-  }
-  const splitIndex = Math.floor(words.length / 2)
-  const firstHalf = words.slice(0, splitIndex).join(' ')
-  const secondHalf = words.slice(splitIndex).join(' ')
-
-  return (
-    <>
-      <span>{firstHalf} </span>
-      <span className="text-synx-metallic">{secondHalf}</span>
-    </>
-  )
-}
-
 const COPY = {
   es: {
-    eyebrow: 'Laboratorio 3D y Simulación',
-    heading: 'Simulación interactiva, videojuegos y render 3D',
+    eyebrow: 'Laboratorio 3D e Ingeniería Espacial',
+    heading: 'Modelos interactivos y Realidad Aumentada para web e industria',
     subheading:
-      'Desde la estructura del mallado hasta el cálculo de iluminación. Desarrollamos modelos tridimensionales para videojuegos, simuladores técnicos y visualización en tiempo real.',
-    simulator: {
-      title: 'Simulador de construcción de render',
-      badge: 'Interactivo en tiempo real',
-      tablistLabel: 'Fases de construcción de render',
-      sliderLabel: 'Progreso de construcción de render',
-      phases: [
+      'Construimos simuladores operativos, catálogos en WebAR y visualización 3D de activos industriales que corren directo en el navegador o en motores gráficos.',
+    viewer: {
+      title: 'Visor 3D interactivo en tiempo real',
+      subtitle:
+        'Ensamblaje mecánico tridimensional proyectado en vivo sobre Canvas HTML5. Gira libremente los 360° y alterna entre topología, mapa de normales/colisión y acabado metálico PBR.',
+      tablistLabel: 'Modos de visualización 3D',
+      engineNote: 'Motor de proyección 3D en tiempo real · 60 FPS · Sin plugins externos',
+      modes: [
         {
-          id: 'cad-wireframe',
-          name: 'Fase 1: Malla CAD y Topología',
-          shortName: '1. Malla CAD',
-          caption:
-            'Modelado poligonal y topología limpia. Trazamos aristas, vértices y cotas dimensionales para garantizar mallas ligeras y sin defectos geométricos antes de animar o exportar.',
-          tools: ['CAD', 'AutoCAD', 'SolidWorks', 'Topología limpia'],
-          telemetry: [
-            { label: 'Vértices', value: '1,428' },
-            { label: 'Polígonos', value: '2,856 tris' },
-            { label: 'Escala', value: '1:1 métrica' },
-          ],
+          id: 'wireframe',
+          label: '1. Malla & Topología (Wireframe)',
+          description:
+            'Geometría estructural pura con aristas ocultas atenuadas y nodos clave visibles para validar retopología y presupuesto poligonal.',
         },
         {
-          id: 'solid-physics',
-          name: 'Fase 2: Geometría Sólida y Física',
-          shortName: '2. Sólido y Física',
-          caption:
-            'Cuerpos rígidos, colisiones y respuesta física en tiempo real. Asignamos masa, centro de gravedad y cajas de colisión para mecánicas jugables en motores interactivos.',
-          tools: ['Unity', 'Roblox Studio', 'Lua', 'Física de colisión'],
-          telemetry: [
-            { label: 'Masa', value: '4.2 kg' },
-            { label: 'Restitución', value: '0.42' },
-            { label: 'Gravedad', value: '-9.81 m/s²' },
-          ],
+          id: 'physics',
+          label: '2. Físicas & Colisiones (Normals / Bounds)',
+          description:
+            'Sombreado de normales por cara, caja envolvente 3D (Bounding Box) y ejes locales XYZ sincronizados para configurar colisiones y rig.',
         },
         {
-          id: 'pbr-render',
-          name: 'Fase 3: Iluminación y Shaders PBR',
-          shortName: '3. Render Final',
-          caption:
-            'Cálculo de iluminación física y materiales PBR. Calibramos reflejos especulares, luz de recorte en tonos champagne y violeta, y oclusión ambiental con calidad de render comercial.',
-          tools: ['Blender', 'Cycles', 'Shaders GLSL', 'Fresnel PBR'],
-          telemetry: [
-            { label: 'Muestreo', value: '256 SPP' },
-            { label: 'Motor', value: 'Cycles y GLSL' },
-            { label: 'Color', value: 'Espacio sRGB' },
-          ],
+          id: 'pbr',
+          label: '3. Sombreado PBR & Producción',
+          description:
+            'Iluminación direccional multicapa, reflejos especulares metálicos y materiales listos para catálogos WebAR, Three.js o Unity.',
         },
       ],
-      sliderStart: 'Topología CAD',
-      sliderMid: 'Física y sólidos',
-      sliderEnd: 'Render PBR',
     },
     cards: [
       {
-        id: 'game-dev',
-        icon: Gamepad2,
-        title: 'Desarrollo de videojuegos',
-        subtitle: 'Roblox Studio con Lua y Unity en C#',
+        id: 'simulators',
+        num: '01',
+        title: 'Simuladores Técnicos y Entornos Virtuales',
+        subtitle: 'Unity & Roblox Studio · Física vehicular, capacitación y mundos masivos',
         description:
-          'Programamos mecánicas de juego, interfaces dinámicas y sistemas multijugador para Roblox Studio y Unity. Diseñamos economías virtuales balanceadas, inventarios y servidores optimizados para mantener tasas altas de retención de jugadores.',
-        items: [
-          'Guiones en Lua y C# con arquitectura modular',
-          'Sistemas de inventario, misiones y progresión',
-          'Optimización de mallas y niveles para dispositivos móviles',
-          'Integración de efectos de sonido y retroalimentación táctil',
+          'Diseñamos simuladores operativos, entornos de capacitación y experiencias multijugador optimizadas para miles de sesiones concurrentes. Experiencia comprobada con más de 16 millones de visitas en Bus Simulator México 95-D (Mexico Contemporary Studios).',
+        bullets: [
+          'Física vehicular realista, rutas extensas y control de colisiones',
+          'Optimización estricta de FPS, memoria y replicación en red',
+          'Simuladores técnicos de capacitación empresarial en Unity',
         ],
-        tags: ['Roblox Studio', 'Lua', 'Unity', 'C#'],
+        stack: ['Unity (C#)', 'Roblox Studio (Luau)', 'Física y red'],
+        icon: 'gamepad',
       },
       {
-        id: 'qa-testing',
-        icon: ShieldCheck,
-        title: 'Testing técnico y aseguramiento de calidad',
-        subtitle: 'Pruebas funcionales, regresión y estrés',
+        id: 'webar',
+        num: '02',
+        title: 'Realidad Aumentada (WebAR) y Catálogos 3D Interactivos',
+        subtitle: 'Visualización de productos a escala real desde el navegador',
         description:
-          'Auditamos código, física y rendimiento antes de cada publicación. Ejecutamos suites de regresión automatizada, pruebas de carga concurrente y revisiones de compatibilidad de hardware para evitar caídas críticas en producción.',
-        items: [
-          'Pruebas de estrés y latencia en servidores con usuarios simultáneos',
-          'Matrices de compatibilidad para navegadores, iOS y Android',
-          'Registro detallado de incidencias y reportes de telemetría',
-          'Verificación de seguridad en transacciones y almacenamiento',
+          'Catálogos 3D interactivos y visualización en el espacio físico del comprador sin obligarlo a descargar aplicaciones nativas, tal como implementamos en el catálogo de mobiliario de IntegralCo.',
+        bullets: [
+          'Lanzamiento directo en iOS Quick Look (USDZ) y Android Scene Viewer',
+          'Compresión .GLB con Draco para carga rápida desde red móvil',
+          'Integración directa en e-commerce, configuradores y cotizadores B2B',
         ],
-        tags: ['Pruebas funcionales', 'Carga y estrés', 'Regresión', 'Telemetría'],
+        stack: ['WebAR / WebXR', 'Three.js', '.GLB / .USDZ + Draco'],
+        icon: 'box',
       },
       {
-        id: 'interactive-invites',
-        icon: Sparkles,
-        title: 'Invitaciones digitales interactivas',
-        subtitle: 'Experiencias web personalizadas para eventos',
+        id: 'industrial-3d',
+        num: '03',
+        title: 'Modelado 3D Industrial y Visualización de Activos',
+        subtitle: 'Desde el plano CAD hasta el modelo listo para web o motor gráfico',
         description:
-          'Diseñamos invitaciones web interactivas para bodas, celebraciones privadas y congresos empresariales. Incluyen confirmación de asistencia en tiempo real, mapas interactivos, cronogramas de actividades y cuenta regresiva.',
-        items: [
-          'Confirmación de asistencia directa con enlace a WhatsApp y base de datos',
-          'Ubicación con mapa interactivo y botones de Waze y Google Maps',
-          'Cuenta regresiva en tiempo real y descarga de fecha al calendario',
-          'Galería de fotos y mesa de regalos con datos bancarios seguros',
+          'Convertimos planos técnicos, maquinaria y líneas de producto en modelos tridimensionales optimizados con materiales PBR realistas para presentaciones comerciales o plataformas digitales.',
+        bullets: [
+          'Modelado hard-surface de precisión en Blender a partir de CAD o fotos',
+          'Retopología limpia y horneado (bake) de mapas PBR completos',
+          'Exportación validada para Three.js, WebGL, React Three Fiber y Unity',
         ],
-        tags: ['Confirmación en línea', 'Mapa interactivo', 'Cuenta regresiva', 'Móvil'],
+        stack: ['Blender', 'Bake PBR', 'CAD a WebGL / Unity'],
+        icon: 'layers',
       },
     ],
   },
   en: {
-    eyebrow: '3D Lab & Simulation',
-    heading: 'Interactive simulation, game mechanics, and 3D rendering',
+    eyebrow: '3D Lab & Spatial Engineering',
+    heading: 'Interactive 3D models and Augmented Reality for web and industry',
     subheading:
-      'From wireframe topology to lighting shaders. We engineer 3D assets for games, technical simulators, and real-time interactive visualization.',
-    simulator: {
-      title: 'Render construction simulator',
-      badge: 'Real-time interactive',
-      tablistLabel: 'Render construction phases',
-      sliderLabel: 'Render construction progress',
-      phases: [
+      'We engineer operational simulators, WebAR product catalogs, and industrial 3D visualizations running directly in the browser or real-time engines.',
+    viewer: {
+      title: 'Real-time interactive 3D viewer',
+      subtitle:
+        'Three-dimensional mechanical assembly rendered live on HTML5 Canvas. Drag to rotate freely 360° and switch between wireframe topology, normal/collision bounds, and PBR metallic shading.',
+      tablistLabel: '3D visualization modes',
+      engineNote: 'Real-time 3D projection engine · 60 FPS · Zero external plugins',
+      modes: [
         {
-          id: 'cad-wireframe',
-          name: 'Phase 1: CAD Wireframe & Topology',
-          shortName: '1. CAD Wireframe',
-          caption:
-            'Polygonal modeling and clean topology. We map edges, vertices, and dimensional tolerances to ensure clean, lightweight geometry before animation or export.',
-          tools: ['CAD', 'AutoCAD', 'SolidWorks', 'Clean topology'],
-          telemetry: [
-            { label: 'Vertices', value: '1,428' },
-            { label: 'Polygons', value: '2,856 tris' },
-            { label: 'Scale', value: '1:1 Metric' },
-          ],
+          id: 'wireframe',
+          label: '1. Mesh & Topology (Wireframe)',
+          description:
+            'Pure structural geometry with dashed back-face lines and key vertex markers to validate retopology and polygon budgets.',
         },
         {
-          id: 'solid-physics',
-          name: 'Phase 2: Solid Geometry & Physics',
-          shortName: '2. Solid & Physics',
-          caption:
-            'Rigid bodies, collisions, and real-time physical simulation. We configure mass, center of gravity, and collision hulls for responsive mechanics in game engines.',
-          tools: ['Unity', 'Roblox Studio', 'Lua', 'Collision physics'],
-          telemetry: [
-            { label: 'Mass', value: '4.2 kg' },
-            { label: 'Restitution', value: '0.42' },
-            { label: 'Gravity', value: '-9.81 m/s²' },
-          ],
+          id: 'physics',
+          label: '2. Physics & Collisions (Normals / Bounds)',
+          description:
+            'Per-face RGB normal shading, rotating 3D bounding box, and synchronized XYZ origin axes built for collision hulls and rigging.',
         },
         {
-          id: 'pbr-render',
-          name: 'Phase 3: Lighting & PBR Shaders',
-          shortName: '3. Final Render',
-          caption:
-            'Physical lighting calculations and PBR materials. We balance specular highlights, champagne and purple rim lighting, and ambient occlusion for commercial-grade presentation.',
-          tools: ['Blender', 'Cycles', 'GLSL Shaders', 'PBR Fresnel'],
-          telemetry: [
-            { label: 'Samples', value: '256 SPP' },
-            { label: 'Engine', value: 'Cycles & GLSL' },
-            { label: 'Color', value: 'sRGB Space' },
-          ],
+          id: 'pbr',
+          label: '3. PBR Shading & Production',
+          description:
+            'Directional studio lighting, metallic specular highlights, and production-ready shaders prepared for WebAR catalogs or Unity.',
         },
       ],
-      sliderStart: 'CAD Topology',
-      sliderMid: 'Physics & solids',
-      sliderEnd: 'PBR Render',
     },
     cards: [
       {
-        id: 'game-dev',
-        icon: Gamepad2,
-        title: 'Game development',
-        subtitle: 'Roblox Studio with Lua & Unity in C#',
+        id: 'simulators',
+        num: '01',
+        title: 'Technical Simulators & Virtual Environments',
+        subtitle: 'Unity & Roblox Studio · Vehicle physics, training, and scalable worlds',
         description:
-          'We script game mechanics, responsive user interfaces, and multiplayer systems for Roblox Studio and Unity. We design balanced virtual economies, progression loops, and optimized servers to maintain player retention.',
-        items: [
-          'Modular scripting in Lua and C#',
-          'Inventory, quest, and progression architectures',
-          'Geometry and level optimization for mobile devices',
-          'Sound effects and tactile feedback integration',
+          'We build operational simulators, industrial training modules, and multiplayer worlds tuned for high concurrency. Backed by over 16 million organic visits on Bus Simulator México 95-D (Mexico Contemporary Studios).',
+        bullets: [
+          'Realistic vehicle dynamics, route systems, and collision tuning',
+          'Strict frame-time, memory, and network replication optimization',
+          'Interactive industrial and procedural training in Unity',
         ],
-        tags: ['Roblox Studio', 'Lua', 'Unity', 'C#'],
+        stack: ['Unity (C#)', 'Roblox Studio (Luau)', 'Physics & Netcode'],
+        icon: 'gamepad',
       },
       {
-        id: 'qa-testing',
-        icon: ShieldCheck,
-        title: 'Technical QA & quality assurance',
-        subtitle: 'Functional testing, regression suites, and load testing',
+        id: 'webar',
+        num: '02',
+        title: 'Augmented Reality (WebAR) & Interactive 3D Catalogs',
+        subtitle: 'Inspect true-scale products directly from any mobile browser',
         description:
-          'We audit source code, physics stability, and server performance before every release. We run automated regression suites, concurrent stress tests, and hardware matrices to prevent downtime in production.',
-        items: [
-          'Concurrent user load and latency stress testing on live servers',
-          'Compatibility test matrices across web browsers, iOS, and Android',
-          'Detailed incident tracking and telemetry reports',
-          'Transaction validation and secure client-side storage',
+          'Real-time 3D product configurators and true-scale room placement without forcing users to install standalone apps, as deployed for the IntegralCo furniture catalog.',
+        bullets: [
+          'Instant AR launch via iOS Quick Look (USDZ) and Android Scene Viewer',
+          'Draco-compressed .GLB assets for fast mobile loading',
+          'Direct integration into e-commerce storefronts and B2B quoting',
         ],
-        tags: ['Functional tests', 'Load testing', 'Regression', 'Telemetry'],
+        stack: ['WebAR / WebXR', 'Three.js', '.GLB / .USDZ + Draco'],
+        icon: 'box',
       },
       {
-        id: 'interactive-invites',
-        icon: Sparkles,
-        title: 'Interactive digital invitations',
-        subtitle: 'Custom web experiences for private and corporate events',
+        id: 'industrial-3d',
+        num: '03',
+        title: 'Industrial 3D Modeling & Asset Visualization',
+        subtitle: 'From CAD schematics to browser- or engine-ready production meshes',
         description:
-          'We design interactive web invitations for weddings, milestone celebrations, and corporate summits. Each includes real-time RSVP tracking, interactive venue maps, event schedules, and live countdown timers.',
-        items: [
-          'Direct RSVP with instant confirmation via WhatsApp and secure database',
-          'Interactive map integration with one-tap Waze and Google Maps navigation',
-          'Live countdown timer and one-click add to Google Calendar or Apple iCal',
-          'Curated photo gallery and gift registry with verified bank details',
+          'We turn engineering schematics, plant equipment, and commercial product lines into clean, PBR-textured 3D models built for executive demos and interactive portals.',
+        bullets: [
+          'Precision hard-surface modeling in Blender from CAD or reference specs',
+          'Clean retopology and full PBR normal, roughness, and metallic baking',
+          'Validated export pipelines for Three.js, WebGL, and Unity',
         ],
-        tags: ['Online RSVP', 'Interactive map', 'Live countdown', 'Mobile-first'],
+        stack: ['Blender', 'PBR Baking', 'CAD to WebGL / Unity'],
+        icon: 'layers',
       },
     ],
   },
+}
+
+const CARD_ICONS = {
+  gamepad: Gamepad2,
+  box: Box,
+  layers: Layers,
 }
 
 export default function Lab3D() {
   const { language = 'es' } = useAppSettings()
   const t = COPY[language] || COPY.es
+  const [activeMode, setActiveMode] = useState(2)
 
-  const [progress, setProgress] = useState(0)
-  const sliderId = useId()
-
-  // Derive active phase index from slider progress (0, 1, or 2)
-  const activePhaseIndex = progress < 34 ? 0 : progress < 67 ? 1 : 2
-  const currentPhaseData = t.simulator.phases[activePhaseIndex]
-
-  const handleSelectPhase = (index) => {
-    if (index === 0) setProgress(0)
-    else if (index === 1) setProgress(50)
-    else if (index === 2) setProgress(100)
-  }
-
-  const phaseIcons = [Layers, Box, Sparkles]
+  const currentMode = t.viewer.modes[activeMode] || t.viewer.modes[0]
+  const modeIcons = [Layers, Box, Sun]
 
   return (
     <section
       id="lab"
-      aria-labelledby="lab-heading"
-      className="relative py-24 md:py-32 overflow-hidden text-silver"
+      aria-labelledby="lab3d-heading"
+      className="relative py-24 md:py-32 px-4 sm:px-6 lg:px-8 border-t hairline"
     >
-      {/* Background ambient lighting accents */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-12 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-synx-purple/10 blur-[130px] rounded-full"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-10 right-10 w-[500px] h-[350px] bg-champagne/5 blur-[120px] rounded-full"
-      />
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-12 sm:mb-16">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400 mb-3">
+      <div className="max-w-7xl mx-auto">
+        {/* Editorial Section Header */}
+        <div className="max-w-3xl mb-12 sm:mb-14">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
             {t.eyebrow}
           </p>
           <h2
-            id="lab-heading"
-            className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-silver [text-wrap:balance]"
+            id="lab3d-heading"
+            className="mt-4 font-display text-3xl sm:text-5xl font-bold tracking-tight text-silver [text-wrap:balance]"
           >
-            {renderSplitHeading(t.heading)}
+            {t.heading}
           </h2>
           <p className="mt-4 text-base sm:text-lg text-silver-muted leading-relaxed [text-wrap:pretty]">
             {t.subheading}
           </p>
         </div>
 
-        {/* Big Interactive Render Construction Simulator */}
-        <div className="mb-20 sm:mb-24 rounded-3xl border hairline bg-surface/75 p-4 sm:p-7 shadow-2xl backdrop-blur-xl">
-          {/* Simulator Top Control Bar */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
-            <div className="flex items-center gap-3">
-              <h3 className="font-display text-lg sm:text-xl font-bold tracking-tight text-silver">
-                {t.simulator.title}
-              </h3>
-              <span className="hidden sm:inline-block text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
-                {t.simulator.badge}
-              </span>
+        {/* Real-Time Interactive 3D Viewer Stage */}
+        <div className="mb-16 sm:mb-20 rounded-3xl border hairline bg-surface/75 p-4 sm:p-7 shadow-2xl backdrop-blur-xl">
+          <div className="flex flex-col gap-5 mb-5">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+              <div>
+                <h3 className="font-display text-lg sm:text-xl font-bold text-silver">
+                  {t.viewer.title}
+                </h3>
+                <p className="mt-1 text-xs sm:text-sm text-silver-muted max-w-2xl leading-relaxed">
+                  {t.viewer.subtitle}
+                </p>
+              </div>
             </div>
 
-            {/* Segmented Control (Tabs) */}
+            {/* Instant 3-Mode Visualization Selector (full labels, zero truncation) */}
             <div
               role="tablist"
-              aria-label={t.simulator.tablistLabel}
-              className="w-full sm:w-auto inline-flex p-1 rounded-2xl bg-obsidian/85 border hairline backdrop-blur-md gap-1"
+              aria-label={t.viewer.tablistLabel}
+              className="flex flex-col sm:flex-row sm:flex-wrap gap-1.5 rounded-2xl border hairline bg-obsidian/80 p-1.5 self-start w-full lg:w-auto"
             >
-              {t.simulator.phases.map((phaseData, idx) => {
-                const isSelected = activePhaseIndex === idx
-                const PhaseIcon = phaseIcons[idx]
+              {t.viewer.modes.map((mode, index) => {
+                const Icon = modeIcons[index] || Box
+                const isSelected = activeMode === index
                 return (
                   <button
-                    key={phaseData.id}
+                    key={mode.id}
+                    type="button"
                     role="tab"
-                    id={`tab-${phaseData.id}`}
                     aria-selected={isSelected}
-                    aria-controls="simulator-view-panel"
-                    tabIndex={isSelected ? 0 : -1}
-                    onClick={() => handleSelectPhase(idx)}
-                    className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors duration-200 active:scale-[0.96] ${
+                    onClick={() => setActiveMode(index)}
+                    className={`flex items-center justify-center sm:justify-start gap-2 rounded-xl px-4 py-2.5 text-xs font-medium transition-all sm:whitespace-nowrap ${
                       isSelected
-                        ? 'bg-synx-purple/25 text-champagne border border-champagne/40 shadow-[0_0_14px_rgba(168,85,247,0.3)]'
-                        : 'text-silver-muted hover:text-silver hover:bg-surface-2/60 border border-transparent'
+                        ? 'bg-synx-purple text-white shadow-lg shadow-synx-purple/25'
+                        : 'text-silver-muted hover:text-silver hover:bg-white/[0.04]'
                     }`}
                   >
-                    <PhaseIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" strokeWidth={1.75} />
-                    <span className="font-medium whitespace-nowrap">{phaseData.shortName}</span>
+                    <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{mode.label}</span>
                   </button>
                 )
               })}
             </div>
           </div>
 
-          {/* WebGL 3D Canvas Container */}
-          <div
-            id="simulator-view-panel"
-            role="tabpanel"
-            aria-labelledby={`tab-${currentPhaseData.id}`}
-            className="relative"
-          >
-            <RenderBuildCanvas
-              progress={progress}
-              phase={activePhaseIndex}
-              language={language}
-            />
+          {/* Interactive 360° 3D Viewport */}
+          <div className="relative w-full h-[360px] sm:h-[440px] lg:h-[480px] rounded-2xl border hairline bg-obsidian overflow-hidden">
+            <RenderBuildCanvas mode={activeMode} language={language} />
           </div>
 
-          {/* Interactive Range Slider */}
-          <div className="mt-6 pt-5 border-t hairline">
-            <div className="w-full max-w-2xl mx-auto flex flex-col gap-2.5">
-              <div className="flex items-center justify-between text-xs text-silver-muted">
-                <span className="flex items-center gap-2">
-                  <SlidersHorizontal className="h-3.5 w-3.5 text-champagne" />
-                  <label htmlFor={sliderId} className="cursor-pointer text-silver font-medium">
-                    {t.simulator.sliderLabel}
-                  </label>
-                </span>
-                <span className="font-mono font-semibold text-champagne tabular-nums text-sm">
-                  {progress}%
-                </span>
-              </div>
-
-              <input
-                id={sliderId}
-                type="range"
-                min="0"
-                max="100"
-                value={progress}
-                onChange={(e) => setProgress(Number(e.target.value))}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={progress}
-                aria-valuetext={currentPhaseData.name}
-                className="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-surface-2 accent-[#a855f7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
-              />
-
-              <div className="flex justify-between text-[11px] text-silver-muted px-1">
-                <button
-                  type="button"
-                  onClick={() => setProgress(0)}
-                  className="hover:text-champagne transition-colors active:scale-[0.96]"
-                >
-                  0% {t.simulator.sliderStart}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setProgress(50)}
-                  className="hover:text-champagne transition-colors active:scale-[0.96]"
-                >
-                  50% {t.simulator.sliderMid}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setProgress(100)}
-                  className="hover:text-champagne transition-colors active:scale-[0.96]"
-                >
-                  100% {t.simulator.sliderEnd}
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Phase Caption, Tool Badges & Telemetry */}
-          <div className="mt-6 pt-6 border-t hairline grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-6 items-center">
-            <div>
-              <div className="flex items-center gap-2 mb-2">
-                <span className="text-xs uppercase tracking-wider font-semibold text-zinc-300">
-                  {currentPhaseData.name}
-                </span>
-              </div>
-              <p className="text-sm sm:text-base text-silver-muted leading-relaxed max-w-3xl [text-wrap:pretty]">
-                {currentPhaseData.caption}
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start sm:items-center gap-3">
-              {/* Tool Badges */}
-              <div className="flex flex-wrap items-center gap-2">
-                {currentPhaseData.tools.map((tool) => (
-                  <span
-                    key={tool}
-                    className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-obsidian/85 border hairline text-silver"
-                  >
-                    {tool}
-                  </span>
-                ))}
-              </div>
-
-              {/* Telemetry Chips */}
-              <div className="flex items-center gap-2 text-xs text-silver-muted">
-                {currentPhaseData.telemetry.map((tel, idx) => (
-                  <span key={tel.label} className="inline-flex items-center gap-1">
-                    {idx > 0 && <span className="text-silver-muted/30">|</span>}
-                    <span className="text-silver-muted/70">{tel.label}:</span>
-                    <span className="font-mono text-zinc-300 tabular-nums font-semibold">{tel.value}</span>
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Screen reader live announcement */}
-          <div role="status" aria-live="polite" className="sr-only">
-            {currentPhaseData.name}: {currentPhaseData.caption}
+          {/* Concise active mode explanation + technical runtime note */}
+          <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t hairline pt-4">
+            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-3xl">
+              {currentMode.description}
+            </p>
+            <p className="shrink-0 font-mono text-[11px] text-zinc-400">
+              {t.viewer.engineNote}
+            </p>
           </div>
         </div>
 
-        {/* Compact Cards: Videojuegos, Testing/QA, Invitaciones */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        {/* 3 Specialized B2B 3D Service Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {t.cards.map((card) => {
-            const Icon = card.icon
+            const Icon = CARD_ICONS[card.icon] || Box
             return (
               <SpotlightCard
                 key={card.id}
-                className="p-6 sm:p-7 flex flex-col justify-between bg-surface/80 border hairline hover:border-champagne/30 transition-colors"
+                as="article"
+                className="flex h-full flex-col justify-between p-6 sm:p-8"
               >
                 <div>
-                  <div className="inline-flex p-3 rounded-2xl bg-synx-purple/15 border hairline text-champagne mb-5">
-                    <Icon className="h-6 w-6 text-champagne" strokeWidth={1.75} />
+                  <div className="flex items-center justify-between gap-4 mb-5">
+                    <span className="font-mono text-xs font-semibold text-zinc-400">
+                      {card.num}
+                    </span>
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border hairline bg-obsidian/70 text-synx-champagne">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
                   </div>
 
-                  <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-silver mb-1 [text-wrap:balance]">
+                  <h3 className="font-display text-xl font-bold tracking-tight text-silver [text-wrap:balance]">
                     {card.title}
                   </h3>
-                  <p className="text-xs font-medium text-zinc-400 mb-4">
+                  <p className="mt-1.5 text-xs font-medium text-synx-champagne">
                     {card.subtitle}
                   </p>
 
-                  <p className="text-sm text-silver-muted leading-relaxed mb-6 [text-wrap:pretty]">
+                  <p className="mt-4 text-sm text-silver-muted leading-relaxed">
                     {card.description}
                   </p>
 
-                  <ul className="space-y-2.5 mb-6" aria-label={card.title}>
-                    {card.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-xs text-silver leading-snug">
-                        <Check className="h-4 w-4 text-champagne shrink-0 mt-0.5" strokeWidth={2} />
-                        <span>{item}</span>
+                  <ul className="mt-5 space-y-2.5">
+                    {card.bullets.map((bullet) => (
+                      <li
+                        key={bullet}
+                        className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300 leading-relaxed"
+                      >
+                        <Check
+                          className="mt-0.5 h-4 w-4 shrink-0 text-synx-purple-light"
+                          aria-hidden="true"
+                        />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-6 border-t hairline pt-4">
+                  <ul className="flex flex-wrap gap-1.5">
+                    {card.stack.map((tech) => (
+                      <li
+                        key={tech}
+                        className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[11px] font-mono text-zinc-300"
+                      >
+                        {tech}
                       </li>
                     ))}
                   </ul>
