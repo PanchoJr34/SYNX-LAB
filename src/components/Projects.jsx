@@ -19,7 +19,11 @@ const PROJECTS = [
     titleEn: 'Warehouse & Shipping Checklist: Dual-Scan & Pallet Traceability System',
     client: 'Grupo AMDOSA (Almacén Central y Embarques)',
     clientEn: 'Grupo AMDOSA (Central Warehouse & Shipping)',
-    images: ['/images/projects/almacen-embarques.png', '/images/projects/amdo-sistemas-log.png'],
+    images: [
+      '/images/projects/almacen-escanear-pt.png',
+      '/images/projects/almacen-detalle-salida.png',
+      '/images/projects/almacen-movimientos-trazabilidad.png',
+    ],
     overview:
       'Sistema integral multiplataforma (servidor local en Python, aplicación de escritorio en Windows y app Android para tabletas) diseñado para garantizar cero errores en el despacho de tarimas hacia clientes farmacéuticos. Procesa digitalmente las hojas "Entrega a Cliente", orquesta un protocolo obligatorio de doble escaneo físico por tarima y valida la transición a la zona de EMBARQUE con folios inalterables.',
     overviewEn:
