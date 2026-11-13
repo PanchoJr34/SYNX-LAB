@@ -141,7 +141,7 @@ function TeamLanyard() {
   return (
     <section
       id="equipo"
-      className="relative z-10 overflow-x-clip bg-obsidian py-24 md:py-32 border-t border-white/5"
+      className="relative z-10 overflow-x-clip py-24 md:py-32 border-t border-white/5"
     >
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center mb-12 sm:mb-16">

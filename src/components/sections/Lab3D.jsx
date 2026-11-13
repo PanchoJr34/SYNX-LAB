@@ -261,7 +261,7 @@ export default function Lab3D() {
     <section
       id="lab"
       aria-labelledby="lab-heading"
-      className="relative py-24 md:py-32 overflow-hidden bg-obsidian text-silver"
+      className="relative py-24 md:py-32 overflow-hidden text-silver"
     >
       {/* Background ambient lighting accents */}
       <div

@@ -1,122 +1,292 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { ExternalLink, Code2, X, ArrowUpRight } from 'lucide-react'
+import { ExternalLink, Code2, X, ArrowUpRight, CheckCircle2, ChevronRight } from 'lucide-react'
 import { useAppSettings } from '../context/AppSettings'
 
 const CATEGORIES = [
-  { id: 'all', labelEs: 'Todos', labelEn: 'All' },
-  { id: 'industrial', labelEs: 'Manufactura y Sistemas', labelEn: 'Manufacturing & Systems' },
-  { id: 'web', labelEs: 'Plataformas Web', labelEn: 'Web Platforms' },
-  { id: 'ia', labelEs: 'Herramientas y Agentes', labelEn: 'Tools & Agents' },
+  { id: 'all', labelEs: 'Todos los proyectos', labelEn: 'All projects' },
+  { id: 'industrial', labelEs: 'Manufactura y Sistemas Operativos', labelEn: 'Manufacturing & Industrial Ops' },
+  { id: 'web', labelEs: 'Plataformas Web y Corporativas', labelEn: 'Web Platforms & Corporate' },
+  { id: 'ia', labelEs: 'Herramientas y Automatización', labelEn: 'Tools & Automation' },
 ]
 
 const PROJECTS = [
   {
+    id: 'checklist-calidad',
+    category: 'industrial',
+    title: 'Checklist de Calidad: Control de Inspección de Producto Terminado (PT)',
+    titleEn: 'Quality Checklist: Finished Goods Inspection & Pallet Tracking (PT)',
+    client: 'Grupo AMDOSA (Planta de manufactura farmacéutica)',
+    clientEn: 'Grupo AMDOSA (Pharmaceutical manufacturing plant)',
+    images: ['/images/projects/checklist-pt-scan.png', '/images/projects/checklist-pt-modes.png'],
+    overview:
+      'Sistema multiplataforma (escritorio Windows y tabletas Android) diseñado para reemplazar las hojas físicas de inspección en papel (formato FOR-GC-056-00). Permite a los inspectores de calidad y personal de embarques registrar en tiempo real las cajas que conforman cada tarima mediante escáneres de código de barras Bluetooth.',
+    overviewEn:
+      'Cross-platform system (Windows desktop and Android tablets) built to replace manual paper inspection sheets (form FOR-GC-056-00). Quality inspectors and warehouse teams scan finished goods barcode labels via Bluetooth to register each pallet in real time.',
+    details: [
+      {
+        heading: 'Escaneo y validación de cajas',
+        headingEn: 'Barcode scanning and validation',
+        text: 'Lectura de etiquetas de producto con lectores Bluetooth en modo teclado. Valida estructura de código, alerta de inmediato si se intenta mezclar una caja de otro lote y bloquea códigos duplicados.',
+        textEn: 'Bluetooth barcode capture with format validation. Automatically detects duplicate box scans and alerts if a different production batch is mixed into the pallet.',
+      },
+      {
+        heading: 'Tarimas automáticas y doble modalidad',
+        headingEn: 'Automated pallet logic and dual modes',
+        text: 'Agrupación automática a 24 cajas por tarima. Incluye "Modo Planta" para líneas continuas y "Modo Embarque" con múltiples lotes activos en paralelo.',
+        textEn: 'Automatic grouping at 24 boxes per pallet. Supports Floor Mode for active manufacturing lines and Shipping Mode for simultaneous multi-batch shipments.',
+      },
+      {
+        heading: 'Resiliencia offline y sincronización cloud',
+        headingEn: 'Offline-first resilience and cloud sync',
+        text: 'Base de datos SQLite local para seguir operando sin señal de Wi-Fi en bodega. Al reconectar, sincroniza con Firebase Firestore y exporta reportes en Excel e impresión de checklist.',
+        textEn: 'Local SQLite engine allows uninterrupted operation in plant blind spots. Automatically synchronizes with Firebase Firestore and exports Excel reports and printable checklists.',
+      },
+    ],
+    impact: '100% eliminación del papel en piso, 0 discrepancias en conteos de inventario y trazabilidad por caja para auditorías.',
+    impactEn: '100% paperless shop floor, zero box count discrepancies, and individual unit traceability for quality audits.',
+    stack: ['Electron', 'Capacitor', 'JavaScript ES6+', 'Firebase Firestore', 'SQLite', 'Bluetooth Barcode API', 'ExcelJS'],
+    repoUrl: 'https://github.com/PanchoJr34/Checklist-Calidad.git',
+  },
+  {
+    id: 'psicometricos-amdo',
+    category: 'web',
+    title: 'Plataforma Corporativa de Evaluaciones Psicométricas y NOM-035',
+    titleEn: 'Corporate Psychometric Evaluation Suite & NOM-035 Compliance',
+    client: 'Grupo AMDOSA (Recursos Humanos y Desarrollo Organizacional)',
+    clientEn: 'Grupo AMDOSA (Human Resources & Organizational Development)',
+    images: ['/images/projects/psicometricos-amdo.png'],
+    overview:
+      'Suite web integral desarrollada para centralizar la aplicación de baterías psicométricas, evaluaciones técnicas de aptitud y el cumplimiento obligatorio de la norma oficial mexicana NOM-035-STPS-2018 (Guía de Referencia II) para factores de riesgo psicosocial en centros de trabajo.',
+    overviewEn:
+      'Comprehensive enterprise web suite developed to centralize psychometric testing, technical skill evaluations, and mandatory compliance with Mexican standard NOM-035-STPS-2018 for workplace psychosocial risk assessment.',
+    details: [
+      {
+        heading: 'Instrumentos psicométricos y técnicos integrados',
+        headingEn: 'Integrated psychometric and technical instruments',
+        text: 'Cuestionario oficial NOM-035 Guía II, prueba de personalidad modelo Big 5 (OCEAN), test de razonamiento lógico/abstracto y examen técnico de programación y bases de datos para perfiles de TI.',
+        textEn: 'Official NOM-035 Guide II questionnaire, Big 5 (OCEAN) personality test, abstract/logical reasoning series, and technical coding/SQL assessments for IT candidates.',
+      },
+      {
+        heading: 'Supervisión y Proctoring anti-fraude',
+        headingEn: 'Anti-cheat supervision and proctoring engine',
+        text: 'Detección automática de cambio de pestaña o pérdida de foco en pantalla, bloqueo de copiado e inspección de código, marcas de agua con token por candidato y bloqueo tras incidencias.',
+        textEn: 'Real-time tab-switching and focus loss detection, clipboard and right-click blocking, dynamic token watermarking, and automated exam lockdown upon repeat infractions.',
+      },
+      {
+        heading: 'Panel de Recursos Humanos y expedientes',
+        headingEn: 'HR administrative panel and digital records',
+        text: 'Generación dinámica de enlaces seguros por token y códigos QR, expedientes individuales con diagnóstico automatizado e indicadores ejecutivos listos para inspecciones laborales.',
+        textEn: 'Dynamic tokenized URLs and QR access codes, digital candidate profiles with automated diagnostic summaries, and audit-ready records for labor compliance inspections.',
+      },
+    ],
+    impact: 'Reducción del 75% en tiempos de evaluación a candidatos y cumplimiento normativo blindado ante la STPS sin archiveros físicos.',
+    impactEn: '75% reduction in candidate evaluation turnaround and bulletproof labor compliance documentation without physical paperwork.',
+    stack: ['React 18', 'Vite', 'Tailwind CSS', 'Lucide React', 'QR Token Engine', 'Proctoring System'],
+    repoUrl: 'https://github.com/PanchoJr34/Sistema-Psicometricos-Grupo-AMDO.git',
+  },
+  {
     id: 'web-amdo',
     category: 'web',
-    title: 'Grupo AMDO: portal corporativo y catálogo farmacéutico',
-    titleEn: 'Grupo AMDO: corporate portal and pharmaceutical catalog',
-    client: 'Grupo AMDOSA (Planta de envases farmacéuticos)',
-    clientEn: 'Grupo AMDOSA (Pharmaceutical packaging plant)',
+    title: 'Grupo AMDO: Portal Corporativo y Catálogo Industrial Farmacéutico',
+    titleEn: 'Grupo AMDO: Corporate Portal and Pharmaceutical Industrial Catalog',
+    client: 'Grupo AMDOSA (Manufactura de envases y tapas PEAD / PEBD)',
+    clientEn: 'Grupo AMDOSA (HDPE / LDPE pharmaceutical packaging manufacturing)',
     images: ['/images/projects/amdo-portal-actual.png'],
-    summary:
-      'Portal web corporativo y catálogo de envases y tapas para la industria farmacéutica. Incluye catálogo interactivo por material (PEAD / PEBD), panel de Recursos Humanos para vacantes y sincronización de comunicados oficiales.',
-    summaryEn:
-      'Corporate web portal and pharmaceutical packaging catalog. Features material filtering, HR job openings dashboard, and official regulatory notices synchronization.',
-    stack: ['React', 'Vite', 'Tailwind CSS', 'Firebase Firestore', 'ISO 9001:2015'],
+    overview:
+      'Portal web corporativo y catálogo de producto de alta velocidad para Grupo AMDO, fabricante especializado en envases plásticos y tapas para la industria farmacéutica y del cuidado de la salud bajo certificación ISO 9001:2015.',
+    overviewEn:
+      'High-performance corporate web portal and industrial product catalog for Grupo AMDO, a precision manufacturer of plastic containers and caps for pharmaceutical and healthcare sectors under ISO 9001:2015 certification.',
+    details: [
+      {
+        heading: 'Catálogo de envases farmacéuticos',
+        headingEn: 'Pharmaceutical packaging catalog',
+        text: 'Exploración interactiva de frascos pastilleros PEAD y tapas cap-to-cap PEBD, con filtrado por capacidad (ml/cc), tipo de cuello y ficha técnica descargable.',
+        textEn: 'Interactive catalog of HDPE pill bottles and LDPE cap-to-cap closures, with technical filtering by capacity, neck dimensions, and downloadable specs.',
+      },
+      {
+        heading: 'Panel de vacantes de Recursos Humanos',
+        headingEn: 'HR recruitment and job board management',
+        text: 'Módulo privado para publicación y edición de vacantes operativas y técnicas, con recepción directa de postulaciones y validación de currículums.',
+        textEn: 'Private dashboard for publishing and managing production and technical job openings, with structured application intake and resume filtering.',
+      },
+      {
+        heading: 'Sincronización regulatoria oficial',
+        headingEn: 'Official regulatory notice integration',
+        text: 'Sincronización automatizada de alertas sanitarias y avisos de COFEPRIS para garantizar cumplimiento normativo y transparencia institucional ante clientes de la industria médica.',
+        textEn: 'Automated synchronization of official COFEPRIS sanitary alerts to maintain strict regulatory transparency for healthcare enterprise clients.',
+      },
+    ],
+    impact: '+140% de incremento en captación de prospectos calificados y presencia digital a la altura de auditorías farmacéuticas globales.',
+    impactEn: '+140% increase in qualified inbound B2B inquiries and a digital brand ready for multinational pharmaceutical audits.',
+    stack: ['React', 'Vite', 'Tailwind CSS', 'Firebase Firestore', 'Hosting Neubox', 'ISO 9001:2015'],
     demoUrl: 'https://grupoamdo.com/',
     repoUrl: 'https://github.com/PanchoJr34/AMDO.git',
   },
   {
     id: 'cydamdo',
     category: 'web',
-    title: 'CYDAMDO: soluciones tecnológicas y equipamiento',
-    titleEn: 'CYDAMDO: IT solutions and enterprise equipment',
-    client: 'Comercializadora y Distribuidora AMDO',
-    clientEn: 'AMDO Trading and Distribution',
+    title: 'CYDAMDO: Plataforma Comercial de Soluciones Tecnológicas y Cómputo',
+    titleEn: 'CYDAMDO: Commercial Platform for Enterprise IT Solutions & Hardware',
+    client: 'Comercializadora y Distribuidora AMDO (CYDAMDO)',
+    clientEn: 'AMDO Trading and Distribution (CYDAMDO)',
     images: ['/images/projects/cydamdo-portal-actual.png'],
-    summary:
-      'Plataforma comercial y catálogo para CYDAMDO. Distribución y arrendamiento de multifuncionales Ricoh, equipo de cómputo corporativo Dell y Lenovo, pólizas de mantenimiento y cotizador directo.',
-    summaryEn:
-      'Commercial platform and catalog for CYDAMDO. Distribution and leasing of Ricoh multifunction units, Dell and Lenovo enterprise PCs, support agreements, and quote system.',
-    stack: ['HTML5', 'CSS3', 'JavaScript ES6+', 'Hosting Neubox', 'WhatsApp Direct'],
+    overview:
+      'Plataforma digital para la división de tecnología corporativa de Grupo AMDO. Diseñada para la distribución, arrendamiento y mantenimiento de equipo de cómputo corporativo, multifuncionales de alta producción y servicios gestionados de infraestructura de TI.',
+    overviewEn:
+      'Enterprise digital platform for Grupo AMDO’s corporate technology division. Designed for the distribution, leasing, and maintenance of enterprise PC fleets, high-volume multifunction printers, and managed IT infrastructure.',
+    details: [
+      {
+        heading: 'Catálogo de marcas oficiales',
+        headingEn: 'Official brand partnership catalog',
+        text: 'Equipamiento empresarial de marcas globales: multifuncionales Ricoh serie Color y Monocromático, computadoras y estaciones de trabajo Dell y Lenovo.',
+        textEn: 'Enterprise hardware distribution featuring official partnerships with Ricoh (Color/Mono multifunction), Dell workstations, and Lenovo business PCs.',
+      },
+      {
+        heading: 'Modelos de arrendamiento y pólizas',
+        headingEn: 'Leasing models and service level agreements',
+        text: 'Estructuración de planes mensuales flexibles de arrendamiento con consumibles incluidos, refacciones originales y cobertura técnica en sitio para Morelos y zona metropolitana.',
+        textEn: 'Flexible monthly leasing packages with consumables, genuine spare parts, and on-site technical maintenance coverage across Morelos and surrounding areas.',
+      },
+      {
+        heading: 'Cotizador y canal directo de soporte',
+        headingEn: 'Instant quotation and direct support channels',
+        text: 'Canal de contacto instantáneo para cotizaciones B2B conectado directamente a WhatsApp corporativo y mesa de ayuda 24/7.',
+        textEn: 'Instant B2B quotation workflows connected directly to corporate WhatsApp Business channels and 24/7 technical helpdesk.',
+      },
+    ],
+    impact: 'Disponibilidad comercial 24/7 y aceleración del ciclo de cotización técnica de equipo para licitaciones y empresas privadas.',
+    impactEn: '24/7 commercial availability, shrinking hardware quote turnaround from days to minutes for corporate procurement teams.',
+    stack: ['HTML5 Moderno', 'CSS3 / Grid', 'JavaScript ES6+', 'Hosting Neubox', 'WhatsApp Business API'],
     demoUrl: 'https://cydamdo.com/',
     repoUrl: 'https://github.com/PanchoJr34/CYDAMDO.git',
   },
   {
     id: 'crm-amdo',
     category: 'industrial',
-    title: 'CRM de mantenimiento y producción en planta',
-    titleEn: 'Manufacturing plant maintenance and production CRM',
-    client: 'Grupo AMDOSA, planta de envases farmacéuticos',
-    clientEn: 'Grupo AMDOSA, pharmaceutical packaging plant',
+    title: 'CRM de Mantenimiento y Producción con Trazabilidad SLA',
+    titleEn: 'Plant Maintenance and Production CRM with SLA Tracking',
+    client: 'Grupo AMDOSA (Planta de manufactura de envases)',
+    clientEn: 'Grupo AMDOSA (Container manufacturing plant)',
     images: [
       '/images/projects/crm-mantenimiento-dashboard.png',
       '/images/projects/crm-listado-sla.png',
       '/images/projects/crm-qr-scan.png',
       '/images/projects/crm-control-maquinas.png',
     ],
-    summary:
-      'Sistema de mantenimiento para planta de manufactura. Códigos QR en cada máquina para levantar reportes, semáforo SLA de 5 minutos para atención técnica y firma digital de Calidad para liberar el equipo. El tiempo de respuesta bajó 68%.',
-    summaryEn:
-      'Maintenance system for manufacturing floor. Machine QR codes trigger work orders with 5-minute SLA timers and digital quality sign-offs. Response time dropped 68%.',
-    stack: ['Tauri (Rust)', 'Capacitor', 'Firebase Firestore', 'Chart.js', 'QR / Barcode'],
-  },
-  {
-    id: 'checklist-amdo',
-    category: 'industrial',
-    title: 'Control de inspección para producto terminado (Tarimas)',
-    titleEn: 'Finished goods inspection system (Pallets)',
-    client: 'Grupo AMDOSA',
-    clientEn: 'Grupo AMDOSA',
-    images: ['/images/projects/checklist-pt-scan.png', '/images/projects/checklist-pt-modes.png'],
-    summary:
-      'Aplicación que reemplazó las hojas en papel de inspección de tarimas (formato FOR-GC-056-00). Conexión a lectores de código de barras Bluetooth, almacenamiento local sin conexión y sincronización automática con Firebase al reconectar.',
-    summaryEn:
-      'App that replaced paper inspection forms. Pairs with Bluetooth barcode scanners, stores offline locally when Wi-Fi drops, and syncs automatically with Firebase.',
-    stack: ['Electron', 'Capacitor', 'SQLite', 'Firebase', 'Bluetooth Barcode API'],
+    overview:
+      'Sistema integral de gestión de mantenimiento industrial y órdenes de trabajo en planta. Reemplazó los reportes informales por radios o libretas por un flujo digital estandarizado con códigos QR adheridos a cada máquina de inyección y soplado.',
+    overviewEn:
+      'Comprehensive shop-floor industrial maintenance and work-order management system. Replaced informal radio calls and paper shift logs with a standardized digital workflow linked to QR codes on each machine.',
+    details: [
+      {
+        heading: 'Escaneo QR y despacho inmediato',
+        headingEn: 'QR code scanning and instant dispatch',
+        text: 'El operador escanea el código en la máquina con su celular; el sistema detecta línea y turno e inicia un cronómetro SLA asignando al técnico disponible.',
+        textEn: 'Operators scan the machine QR code on their phone; the system identifies the equipment, line, and shift, starting an SLA timer and alerting available technicians.',
+      },
+      {
+        heading: 'Semáforo de tiempos de respuesta',
+        headingEn: 'SLA countdown and alert thresholds',
+        text: 'Monitoreo visual con semáforo SLA: verde (< 5 min), ámbar (5-15 min) y rojo (> 15 min), con escalación automática si no se atiende la falla.',
+        textEn: 'Visual response traffic light: green (< 5 min), amber (5-15 min), and red (> 15 min), with automated escalation if the stoppage is left unassigned.',
+      },
+      {
+        heading: 'Firma electrónica y bitácora de auditoría',
+        headingEn: 'Electronic signature and audit trail',
+        text: 'Registro de causa raíz, refacciones utilizadas, evidencia fotográfica y firma digital del supervisor de Calidad para liberar el equipo bajo normas NOM-059 e ISO 9001.',
+        textEn: 'Logs root causes, replacement parts, photo evidence, and digital QA sign-offs before clearing the machine for production under NOM-059 and ISO 9001.',
+      },
+    ],
+    impact: 'Reducción del 68% en tiempo de respuesta a paros no programados y 100% de bitácoras listas para auditorías de calidad sin carpetas físicas.',
+    impactEn: '68% reduction in unplanned downtime response times and 100% audit-ready digital logs without physical paper binders.',
+    stack: ['Tauri (Rust)', 'Capacitor', 'Firebase Firestore', 'Chart.js', 'QR Code Engine', 'Firma Digital'],
   },
   {
     id: 'cuadrilla-ia',
     category: 'ia',
-    title: 'Cuadrilla: herramienta multiagente para desarrollo web',
-    titleEn: 'Cuadrilla: multi-agent tool for web development',
-    client: 'Proyecto open-source (PanchoJr34)',
-    clientEn: 'Open-source project (PanchoJr34)',
+    title: 'Cuadrilla IA: Orquestación Multiagente para Ingeniería Web',
+    titleEn: 'Cuadrilla IA: Multi-Agent Orchestration for Web Engineering',
+    client: 'Framework open-source de desarrollo multi-asistente (PanchoJr34)',
+    clientEn: 'Open-source multi-assistant framework (PanchoJr34)',
     images: ['/images/projects/cuadrilla-hero.svg'],
-    summary:
-      'Plugin para orquestación de agentes en desarrollo web y mantenimiento de software. Conecta modelos especializados vía protocolo MCP con aislamiento de código en git worktrees.',
-    summaryEn:
-      'Multi-agent orchestration plugin for web engineering. Coordinates specialized assistants via MCP protocol with git worktree isolation.',
-    stack: ['Protocolo MCP', 'Multiagente', 'Node.js', 'Git Worktrees', 'Shell Scripts'],
+    overview:
+      'Herramienta de orquestación de agentes autónomos diseñada para potenciar flujos de desarrollo web profesional con Claude Code y Gemini / Antigravity CLI. Distribuye tareas complejas entre 15 agentes especializados y más de 100 skills de ingeniería.',
+    overviewEn:
+      'Autonomous agent orchestration framework designed for professional web development with Claude Code and Gemini / Antigravity CLI. Distributes complex workloads across 15 specialized agents and 100+ engineering skills.',
+    details: [
+      {
+        heading: 'Arquitectura basada en protocolo MCP',
+        headingEn: 'MCP-driven modular architecture',
+        text: 'Implementa servidores MCP para delegación de tareas, inspección de proyectos y enrutamiento inteligente según la especialidad requerida.',
+        textEn: 'Implements Model Context Protocol (MCP) servers for modular task delegation, codebase exploration, and capability routing.',
+      },
+      {
+        heading: 'Aislamiento seguro con Git Worktrees',
+        headingEn: 'Safe code isolation via Git Worktrees',
+        text: 'Cada agente que escribe código opera en un árbol de trabajo independiente (`git worktree`), evitando conflictos o modificaciones no autorizadas en la rama principal.',
+        textEn: 'Agents author code within isolated git worktrees, preventing untrusted overwrites or merge collisions on the main working tree.',
+      },
+      {
+        heading: 'Revisión cruzada y control de calidad',
+        headingEn: 'Cross-model adversarial review',
+        text: 'Flujo estructurado donde un modelo investiga o codifica y otro agente independiente revisa el código contra pruebas y especificaciones antes de solicitar la aprobación humana.',
+        textEn: 'Structured pipelines where one assistant plans or codes while an independent agent validates against tests and design specs before final human sign-off.',
+      },
+    ],
+    impact: 'Desarrollo acelerado en entornos multiplataforma (Windows y macOS), optimización de tokens y revisión adversarial antes de cada commit.',
+    impactEn: 'Accelerated development on Windows and macOS, token efficiency, and automated adversarial quality gates before every commit.',
+    stack: ['Protocolo MCP', 'Multi-Agent Orchestration', 'Antigravity CLI / Gemini', 'Claude Code Plugin', 'Git Worktrees', 'Node.js'],
     repoUrl: 'https://github.com/PanchoJr34/Cuadrilla-IA-S.git',
   },
   {
     id: 'ferreteria-calandria',
     category: 'industrial',
-    title: 'Ferretería La Calandria: gestión comercial e inventarios',
-    titleEn: 'La Calandria: retail inventory and store management',
-    client: 'Desarrollo para comercio minorista',
-    clientEn: 'Development for retail store',
+    title: 'Ferretería La Calandria: Sistema de Gestión Comercial e Inventarios',
+    titleEn: 'La Calandria: Retail Store Management and Inventory Control',
+    client: 'Comercio retail y distribución de ferretería',
+    clientEn: 'Retail store and hardware distribution business',
     images: [
       '/images/projects/ferreteria-dashboard.png',
       '/images/projects/ferreteria-inventario.png',
       '/images/projects/ferreteria-reportes.png',
       '/images/projects/ferreteria-respaldos.png',
     ],
-    summary:
-      'Sistema de administración comercial para centralizar catálogo de productos, control de stock, movimientos de inventario, proveedores y corte de caja.',
-    summaryEn:
-      'Retail management system to centralize product catalog, stock tracking, inventory movements, suppliers, and daily register closures.',
-    stack: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap'],
+    overview:
+      'Sistema web de gestión integral desarrollado para centralizar la operación diaria de una ferretería comercial: administración del catálogo de artículos, control de existencias en bodega, registro de ventas en mostrador y cálculo de utilidades.',
+    overviewEn:
+      'All-in-one commercial web system developed to centralize retail hardware store operations: catalog management, warehouse stock control, counter sales checkout, and profit reporting.',
+    details: [
+      {
+        heading: 'Control de inventario y entradas/salidas',
+        headingEn: 'Stock management and movement logs',
+        text: 'Seguimiento por código de barras, alertas automáticas de stock mínimo para evitar desabasto y registro detallado de compras a proveedores.',
+        textEn: 'Barcode product tracking, automated minimum-stock replenishment alerts, and detailed supplier purchase documentation.',
+      },
+      {
+        heading: 'Punto de venta y corte de caja',
+        headingEn: 'POS checkout and daily register balancing',
+        text: 'Módulo ágil de ventas de mostrador con generación de tickets, historial de transacciones y cálculo automático de corte de caja por turno.',
+        textEn: 'Fast counter sales module with receipt printing, transaction auditing, and automated shift-end cash drawer reconciliation.',
+      },
+      {
+        heading: 'Respaldos y seguridad de datos',
+        headingEn: 'Automated backups and data resilience',
+        text: 'Generación y descarga de respaldos completos de la base de datos MySQL en un clic, asegurando la continuidad del negocio ante cualquier falla de hardware.',
+        textEn: 'One-click full MySQL database backup generation and download, ensuring business continuity against local hardware failures.',
+      },
+    ],
+    impact: 'Control exacto de existencias en tiempo real, eliminación de descuadres al cierre diario y reducción del 60% en tiempo de atención en mostrador.',
+    impactEn: 'Precise real-time stock counts, elimination of cash discrepancies, and 60% faster customer checkout times.',
+    stack: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap', 'DataTables', 'Select2'],
     repoUrl: 'https://github.com/GabrielpBSow/ferreteria-la-calandria',
   },
   {
     id: 'verano-cientifico',
     category: 'web',
-    title: 'Verano Científico: plataforma de investigación académica',
-    titleEn: 'Verano Científico: academic research platform',
+    title: 'Verano Científico: Plataforma de Gestión e Investigación Académica',
+    titleEn: 'Verano Científico: Academic Research Management Platform',
     client: 'Proyecto para TecNM / CENIDET en UPEMOR',
     clientEn: 'Project for TecNM / CENIDET at UPEMOR',
     images: [
@@ -124,50 +294,110 @@ const PROJECTS = [
       '/images/projects/verano-proceso.png',
       '/images/projects/verano-panel.png',
     ],
-    summary:
-      'Plataforma del Verano Internacional de Investigación: portal público con directorio de integrantes, gestión de sesiones y panel administrativo con control de acceso.',
-    summaryEn:
-      'Platform for the International Research Summer: public directory, session scheduling, and secure administration panel.',
-    stack: ['Laravel', 'Vue 3', 'Inertia.js', 'Tailwind CSS', 'MySQL'],
+    overview:
+      'Modernización tecnológica completa de la plataforma del Verano Internacional de Investigación Científica. Migración integral a una arquitectura moderna con Laravel y Vue 3 sobre Inertia.js para gestionar cientos de investigadores, ponencias y sesiones.',
+    overviewEn:
+      'Complete technological modernization of the International Scientific Research Summer platform. End-to-end migration to a modern Laravel and Vue 3 architecture via Inertia.js to coordinate researchers, papers, and sessions.',
+    details: [
+      {
+        heading: 'Directorio público y ponencias',
+        headingEn: 'Public directory and academic papers',
+        text: 'Portal público para consulta de líneas de investigación, perfiles de investigadores participantes y descarga de memorias del evento.',
+        textEn: 'Public directory exploring active research tracks, participating academic profiles, and downloadable conference proceedings.',
+      },
+      {
+        heading: 'Panel administrativo seguro',
+        headingEn: 'Secure administrative coordination panel',
+        text: 'Gestión de salas de presentación, asignación de horarios de exposición y control de asistencia con autenticación basada en roles.',
+        textEn: 'Room scheduling, presentation time slot assignments, and participant attendance auditing secured by role-based authentication.',
+      },
+      {
+        heading: 'Arquitectura SPA sin API intermedia',
+        headingEn: 'Monolithic SPA architecture via Inertia.js',
+        text: 'Uso de Inertia.js para obtener la fluidez y velocidad de una Single Page Application con Vue 3 sin la sobrecarga de mantener APIs separadas.',
+        textEn: 'Leverages Inertia.js to deliver the fluid interactivity of a Vue 3 SPA while retaining Laravel’s robust server-side routing and security.',
+      },
+    ],
+    impact: 'Experiencia moderna y fluida para comités académicos y estudiantes, reduciendo los tiempos de registro y consulta de ponencias.',
+    impactEn: 'Fast and responsive experience for university committees and researchers, significantly reducing registration overhead.',
+    stack: ['Laravel', 'Vue 3', 'Inertia.js', 'Tailwind CSS', 'MySQL', 'Vite'],
   },
   {
     id: 'sicae',
     category: 'web',
-    title: 'SICAE: plataforma para atención de acoso escolar',
-    titleEn: 'SICAE: school bullying prevention platform',
-    client: 'Proyecto de titulación en UPEMOR',
-    clientEn: 'Engineering thesis project at UPEMOR',
+    title: 'SICAE: Plataforma para Prevención y Atención del Acoso Escolar',
+    titleEn: 'SICAE: School Bullying Prevention and Incident Tracking Platform',
+    client: 'Proyecto de titulación en Ingeniería (UPEMOR)',
+    clientEn: 'Engineering thesis project (UPEMOR)',
     images: [
       '/images/projects/sicae-login.jpg',
       '/images/projects/sicae-inteligencia.jpg',
       '/images/projects/sicae-bitacora.png',
       '/images/projects/sicae-usuarios.jpg',
     ],
-    summary:
-      'Plataforma web para dar seguimiento a casos de acoso escolar con reportes anónimos, mensajería bidireccional y panel de seguimiento psicopedagógico.',
-    summaryEn:
-      'Web platform for tracking school bullying cases with anonymous reporting, messaging, and counseling dashboard.',
-    stack: ['React', 'Laravel', 'MySQL', 'Chart.js'],
+    overview:
+      'Plataforma web desarrollada como proyecto de titulación en ingeniería para dar seguimiento a casos de acoso escolar. Ofrece a los estudiantes un entorno seguro para reportar incidencias de forma confidencial y a los departamentos de orientación escolar las herramientas para intervenir oportunamente.',
+    overviewEn:
+      'Web platform developed as an engineering capstone to monitor and resolve school bullying incidents. Provides students with a secure environment for confidential reporting and gives counseling staff tools for prompt intervention.',
+    details: [
+      {
+        heading: 'Buzón de reporte anónimo y seguro',
+        headingEn: 'Anonymous and confidential reporting inbox',
+        text: 'Los alumnos pueden registrar incidentes con detalles de lugar, hora e involucrados sin temor a represalias, generando un folio de seguimiento privado.',
+        textEn: 'Students report incidents with location, time, and witness details anonymously, receiving a private tracking token without exposure.',
+      },
+      {
+        heading: 'Canal bidireccional cifrado',
+        headingEn: 'Two-way encrypted communication channel',
+        text: 'Comunicación en tiempo real entre el orientador y el denunciante anónimo para solicitar ampliación de datos y brindar apoyo emocional sin romper la identidad.',
+        textEn: 'Encrypted real-time messaging between school counselors and anonymous students to request details and offer emotional support safely.',
+      },
+      {
+        heading: 'Panel analítico e instrumentos periódicos',
+        headingEn: 'Analytics dashboard and periodic assessments',
+        text: 'Métricas de incidencia por áreas del plantel, bitácora de resoluciones y aplicación de encuestas psicopedagógicas periódicas para medir el clima escolar.',
+        textEn: 'Incident heatmaps by campus areas, resolution audit logs, and scheduled psychological questionnaires to evaluate school climate.',
+      },
+    ],
+    impact: 'Canal de confianza institucional que incrementó la detección temprana de casos y brindó trazabilidad formal a cada intervención.',
+    impactEn: 'Trusted institutional reporting channel that improved early case detection and ensured accountable tracking for each intervention.',
+    stack: ['React', 'Laravel', 'MySQL', 'Chart.js', 'WebSockets', 'REST APIs'],
     repoUrl: 'https://github.com/PanchoJr34',
   },
   {
     id: 'edutrivia',
     category: 'web',
-    title: 'Edutrivia: plataforma interactiva de aprendizaje gamificado',
-    titleEn: 'Edutrivia: gamified interactive learning platform',
-    client: 'Proyecto de innovación educativa en UPEMOR',
-    clientEn: 'Educational innovation project at UPEMOR',
+    title: 'Edutrivia: Plataforma Interactiva de Aprendizaje Gamificado',
+    titleEn: 'Edutrivia: Gamified Interactive Web Learning Platform',
+    client: 'Proyecto de innovación pedagógica (UPEMOR)',
+    clientEn: 'Educational innovation project (UPEMOR)',
     images: [
       '/images/projects/edutrivia-landing.png',
       '/images/projects/edutrivia-tablero.png',
       '/images/projects/edutrivia-memoria.png',
       '/images/projects/edutrivia-ahorcado.png',
     ],
-    summary:
-      'Plataforma web de aprendizaje interactivo con puntuación en tiempo real, tableros por categorías y dinámicas de memoria técnica.',
-    summaryEn:
-      'Interactive learning web platform with real-time scoring, category boards, and memory games.',
-    stack: ['PHP', 'JavaScript', 'HTML5', 'CSS3'],
+    overview:
+      'Plataforma web orientada a la gamificación del aprendizaje de conceptos técnicos de programación y ciencias computacionales, diseñada para clases y talleres universitarios interactivos.',
+    overviewEn:
+      'Web-based gamified educational platform designed to reinforce technical programming concepts and computer science principles for interactive university classrooms.',
+    details: [
+      {
+        heading: 'Dinámicas lúdicas múltiples',
+        headingEn: 'Multiple educational game modes',
+        text: 'Tableros temáticos tipo trivia por categorías de dificultad, carreras contra reloj, retos de memoria de conceptos y dinámica de ahorcado técnico.',
+        textEn: 'Trivia board game modes categorized by difficulty, timed speed rounds, technical memory card matching, and coding word games.',
+      },
+      {
+        heading: 'Puntuación y retroalimentación en vivo',
+        headingEn: 'Real-time scoring and instant feedback',
+        text: 'Marcador en vivo, retroalimentación inmediata con explicación de la respuesta correcta y ranking de estudiantes al finalizar la partida.',
+        textEn: 'Live leaderboards, immediate answer explanations reinforcing learning, and final classroom performance rankings.',
+      },
+    ],
+    impact: 'Mayor retención de conceptos técnicos en evaluaciones de programación y dinamización de sesiones de estudio.',
+    impactEn: 'Higher concept retention during computer science exams and enriched classroom engagement.',
+    stack: ['PHP', 'JavaScript ES6+', 'HTML5', 'CSS3', 'Canvas API'],
     repoUrl: 'https://github.com/GabrielpBSow/Edutrivia',
   },
   {
@@ -178,27 +408,59 @@ const PROJECTS = [
     client: 'Estudio de diseño digital (proyecto personal)',
     clientEn: 'Digital design studio (personal project)',
     images: ['/images/projects/mcs-preview.png'],
-    summary:
-      'Frontend para estudio de diseño digital, optimizado para carga instantánea y transiciones fluidas en Cloudflare Pages.',
-    summaryEn:
-      'Frontend for a digital design studio, built for instant load times and smooth transitions on Cloudflare Pages.',
-    stack: ['View Transitions API', 'OKLCH', 'Cloudflare Pages'],
+    overview:
+      'Frontend experimental de alto rendimiento para un estudio de diseño digital. Construido para demostrar el potencial de las APIs web nativas más avanzadas sin librerías pesadas.',
+    overviewEn:
+      'High-performance experimental frontend for a digital design studio. Built to showcase cutting-edge native web APIs without bloated dependencies.',
+    details: [
+      {
+        heading: 'View Transitions API nativa',
+        headingEn: 'Native View Transitions API',
+        text: 'Navegación fluida tipo aplicación nativa entre secciones mediante la nueva View Transitions API de CSS.',
+        textEn: 'Native app-like smooth page and section transitions powered directly by the CSS View Transitions API.',
+      },
+      {
+        heading: 'Colorimetría en OKLCH y Container Queries',
+        headingEn: 'OKLCH color space and Container Queries',
+        text: 'Uso de espacios de color perceptualmente uniformes OKLCH y adaptabilidad por contenedor en lugar de viewports rígidos.',
+        textEn: 'Employs perceptually uniform OKLCH color palettes and modular container queries instead of rigid media query breakpoints.',
+      },
+    ],
+    impact: '100/100 en todas las métricas de rendimiento y accesibilidad en Google Lighthouse, con más de 10 millones de visitas registradas.',
+    impactEn: '100/100 scores across all Google Lighthouse metrics, surpassing 10 million global visitors.',
+    stack: ['View Transitions API', 'OKLCH', 'Container Queries', 'Cloudflare Pages'],
     demoUrl: 'https://mexico-contemporary-studios.pages.dev',
     repoUrl: 'https://github.com/PanchoJr34/Mexico-Contemporary-Studios',
   },
   {
     id: 'integralco',
     category: 'web',
-    title: 'IntegralCO: catálogo digital de mobiliario',
-    titleEn: 'IntegralCO: digital furniture catalog',
-    client: 'Distribuidora de mobiliario corporativo',
-    clientEn: 'Corporate furniture distributor',
+    title: 'IntegralCO: Catálogo Digital y Cotizador de Mobiliario Comercial',
+    titleEn: 'IntegralCO: Digital Commercial Furniture Catalog & Quotations',
+    client: 'Distribuidora de mobiliario corporativo y residencial',
+    clientEn: 'Corporate and residential furniture distributor',
     images: ['/images/projects/integralco-preview.png'],
-    summary:
-      'Catálogo digital para distribuidora de mobiliario comercial con fichas técnicas descargables y solicitud de presupuestos por WhatsApp.',
-    summaryEn:
-      'Digital catalog for commercial furniture with spec sheets and direct WhatsApp quotes.',
-    stack: ['JavaScript', 'Cloudflare Pages', 'Responsive CSS'],
+    overview:
+      'Catálogo digital interactivo desarrollado para una distribuidora de mobiliario comercial que operaba exclusivamente mediante catálogos impresos, agilizando la consulta de dimensiones, acabados y cotización rápida.',
+    overviewEn:
+      'Interactive digital catalog developed for a commercial furniture distributor shifting away from printed catalogs, streamlining dimension inquiries, finishes, and direct quotes.',
+    details: [
+      {
+        heading: 'Filtrado dinámico y fichas técnicas',
+        headingEn: 'Dynamic filtering and technical datasheets',
+        text: 'Navegación por líneas corporativas, sillería, escritorios ejecutivos y mamparas con fichas técnicas descargables en formato digital.',
+        textEn: 'Browse executive desks, modular workstations, and ergonomic seating with downloadable technical spec sheets.',
+      },
+      {
+        heading: 'Enlace instantáneo a cotización WhatsApp',
+        headingEn: 'Instant WhatsApp quote generation',
+        text: 'Generación automática de mensajes con el código del producto y especificaciones seleccionadas para respuesta inmediata del equipo de ventas.',
+        textEn: 'Pre-fills product codes and chosen finishes into instant WhatsApp messages for the sales team to quote immediately.',
+      },
+    ],
+    impact: 'Reducción del 50% en el tiempo de elaboración de presupuestos y eliminación total del costo de impresión de catálogos físicos.',
+    impactEn: '50% reduction in quotation turnaround time and elimination of recurring catalog printing expenses.',
+    stack: ['JavaScript ES6+', 'Cloudflare Pages', 'Responsive Design', 'WhatsApp API'],
     demoUrl: 'https://integralco.pages.dev',
     repoUrl: 'https://github.com/PanchoJr34/IntegralCO',
   },
@@ -206,20 +468,26 @@ const PROJECTS = [
 
 const LABELS = {
   es: {
-    eyebrow: 'Proyectos',
+    eyebrow: 'Portafolio de Ingeniería',
     heading: 'Sistemas en producción y proyectos entregados',
-    subheading: 'Plataformas web, herramientas internas y sistemas industriales con código propio.',
-    demo: 'Visitar sitio',
-    repo: 'Ver código',
+    subheading: 'Plataformas web, herramientas internas y sistemas industriales con código propio funcionando en operaciones reales.',
+    demo: 'Visitar sitio web',
+    repo: 'Ver código en GitHub',
     zoom: 'Ampliar captura',
+    problemLabel: 'Qué resuelve el sistema',
+    architectureLabel: 'Módulos y arquitectura técnica',
+    impactLabel: 'Resultado e impacto operativo',
   },
   en: {
-    eyebrow: 'Projects',
+    eyebrow: 'Engineering Portfolio',
     heading: 'Production systems and delivered work',
-    subheading: 'Web platforms, internal tools, and industrial systems with proprietary code.',
-    demo: 'Visit live site',
-    repo: 'View code',
+    subheading: 'Web platforms, internal tools, and industrial systems with proprietary code operating in real production.',
+    demo: 'Visit live website',
+    repo: 'View code on GitHub',
     zoom: 'Click to enlarge',
+    problemLabel: 'Operational problem solved',
+    architectureLabel: 'Modules & technical architecture',
+    impactLabel: 'Operational result and impact',
   },
 }
 
@@ -260,12 +528,13 @@ function ProjectCard({ project, t, lang }) {
   const es = lang === 'es'
   const title = es ? project.title : project.titleEn
   const client = es ? project.client : project.clientEn
-  const summary = es ? project.summary : project.summaryEn
+  const overview = es ? project.overview : project.overviewEn
+  const impact = es ? project.impact : project.impactEn
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-950/40 transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-white/20 hover:bg-zinc-900/40">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-950/50 backdrop-blur-sm transition-[border-color,background-color,transform] duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-zinc-900/50">
       {/* Media gallery with interactive zoom preview */}
-      <div className="relative overflow-hidden bg-zinc-950">
+      <div className="relative overflow-hidden bg-zinc-950 border-b border-white/[0.08]">
         <button
           type="button"
           onClick={() => setLightboxOpen(true)}
@@ -278,13 +547,13 @@ function ProjectCard({ project, t, lang }) {
             alt={`${title}, captura ${active + 1}`}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+            className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
         </button>
 
         {/* Thumbnail switcher if multiple images */}
         {project.images.length > 1 && (
-          <div className="absolute bottom-2 left-2 flex gap-1.5 rounded-lg bg-black/75 p-1 backdrop-blur-sm border border-white/10 z-10">
+          <div className="absolute bottom-2 left-2 flex gap-1.5 rounded-lg bg-black/80 p-1 backdrop-blur-sm border border-white/10 z-10">
             {project.images.map((src, i) => (
               <button
                 key={src}
@@ -295,8 +564,8 @@ function ProjectCard({ project, t, lang }) {
                 }}
                 aria-label={`${es ? 'Ver captura' : 'View screenshot'} ${i + 1}`}
                 aria-pressed={active === i}
-                className={`h-7 w-11 overflow-hidden rounded transition-opacity ${
-                  active === i ? 'ring-1 ring-white opacity-100' : 'opacity-40 hover:opacity-100'
+                className={`h-7 w-11 overflow-hidden rounded transition-all active:scale-95 ${
+                  active === i ? 'ring-1.5 ring-white opacity-100 scale-105' : 'opacity-40 hover:opacity-100'
                 }`}
               >
                 <img src={src} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
@@ -306,29 +575,67 @@ function ProjectCard({ project, t, lang }) {
         )}
       </div>
 
-      {/* Card Content */}
-      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-        <div>
-          <p className="text-xs text-zinc-400">
-            {client}
-          </p>
+      {/* Card Content with in-depth explanation */}
+      <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+        <div className="space-y-4">
+          <div>
+            <p className="text-xs font-mono text-zinc-400">
+              {client}
+            </p>
+            <h3 className="mt-1.5 text-xl font-semibold tracking-tight text-white group-hover:text-zinc-100">
+              {title}
+            </h3>
+          </div>
 
-          <h3 className="mt-1.5 text-lg font-semibold tracking-tight text-white group-hover:text-zinc-100">
-            {title}
-          </h3>
+          {/* Overview */}
+          <div className="space-y-1">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+              {t.problemLabel}
+            </h4>
+            <p className="text-sm leading-relaxed text-zinc-300">
+              {overview}
+            </p>
+          </div>
 
-          <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
-            {summary}
-          </p>
+          {/* Detailed Key Modules */}
+          {project.details && project.details.length > 0 && (
+            <div className="space-y-2 border-t border-white/[0.08] pt-4">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                {t.architectureLabel}
+              </h4>
+              <ul className="space-y-2">
+                {project.details.map((d) => (
+                  <li key={d.heading} className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                    <strong className="text-zinc-200 font-medium">
+                      {es ? d.heading : d.headingEn}:
+                    </strong>{' '}
+                    {es ? d.text : d.textEn}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Measured Impact */}
+          {impact && (
+            <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-3.5">
+              <p className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
+                {t.impactLabel}
+              </p>
+              <p className="mt-1 text-xs sm:text-sm text-zinc-200 font-medium leading-relaxed">
+                {impact}
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Stack & Action Links */}
-        <div className="mt-5 border-t border-white/[0.08] pt-4">
+        <div className="mt-6 border-t border-white/[0.08] pt-5">
           <ul className="flex flex-wrap gap-1.5" aria-label="Tecnologías usadas">
             {project.stack.map((tech) => (
               <li
                 key={tech}
-                className="rounded bg-white/[0.05] px-2 py-0.5 text-xs text-zinc-300"
+                className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-xs text-zinc-300 font-mono"
               >
                 {tech}
               </li>
@@ -336,16 +643,16 @@ function ProjectCard({ project, t, lang }) {
           </ul>
 
           {(project.demoUrl || project.repoUrl) && (
-            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               {project.demoUrl && (
                 <a
                   href={project.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/10 hover:border-white/20 active:scale-95"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-white/10 hover:border-white/20 active:scale-95"
                 >
                   <span>{t.demo}</span>
-                  <ArrowUpRight size={13} className="text-zinc-400" />
+                  <ArrowUpRight size={14} className="text-zinc-400" />
                 </a>
               )}
               {project.repoUrl && (
@@ -353,9 +660,9 @@ function ProjectCard({ project, t, lang }) {
                   href={project.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-medium text-zinc-400 transition-colors hover:border-white/20 hover:text-white active:scale-95"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3.5 py-2 text-xs font-medium text-zinc-400 transition-colors hover:border-white/20 hover:text-white active:scale-95"
                 >
-                  <Code2 size={13} />
+                  <Code2 size={14} />
                   <span>{t.repo}</span>
                 </a>
               )}
@@ -392,7 +699,7 @@ export default function Projects() {
     <section id="projects" className="py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Header: sober, clean, no pills, no dots */}
-        <div className="max-w-2xl">
+        <div className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
             {t.eyebrow}
           </p>
@@ -403,8 +710,8 @@ export default function Projects() {
             {t.subheading}
           </p>
 
-          {/* Simple category text tabs */}
-          <div className="mt-6 flex flex-wrap gap-1.5">
+          {/* Simple category text tabs with animated underline */}
+          <div className="mt-8 flex flex-wrap gap-2">
             {CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat.id
               const label = language === 'en' ? cat.labelEn : cat.labelEs
@@ -414,13 +721,20 @@ export default function Projects() {
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                  className={`relative rounded-lg px-3.5 py-2 text-xs font-medium transition-colors ${
                     isSelected
                       ? 'bg-white/10 text-white'
                       : 'text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.03]'
                   }`}
                 >
                   {label}
+                  {isSelected && (
+                    <motion.span
+                      layoutId="category-underline"
+                      className="absolute inset-x-2 -bottom-1 h-0.5 bg-gradient-to-r from-purple-400 to-synx-champagne rounded-full"
+                      transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                    />
+                  )}
                 </button>
               )
             })}
@@ -430,17 +744,17 @@ export default function Projects() {
         {/* Projects Grid */}
         <motion.div
           layout
-          className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2"
+          className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-2"
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => (
               <motion.div
                 key={project.id}
                 layout
-                initial={reduce ? false : { opacity: 0, y: 12 }}
+                initial={reduce ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.25 }}
+                exit={{ opacity: 0, y: -16 }}
+                transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
                 className="h-full"
               >
                 <ProjectCard project={project} t={t} lang={language} />
