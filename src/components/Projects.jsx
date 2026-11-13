@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { ExternalLink, Code2, X, ArrowUpRight, CheckCircle2, ChevronRight } from 'lucide-react'
+import { X, ArrowUpRight, Lock, Maximize2 } from 'lucide-react'
 import { useAppSettings } from '../context/AppSettings'
 
 const CATEGORIES = [
@@ -12,6 +12,42 @@ const CATEGORIES = [
 ]
 
 const PROJECTS = [
+  {
+    id: 'checklist-almacen-embarques',
+    category: 'industrial',
+    title: 'Checklist de Almacén y Embarques: Sistema de Doble Escaneo y Trazabilidad',
+    titleEn: 'Warehouse & Shipping Checklist: Dual-Scan & Pallet Traceability System',
+    client: 'Grupo AMDOSA (Almacén Central y Embarques)',
+    clientEn: 'Grupo AMDOSA (Central Warehouse & Shipping)',
+    images: ['/images/projects/almacen-embarques.png', '/images/projects/amdo-sistemas-log.png'],
+    overview:
+      'Sistema integral multiplataforma (servidor local en Python, aplicación de escritorio en Windows y app Android para tabletas) diseñado para garantizar cero errores en el despacho de tarimas hacia clientes farmacéuticos. Procesa digitalmente las hojas "Entrega a Cliente", orquesta un protocolo obligatorio de doble escaneo físico por tarima y valida la transición a la zona de EMBARQUE con folios inalterables.',
+    overviewEn:
+      'Cross-platform enterprise system (local Python server, Windows desktop app, and Android tablet app) engineered to eliminate dispatch errors for pharmaceutical client shipments. Digitally digests "Customer Delivery" manifests, enforces a physical dual-scan protocol per pallet, and verifies movement into the SHIPPING zone with tamper-evident audit folios.',
+    details: [
+      {
+        heading: 'Ingesta digital y extracción OCR de PDFs',
+        headingEn: 'Digital intake and Tesseract OCR parsing',
+        text: 'Carga automática de las hojas "Entrega a Cliente" generadas por Planeación. Cuando el formato viene en papel o escaneado físicamente, un motor OCR basado en Tesseract extrae automáticamente los folios, lotes, productos y números de tarimas asignadas.',
+        textEn: 'Automated parsing of planning manifests. For physical scans, an integrated Tesseract OCR engine extracts order IDs, batch numbers, item descriptions, and assigned pallet quantities.',
+      },
+      {
+        heading: 'Protocolo de doble escaneo y pase a EMBARQUE',
+        headingEn: 'Enforced dual-scan and SHIPPING handoff',
+        text: 'Cada tarima requiere dos lecturas independientes (1er y 2º escaneo con pistolas Bluetooth o cámara) para verificar cantidad y lote. Al completar el 2º escaneo, se exige la lectura del código de zona EMBARQUE para autorizar su salida del almacén.',
+        textEn: 'Each pallet mandates two distinct scan verifications (1st and 2nd pass via Bluetooth barcode guns or camera). Once verified, scanning the physical SHIPPING zone barcode is required to clear the pallet for vehicle loading.',
+      },
+      {
+        heading: 'Reportes foliados y bitácora inalterable',
+        headingEn: 'Audit-proof folios and locked activity log',
+        text: 'Al finalizar el formato, el sistema genera de forma autónoma el reporte oficial foliado ESC-AAAAMMDD-... en PDF y Excel con códigos QR y de barras. La base de datos SQLite con réplica en Google Cloud Firestore mantiene una bitácora protegida contra borrado o edición manual.',
+        textEn: 'Completing an order generates official ESC-AAAAMMDD-... PDF and Excel audit manifests with embedded QR and barcodes. An offline-first SQLite database mirrored to Cloud Firestore ensures an append-only, tamper-proof activity ledger.',
+      },
+    ],
+    impact: 'Cero tarimas despachadas con lote incorrecto, 100% de trazabilidad operativa desde planta hasta el andén de carga y digitalización de reportes de salida en almacén.',
+    impactEn: 'Zero misrouted batches shipped to clients, 100% end-to-end traceability from plant floor to shipping dock, and total digitization of dispatch records.',
+    stack: ['Python (Flask / Waitress)', 'SQLite (Offline-First)', 'Google Cloud Firestore', 'Tesseract OCR', 'Electron', 'Android (Capacitor)', 'ReportLab', 'ExcelJS'],
+  },
   {
     id: 'checklist-calidad',
     category: 'industrial',
@@ -47,7 +83,6 @@ const PROJECTS = [
     impact: '100% eliminación del papel en piso, 0 discrepancias en conteos de inventario y trazabilidad por caja para auditorías.',
     impactEn: '100% paperless shop floor, zero box count discrepancies, and individual unit traceability for quality audits.',
     stack: ['Electron', 'Capacitor', 'JavaScript ES6+', 'Firebase Firestore', 'SQLite', 'Bluetooth Barcode API', 'ExcelJS'],
-    repoUrl: 'https://github.com/PanchoJr34/Checklist-Calidad.git',
   },
   {
     id: 'psicometricos-amdo',
@@ -84,7 +119,6 @@ const PROJECTS = [
     impact: 'Reducción del 75% en tiempos de evaluación a candidatos y cumplimiento normativo blindado ante la STPS sin archiveros físicos.',
     impactEn: '75% reduction in candidate evaluation turnaround and bulletproof labor compliance documentation without physical paperwork.',
     stack: ['React 18', 'Vite', 'Tailwind CSS', 'Lucide React', 'QR Token Engine', 'Proctoring System'],
-    repoUrl: 'https://github.com/PanchoJr34/Sistema-Psicometricos-Grupo-AMDO.git',
   },
   {
     id: 'web-amdo',
@@ -122,7 +156,6 @@ const PROJECTS = [
     impactEn: '+140% increase in qualified inbound B2B inquiries and a digital brand ready for multinational pharmaceutical audits.',
     stack: ['React', 'Vite', 'Tailwind CSS', 'Firebase Firestore', 'Hosting Neubox', 'ISO 9001:2015'],
     demoUrl: 'https://grupoamdo.com/',
-    repoUrl: 'https://github.com/PanchoJr34/AMDO.git',
   },
   {
     id: 'cydamdo',
@@ -160,7 +193,6 @@ const PROJECTS = [
     impactEn: '24/7 commercial availability, shrinking hardware quote turnaround from days to minutes for corporate procurement teams.',
     stack: ['HTML5 Moderno', 'CSS3 / Grid', 'JavaScript ES6+', 'Hosting Neubox', 'WhatsApp Business API'],
     demoUrl: 'https://cydamdo.com/',
-    repoUrl: 'https://github.com/PanchoJr34/CYDAMDO.git',
   },
   {
     id: 'crm-amdo',
@@ -208,8 +240,8 @@ const PROJECTS = [
     category: 'ia',
     title: 'Cuadrilla IA: Orquestación Multiagente para Ingeniería Web',
     titleEn: 'Cuadrilla IA: Multi-Agent Orchestration for Web Engineering',
-    client: 'Framework open-source de desarrollo multi-asistente (PanchoJr34)',
-    clientEn: 'Open-source multi-assistant framework (PanchoJr34)',
+    client: 'Framework de desarrollo multi-asistente (SYNX LAB)',
+    clientEn: 'Multi-assistant development framework (SYNX LAB)',
     images: ['/images/projects/cuadrilla-hero.svg'],
     overview:
       'Herramienta de orquestación de agentes autónomos diseñada para potenciar flujos de desarrollo web profesional con Claude Code y Gemini / Antigravity CLI. Distribuye tareas complejas entre 15 agentes especializados y más de 100 skills de ingeniería.',
@@ -238,7 +270,6 @@ const PROJECTS = [
     impact: 'Desarrollo acelerado en entornos multiplataforma (Windows y macOS), optimización de tokens y revisión adversarial antes de cada commit.',
     impactEn: 'Accelerated development on Windows and macOS, token efficiency, and automated adversarial quality gates before every commit.',
     stack: ['Protocolo MCP', 'Multi-Agent Orchestration', 'Antigravity CLI / Gemini', 'Claude Code Plugin', 'Git Worktrees', 'Node.js'],
-    repoUrl: 'https://github.com/PanchoJr34/Cuadrilla-IA-S.git',
   },
   {
     id: 'ferreteria-calandria',
@@ -280,7 +311,6 @@ const PROJECTS = [
     impact: 'Control exacto de existencias en tiempo real, eliminación de descuadres al cierre diario y reducción del 60% en tiempo de atención en mostrador.',
     impactEn: 'Precise real-time stock counts, elimination of cash discrepancies, and 60% faster customer checkout times.',
     stack: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap', 'DataTables', 'Select2'],
-    repoUrl: 'https://github.com/GabrielpBSow/ferreteria-la-calandria',
   },
   {
     id: 'verano-cientifico',
@@ -362,7 +392,6 @@ const PROJECTS = [
     impact: 'Canal de confianza institucional que incrementó la detección temprana de casos y brindó trazabilidad formal a cada intervención.',
     impactEn: 'Trusted institutional reporting channel that improved early case detection and ensured accountable tracking for each intervention.',
     stack: ['React', 'Laravel', 'MySQL', 'Chart.js', 'WebSockets', 'REST APIs'],
-    repoUrl: 'https://github.com/PanchoJr34',
   },
   {
     id: 'edutrivia',
@@ -398,7 +427,6 @@ const PROJECTS = [
     impact: 'Mayor retención de conceptos técnicos en evaluaciones de programación y dinamización de sesiones de estudio.',
     impactEn: 'Higher concept retention during computer science exams and enriched classroom engagement.',
     stack: ['PHP', 'JavaScript ES6+', 'HTML5', 'CSS3', 'Canvas API'],
-    repoUrl: 'https://github.com/GabrielpBSow/Edutrivia',
   },
   {
     id: 'mcs',
@@ -430,7 +458,6 @@ const PROJECTS = [
     impactEn: '100/100 scores across all Google Lighthouse metrics, surpassing 10 million global visitors.',
     stack: ['View Transitions API', 'OKLCH', 'Container Queries', 'Cloudflare Pages'],
     demoUrl: 'https://mexico-contemporary-studios.pages.dev',
-    repoUrl: 'https://github.com/PanchoJr34/Mexico-Contemporary-Studios',
   },
   {
     id: 'integralco',
@@ -462,7 +489,6 @@ const PROJECTS = [
     impactEn: '50% reduction in quotation turnaround time and elimination of recurring catalog printing expenses.',
     stack: ['JavaScript ES6+', 'Cloudflare Pages', 'Responsive Design', 'WhatsApp API'],
     demoUrl: 'https://integralco.pages.dev',
-    repoUrl: 'https://github.com/PanchoJr34/IntegralCO',
   },
 ]
 
@@ -472,8 +498,8 @@ const LABELS = {
     heading: 'Sistemas en producción y proyectos entregados',
     subheading: 'Plataformas web, herramientas internas y sistemas industriales con código propio funcionando en operaciones reales.',
     demo: 'Visitar sitio web',
-    repo: 'Ver código en GitHub',
     zoom: 'Ampliar captura',
+    privateCode: 'Código propietario (Privado)',
     problemLabel: 'Qué resuelve el sistema',
     architectureLabel: 'Módulos y arquitectura técnica',
     impactLabel: 'Resultado e impacto operativo',
@@ -483,8 +509,8 @@ const LABELS = {
     heading: 'Production systems and delivered work',
     subheading: 'Web platforms, internal tools, and industrial systems with proprietary code operating in real production.',
     demo: 'Visit live website',
-    repo: 'View code on GitHub',
     zoom: 'Click to enlarge',
+    privateCode: 'Proprietary code (Private)',
     problemLabel: 'Operational problem solved',
     architectureLabel: 'Modules & technical architecture',
     impactLabel: 'Operational result and impact',
@@ -532,28 +558,39 @@ function ProjectCard({ project, t, lang }) {
   const impact = es ? project.impact : project.impactEn
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-950/50 backdrop-blur-sm transition-[border-color,background-color,transform] duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-zinc-900/50">
-      {/* Media gallery with interactive zoom preview */}
-      <div className="relative overflow-hidden bg-zinc-950 border-b border-white/[0.08]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-950/60 backdrop-blur-sm transition-[border-color,background-color,transform] duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-zinc-900/50">
+      {/* Media showcase: dedicated canvas that preserves full aspect ratio without clipping */}
+      <div className="relative overflow-hidden bg-gradient-to-b from-zinc-950 via-zinc-900/60 to-zinc-950 border-b border-white/[0.08]">
+        {/* Subtle radial ambient glow */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.03),transparent_70%)]" />
+
         <button
           type="button"
           onClick={() => setLightboxOpen(true)}
           aria-label={t.zoom}
-          className="relative block aspect-[16/10] w-full overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+          className="group/canvas relative block aspect-[16/10] w-full p-3 sm:p-4 text-center cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
         >
-          <img
-            key={project.images[active]}
-            src={project.images[active]}
-            alt={`${title}, captura ${active + 1}`}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-          />
+          <div className="relative flex h-full w-full items-center justify-center">
+            <img
+              key={project.images[active]}
+              src={project.images[active]}
+              alt={`${title}, captura ${active + 1}`}
+              loading="lazy"
+              decoding="async"
+              className="max-h-full max-w-full rounded-lg border border-white/10 object-contain shadow-2xl shadow-black/80 transition-all duration-300 group-hover/canvas:scale-[1.02] group-hover/canvas:border-white/25"
+            />
+          </div>
+
+          {/* Unobtrusive zoom badge on hover */}
+          <div className="pointer-events-none absolute top-3 right-3 flex items-center gap-1.5 rounded-md border border-white/10 bg-black/80 px-2 py-1 text-[11px] font-medium text-zinc-300 opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover/canvas:opacity-100">
+            <Maximize2 size={12} className="text-zinc-400" />
+            <span>{t.zoom}</span>
+          </div>
         </button>
 
         {/* Thumbnail switcher if multiple images */}
         {project.images.length > 1 && (
-          <div className="absolute bottom-2 left-2 flex gap-1.5 rounded-lg bg-black/80 p-1 backdrop-blur-sm border border-white/10 z-10">
+          <div className="absolute bottom-2.5 left-2.5 z-10 flex gap-1.5 rounded-lg border border-white/10 bg-black/85 p-1 backdrop-blur-md">
             {project.images.map((src, i) => (
               <button
                 key={src}
@@ -568,7 +605,7 @@ function ProjectCard({ project, t, lang }) {
                   active === i ? 'ring-1.5 ring-white opacity-100 scale-105' : 'opacity-40 hover:opacity-100'
                 }`}
               >
-                <img src={src} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+                <img src={src} alt="" loading="lazy" className="h-full w-full object-cover object-center" />
               </button>
             ))}
           </div>
@@ -642,32 +679,26 @@ function ProjectCard({ project, t, lang }) {
             ))}
           </ul>
 
-          {(project.demoUrl || project.repoUrl) && (
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              {project.demoUrl && (
-                <a
-                  href={project.demoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-white/10 hover:border-white/20 active:scale-95"
-                >
-                  <span>{t.demo}</span>
-                  <ArrowUpRight size={14} className="text-zinc-400" />
-                </a>
-              )}
-              {project.repoUrl && (
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3.5 py-2 text-xs font-medium text-zinc-400 transition-colors hover:border-white/20 hover:text-white active:scale-95"
-                >
-                  <Code2 size={14} />
-                  <span>{t.repo}</span>
-                </a>
-              )}
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-1">
+            {project.demoUrl ? (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white transition-all hover:bg-white/10 hover:border-white/25 active:scale-95"
+              >
+                <span>{t.demo}</span>
+                <ArrowUpRight size={14} className="text-zinc-400" />
+              </a>
+            ) : (
+              <div />
+            )}
+
+            <div className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400">
+              <Lock size={12} className="text-zinc-500" />
+              <span>{t.privateCode}</span>
             </div>
-          )}
+          </div>
         </div>
       </div>
 
