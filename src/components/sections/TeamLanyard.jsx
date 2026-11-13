@@ -56,86 +56,63 @@ function Dossier({ member }) {
 
   return (
     <div className="max-w-2xl">
-      <h3 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">{member.name}</h3>
-      <p className="mt-1 text-zinc-300">{member.role}</p>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">{member.name}</h3>
+        <span className="font-mono text-xs uppercase tracking-wider text-synx-champagne/80 border border-synx-champagne/20 rounded-full px-2.5 py-0.5">
+          {member.badgeId}
+        </span>
+      </div>
+      <p className="mt-1 text-sm font-medium text-purple-300">{member.role}</p>
 
-      <p className="mt-6 text-base leading-relaxed text-zinc-300 text-pretty">{member.bio}</p>
+      <p className="mt-5 text-sm sm:text-base leading-relaxed text-zinc-300 text-pretty">
+        {member.technicalHeadline}
+      </p>
 
-      {member.experience?.length > 0 ? (
-        <section className="mt-10">
-          <Label>Experiencia</Label>
-          <ol className="mt-4 space-y-6 border-l border-white/10 pl-5">
-            {member.experience.map((job) => (
-              <li key={`${job.org}-${job.period}`} className="relative">
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-[23.5px] top-2 h-1.5 w-1.5 rounded-full bg-zinc-500 ring-4 ring-obsidian"
-                />
-                <div className="flex flex-col gap-x-3 sm:flex-row sm:items-baseline sm:justify-between">
-                  <p className="text-sm font-medium text-white">
-                    {job.role} <span className="font-normal text-zinc-400">· {job.org}</span>
-                  </p>
-                  <p className="shrink-0 text-xs tabular-nums text-zinc-500">{job.period}</p>
+      {/* Especialidades y dominio técnico */}
+      {member.specialties?.length > 0 && (
+        <section className="mt-8">
+          <Label>Especialidades y Dominio Técnico</Label>
+          <div className="mt-3.5 space-y-3">
+            {member.specialties.map((spec) => (
+              <div
+                key={spec.title}
+                className="group relative rounded-xl border border-white/[0.08] bg-zinc-950/40 p-4 transition-[border-color,background-color] duration-200 hover:border-purple-500/30 hover:bg-zinc-900/40"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h5 className="text-sm font-semibold text-white">{spec.title}</h5>
+                  <span className="shrink-0 rounded-full border border-purple-500/20 bg-purple-500/10 px-2.5 py-0.5 text-[11px] font-mono font-medium text-purple-300">
+                    {spec.badge}
+                  </span>
                 </div>
-                <ul className="mt-2 space-y-1.5">
-                  {job.points.map((pt) => (
-                    <li key={pt} className="text-sm leading-relaxed text-zinc-400 text-pretty">
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
-              </li>
+                <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-zinc-400">
+                  {spec.description}
+                </p>
+              </div>
             ))}
-          </ol>
+          </div>
         </section>
-      ) : (
-        member.highlights?.length > 0 && (
-          <section className="mt-8">
-            <Label>En qué trabaja</Label>
-            <ul className="mt-3 space-y-2">
-              {member.highlights.map((item) => (
-                <li key={item} className="flex gap-3 text-sm leading-relaxed text-zinc-400">
-                  <span aria-hidden="true" className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-zinc-600" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )
       )}
 
-      {member.projects?.length > 0 && (
-        <section className="mt-10">
-          <Label>Proyectos</Label>
-          <ul className="mt-4 grid gap-5 sm:grid-cols-3">
-            {member.projects.map((pr) => (
-              <li key={pr.name}>
-                <p className="text-sm font-medium text-white">{pr.name}</p>
-                <p className="mt-1 text-sm leading-relaxed text-zinc-400">{pr.text}</p>
+      {/* Stack Tecnológico */}
+      {member.tags?.length > 0 && (
+        <section className="mt-8">
+          <Label>Stack Tecnológico & Herramientas</Label>
+          <ul className="mt-3.5 flex flex-wrap gap-2" aria-label="Tecnologías">
+            {member.tags.map((tag) => (
+              <li
+                key={tag}
+                className="rounded-full border border-white/[0.08] bg-zinc-900/50 px-3 py-1 text-xs font-mono text-zinc-300 transition-colors hover:border-synx-champagne/40 hover:text-white"
+              >
+                {tag}
               </li>
             ))}
           </ul>
         </section>
       )}
 
-      <section className="mt-10">
-        <Label>Formación</Label>
-        <p className="mt-3 text-sm leading-relaxed text-zinc-400">{member.education}</p>
-        {member.recognition && (
-          <p className="mt-1 text-sm leading-relaxed text-zinc-300">{member.recognition}</p>
-        )}
-      </section>
-
-      <ul className="mt-8 flex flex-wrap gap-2" aria-label="Áreas">
-        {member.tags.map((tag) => (
-          <li key={tag} className="rounded-full bg-white/[0.05] px-2.5 py-1 text-xs text-zinc-300">
-            {tag}
-          </li>
-        ))}
-      </ul>
-
+      {/* Enlaces profesionales */}
       {links.length > 0 && (
-        <div className="mt-8 flex flex-wrap gap-2 border-t border-white/5 pt-6">
+        <div className="mt-8 flex flex-wrap gap-2.5 border-t border-white/[0.08] pt-6">
           {links.map(({ key, label, Icon }) => (
             <a
               key={key}
@@ -145,7 +122,7 @@ function Dossier({ member }) {
               className={linkClass}
             >
               <Icon />
-              {label}
+              <span>{label}</span>
               <span className="sr-only"> (se abre en una pestaña nueva)</span>
             </a>
           ))}

@@ -1,4 +1,6 @@
-// Photos go in /public/team/<id>.jpg (e.g. '/team/francisco.jpg'); set `photo` to that path.
+// Perfiles del equipo técnico de SYNX LAB
+// Enfocados en niveles técnicos, arquitectura y capacidades clave.
+
 export const TEAM_MEMBERS = [
   {
     id: 'francisco',
@@ -7,36 +9,41 @@ export const TEAM_MEMBERS = [
     initials: 'FJ',
     badgeId: 'SNX-001',
     photo: null,
-    role: 'Especialista en IA y Transformación Digital',
-    education: 'Ingeniero en Tecnologías de la Información (UPEMOR) · Maestría en Innovación Estratégica con IA (UTEL, en curso)',
-    bio: 'Desarrollo, despliego y mantengo sistemas web en producción con Python, JavaScript y MySQL. Lo que más me gusta es construir agentes de IA que quitan trabajo repetitivo: extraer datos de un ERP, comparar proveedores o preparar contenido sin que nadie lo capture a mano. Cuando algo falla en una aplicación, un servidor o una base de datos, busco la causa raíz y dejo documentado el cambio.',
-    experience: [
+    role: 'Especialista en IA, Automatización y Arquitectura Cloud',
+    technicalHeadline:
+      'Diseño y despliegue de sistemas de software resilientes, pipelines de automatización con agentes de IA autónomos y plataformas web cloud de alta disponibilidad.',
+    specialties: [
       {
-        role: 'Especialista en IA y Transformación Digital',
-        org: 'Grupo AMDO',
-        period: 'Jun 2026 – hoy',
-        points: [
-          'Extracción automatizada de datos del ERP web hacia reportes diarios con Python, Playwright y pandas, en lugar de captura manual.',
-          'Plataformas internas en producción: evaluaciones psicométricas y panel de Recursos Humanos.',
-          'CRM de mantenimiento y producción para dar seguimiento a órdenes de trabajo entre áreas.',
-        ],
+        title: 'Agentes de IA & Protocolo MCP',
+        description:
+          'Construcción de arquitecturas multiagente autónomas con Claude Code, Gemini y Antigravity. Herramientas MCP deterministas, prompts estructurados y flujos sin fricción.',
+        badge: 'Orquestación LLM',
       },
       {
-        role: 'Consultor en licitaciones y soporte de infraestructura de TI',
-        org: 'CompuColor',
-        period: 'Ago 2026 – hoy',
-        points: [
-          'Soporte y mantenimiento de equipo para clientes del sector público y apoyo técnico en propuestas de licitación.',
-        ],
+        title: 'Automatización Industrial & Extracción de Datos',
+        description:
+          'Integración directa con ERPs empresariales, scraping headless automatizado con Python y Playwright, y pipelines de datos hacia bases relacionales y dashboards.',
+        badge: 'Pipelines & ETL',
+      },
+      {
+        title: 'Arquitectura Cloud & Full-Stack',
+        description:
+          'Despliegue de aplicaciones web con React, Vite, Node.js y Python. Infraestructura serverless en Cloudflare (Pages, Workers), contenedores Docker y bases de datos MySQL/Firebase.',
+        badge: 'Cloud & Edge',
       },
     ],
-    projects: [
-      { name: 'SICAE', text: 'Sistema web para reportar y dar seguimiento a casos de acoso escolar, con roles y autenticación.' },
-      { name: 'Agente de noticias con Gemini', text: 'Busca, filtra y prepara noticias del sector para el sitio web de la empresa.' },
-      { name: 'Búsqueda de proveedores', text: 'Scripts en Python que comparan proveedores de maquinaria de soplado e inyección para compras.' },
+    tags: [
+      'Agentes IA (MCP)',
+      'Python',
+      'JavaScript / TypeScript',
+      'React / Vite',
+      'Node.js',
+      'Cloudflare Pages / Workers',
+      'Docker',
+      'MySQL / Firestore',
+      'Automatización ERP',
+      'Playwright',
     ],
-    recognition: '1er lugar, Rally Latinoamericano de Innovación ANFEI 2024',
-    tags: ['Python', 'Agentes de IA', 'JavaScript / TypeScript', 'React', 'Laravel', 'Node.js', 'MySQL', 'Firebase', 'Docker', 'Cloudflare', 'NOM-059-SSA1'],
     links: {
       linkedin: 'https://www.linkedin.com/in/francisco-j-214254355/',
       github: 'https://github.com/PanchoJr34',
@@ -50,41 +57,39 @@ export const TEAM_MEMBERS = [
     initials: 'DE',
     badgeId: 'SNX-002',
     photo: null,
-    role: 'Supervisor de Sistemas · Front-End e Infraestructura',
-    education: 'Licenciatura en Informática Administrativa (Universidad Aztlán, en curso) · Certificación DELL Compliance',
-    bio: 'Desde 2018 trabajo entre el soporte industrial, la infraestructura y el desarrollo. Hoy conecto el software con lo que pasa en piso: programas de escaneo en planta y embarques, el CRM de mantenimiento y el front-end del nuevo ERP. También documento los procesos de sistemas para ISO 9001 y coordino al equipo que mantiene la red, el SITE y la telefonía.',
-    experience: [
+    role: 'Arquitectura Front-End, Control Operativo & Redes',
+    technicalHeadline:
+      'Especialista en conectar el software con la realidad operativa del piso de planta. Interfaces de control en tiempo real, escaneo industrial e infraestructura de comunicaciones críticas.',
+    specialties: [
       {
-        role: 'Encargado / Supervisor de Sistemas',
-        org: 'Grupo AMDO',
-        period: 'Dic 2023 – hoy',
-        points: [
-          'Programa de escaneo de tickets en planta y de cajas para embarque.',
-          'CRM de tickets de mantenimiento con escaneo de etiquetas de producción, y arquitectura front-end inicial del nuevo ERP.',
-          'PNO, manuales y formatos del área de sistemas para la certificación ISO 9001.',
-          'Administración del SITE, switches, CCTV y telefonía IP Grandstream; supervisión del personal del área.',
-        ],
+        title: 'Interfaces Operativas para Planta',
+        description:
+          'Desarrollo de front-end para ERPs y CRMs industriales, módulos de control de mantenimiento, trazabilidad de tickets y captura de datos en piso con lectores QR y códigos de barras.',
+        badge: 'Front-End Industrial',
       },
       {
-        role: 'Especialista en Sistemas de Visión',
-        org: 'ALUCAPS Mexicana',
-        period: '2022 – 2023',
-        points: ['Configuración de sistemas de visión para verificar pallets de salida y control métrico diario con máquina de coordenadas.'],
+        title: 'Infraestructura de Redes & SITE',
+        description:
+          'Administración física y lógica de centros de cómputo (SITE), switches administrables, topologías LAN/WLAN para entornos de manufactura, CCTV y telefonía IP corporativa.',
+        badge: 'Infraestructura Crítica',
       },
       {
-        role: 'Soporte técnico',
-        org: 'Bridgestone México',
-        period: '2022',
-        points: ['Soporte a equipos, escáneres e impresoras térmicas Zebra en líneas de producción; tickets en ServiceNow.'],
-      },
-      {
-        role: 'Encargado de soporte técnico',
-        org: 'Internet Móvil (IMO)',
-        period: '2020 – 2022',
-        points: ['Mantenimiento de equipos RICOH en el Ayuntamiento de Cuernavaca, personal técnico y proveedores.'],
+        title: 'Sistemas de Visión & Hardware Industrial',
+        description:
+          'Configuración de sistemas de visión para verificación automática de producto, calibración en línea, integración con impresoras térmicas industriales Zebra y terminales portátiles.',
+        badge: 'Hardware & IoT',
       },
     ],
-    tags: ['Front-End ERP / CRM', 'ISO 9001 (PNO)', 'Sistemas de visión', 'Zebra', 'Redes y CCTV', 'Telefonía IP', 'ServiceNow / Intelisis', 'PHP / .NET'],
+    tags: [
+      'Front-End ERP / CRM',
+      'Escaneo QR / Barcode',
+      'Redes & Switches L2/L3',
+      'SITE & Servidores',
+      'Sistemas de Visión',
+      'Zebra & Termoimpresión',
+      'Telefonía IP',
+      'Arquitectura de Planta',
+    ],
     links: {},
   },
   {
@@ -94,14 +99,38 @@ export const TEAM_MEMBERS = [
     initials: 'VO',
     badgeId: 'SNX-003',
     photo: null,
-    role: 'Ingeniería de Software & Arquitectura Web',
-    education: 'Ingeniero en Desarrollo de Software',
-    bio: 'Diseño y construyo el núcleo técnico de nuestras aplicaciones web y bases de datos, cuidando que las plataformas sean rápidas, seguras y fáciles de mantener a medida que la operación del cliente crece.',
-    highlights: [
-      'Desarrollo de aplicaciones web a la medida y APIs de integración',
-      'Modelado y optimización de bases de datos relacionales',
+    role: 'Ingeniería de Software & Arquitectura de APIs',
+    technicalHeadline:
+      'Desarrollo del núcleo backend de aplicaciones web distribuidas. Enfoque riguroso en rendimiento de consultas, modelado relacional, contratos de APIs robustos y alta concurrencia.',
+    specialties: [
+      {
+        title: 'Diseño de APIs REST & Microservicios',
+        description:
+          'Construcción de contratos de datos seguros, autenticación tokenizada, rate limiting, validación estricta de esquemas y endpoints preparados para alta demanda.',
+        badge: 'Backend Core',
+      },
+      {
+        title: 'Modelado y Optimización de Bases de Datos',
+        description:
+          'Arquitectura relacional en PostgreSQL y MySQL, diseño de esquemas normalizados, optimización de índices y prevención de cuellos de botella en lectura/escritura.',
+        badge: 'Database Engineering',
+      },
+      {
+        title: 'Patrones de Software & Seguridad',
+        description:
+          'Implementación de lógica de negocio desacoplada, arquitectura limpia, manejo seguro de sesiones y auditoría preventiva de vulnerabilidades web.',
+        badge: 'Clean Architecture',
+      },
     ],
-    tags: ['Desarrollo Full-Stack', 'Arquitectura de APIs', 'Bases de Datos', 'Aplicaciones Web'],
+    tags: [
+      'Desarrollo Full-Stack',
+      'Arquitectura de APIs',
+      'PostgreSQL / MySQL',
+      'Node.js',
+      'Optimización de Queries',
+      'Seguridad de APIs',
+      'Patrones de Diseño',
+    ],
     links: {
       linkedin: 'https://www.linkedin.com/in/victor-ochoa-zavala-4656a6210/',
     },
@@ -114,13 +143,38 @@ export const TEAM_MEMBERS = [
     badgeId: 'SNX-004',
     photo: null,
     role: 'Ingeniería de Sistemas & Soluciones Empresariales',
-    education: 'Ingeniero en Sistemas Computacionales',
-    bio: 'Implemento módulos críticos de software y doy soporte técnico directo a la infraestructura del proyecto, asegurando que el despliegue funcione sin interrupciones en el entorno real del cliente.',
-    highlights: [
-      'Implementación de sistemas internos y flujos de datos operativos',
-      'Soporte técnico, despliegue y continuidad operativa',
+    technicalHeadline:
+      'Implementación de soluciones de gestión empresarial a la medida, módulos de inventario y continuidad operativa con despliegues web confiables.',
+    specialties: [
+      {
+        title: 'Sistemas de Gestión & Control Administrativo',
+        description:
+          'Desarrollo de módulos operativos para administración de inventarios, catálogos transaccionales, generación de reportes analíticos y exportaciones estructuradas.',
+        badge: 'Sistemas Empresariales',
+      },
+      {
+        title: 'Despliegues Web & Disponibilidad',
+        description:
+          'Configuración de entornos de producción, gestión de respaldos automatizados, configuración de servidores web y monitoreo preventivo de servicios.',
+        badge: 'DevOps & Despliegue',
+      },
+      {
+        title: 'Control de Acceso & Gobernanza de Datos',
+        description:
+          'Implementación de esquemas de autenticación basados en roles (RBAC), trazabilidad de acciones de usuario y diseño de interfaces funcionales para administración.',
+        badge: 'Seguridad & RBAC',
+      },
     ],
-    tags: ['Sistemas Empresariales', 'Desarrollo Web', 'Infraestructura', 'Soporte & Despliegue'],
+    tags: [
+      'Sistemas Empresariales',
+      'Desarrollo Web Full-Stack',
+      'PHP / Laravel',
+      'JavaScript',
+      'Control de Inventarios',
+      'MySQL',
+      'Monitoreo & Respaldo',
+      'RBAC',
+    ],
     links: {
       linkedin:
         'https://www.linkedin.com/in/gabriel-p%C3%A9rez-b%C3%A1rcenas-472307194/',
