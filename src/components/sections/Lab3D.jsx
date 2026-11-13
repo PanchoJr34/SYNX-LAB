@@ -41,14 +41,14 @@ const COPY = {
       {
         id: 'simulators',
         num: '01',
-        title: 'Simuladores Técnicos y Entornos Virtuales',
-        subtitle: 'Unity & Roblox Studio · Física vehicular, capacitación y mundos masivos',
+        title: 'Creación de videojuegos desde 0 y simuladores técnicos',
+        subtitle: 'Unity & Roblox Studio · Mecánicas propias, físicas y mundos interactivos',
         description:
-          'Diseñamos simuladores operativos, entornos de capacitación y experiencias multijugador optimizadas para miles de sesiones concurrentes. Experiencia comprobada con más de 16 millones de visitas en Bus Simulator México 95-D (Mexico Contemporary Studios).',
+          'Desarrollamos videojuegos completos desde cero, simuladores operativos y entornos 3D multijugador pensados para alto rendimiento y escalabilidad, desde el diseño de mecánicas hasta su publicación.',
         bullets: [
-          'Física vehicular realista, rutas extensas y control de colisiones',
-          'Optimización estricta de FPS, memoria y replicación en red',
-          'Simuladores técnicos de capacitación empresarial en Unity',
+          'Programación completa de mecánicas, sistemas de juego e interfaces desde cero',
+          'Física vehicular y de colisiones, optimización de FPS, memoria y red',
+          'Simuladores técnicos de capacitación y mundos 3D en Unity y Roblox Studio',
         ],
         stack: ['Unity (C#)', 'Roblox Studio (Luau)', 'Física y red'],
         icon: 'gamepad',
@@ -121,14 +121,14 @@ const COPY = {
       {
         id: 'simulators',
         num: '01',
-        title: 'Technical Simulators & Virtual Environments',
-        subtitle: 'Unity & Roblox Studio · Vehicle physics, training, and scalable worlds',
+        title: 'Game Development from Scratch & Technical Simulators',
+        subtitle: 'Unity & Roblox Studio · Custom mechanics, physics, and interactive worlds',
         description:
-          'We build operational simulators, industrial training modules, and multiplayer worlds tuned for high concurrency. Backed by over 16 million organic visits on Bus Simulator México 95-D (Mexico Contemporary Studios).',
+          'We build complete video games from scratch, operational simulators, and multiplayer 3D worlds engineered for high performance and scalability—from core mechanics to release.',
         bullets: [
-          'Realistic vehicle dynamics, route systems, and collision tuning',
-          'Strict frame-time, memory, and network replication optimization',
-          'Interactive industrial and procedural training in Unity',
+          'End-to-end programming of game mechanics, core systems, and UI from scratch',
+          'Vehicle physics, collision tuning, FPS, memory, and netcode optimization',
+          'Technical training simulators and 3D environments in Unity & Roblox Studio',
         ],
         stack: ['Unity (C#)', 'Roblox Studio (Luau)', 'Physics & Netcode'],
         icon: 'gamepad',
