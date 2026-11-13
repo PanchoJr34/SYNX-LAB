@@ -124,6 +124,7 @@ export const TEAM_MEMBERS = [
     links: {
       linkedin:
         'https://www.linkedin.com/in/gabriel-p%C3%A9rez-b%C3%A1rcenas-472307194/',
+      github: 'https://github.com/GabrielpBSow',
     },
   },
 ];

@@ -98,6 +98,61 @@ const PROJECTS = [
     demoUrl: 'https://integralco.pages.dev',
     repoUrl: 'https://github.com/PanchoJr34/IntegralCO',
   },
+  {
+    id: 'ferreteria-calandria',
+    title: 'Ferretería La Calandria: sistema de gestión e inventarios',
+    titleEn: 'La Calandria: inventory and store management system',
+    client: 'Desarrollo freelance para ferretería comercial',
+    clientEn: 'Freelance development for retail hardware store',
+    images: [
+      '/images/projects/ferreteria-dashboard.png',
+      '/images/projects/ferreteria-inventario.png',
+      '/images/projects/ferreteria-reportes.png',
+      '/images/projects/ferreteria-respaldos.png',
+    ],
+    summary:
+      'Sistema de administración comercial desarrollado para centralizar el catálogo de productos, control de stock, movimientos de inventario, proveedores y corte de caja en operaciones diarias.',
+    summaryEn:
+      'Retail management system built to centralize product catalog, inventory tracking, stock movements, supplier management, and daily register closures.',
+    stack: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap', 'Select2'],
+    repoUrl: 'https://github.com/GabrielpBSow/ferreteria-la-calandria',
+  },
+  {
+    id: 'edutrivia',
+    title: 'Edutrivia: plataforma interactiva de aprendizaje gamificado',
+    titleEn: 'Edutrivia: gamified interactive learning platform',
+    client: 'Proyecto de innovación educativa en UPEMOR',
+    clientEn: 'Educational innovation project at UPEMOR',
+    images: [
+      '/images/projects/edutrivia-landing.png',
+      '/images/projects/edutrivia-tablero.png',
+      '/images/projects/edutrivia-memoria.png',
+      '/images/projects/edutrivia-ahorcado.png',
+    ],
+    summary:
+      'Plataforma web de aprendizaje lúdico con puntuación en tiempo real: incluye tableros de preguntas por categorías, dinámicas de memoria técnica, carreras de preguntas y retos temáticos de programación.',
+    summaryEn:
+      'Gamified web learning platform with real-time scoring: includes category question boards, technical memory matching, question races, and programming challenges.',
+    stack: ['PHP', 'JavaScript', 'HTML5', 'CSS3'],
+    repoUrl: 'https://github.com/GabrielpBSow/Edutrivia',
+  },
+  {
+    id: 'verano-cientifico',
+    title: 'Verano Científico: plataforma de investigación y gestión académica',
+    titleEn: 'Verano Científico: research and academic platform',
+    client: 'Proyecto de titulación para TecNM / CENIDET en UPEMOR',
+    clientEn: 'Thesis project for TecNM / CENIDET at UPEMOR',
+    images: [
+      '/images/projects/verano-portada.png',
+      '/images/projects/verano-proceso.png',
+      '/images/projects/verano-panel.png',
+    ],
+    summary:
+      'Modernización de la plataforma del Verano Internacional de Investigación: migración completa a Laravel, Vue 3 e Inertia.js, con portal público, directorio de integrantes, gestión de sesiones y panel administrativo seguro.',
+    summaryEn:
+      'Full modernization of the International Research Summer platform: migration to Laravel, Vue 3, and Inertia.js, featuring a public directory, session management, and a secure administration panel.',
+    stack: ['Laravel', 'Vue 3', 'Inertia.js', 'Tailwind CSS', 'MySQL', 'Vite'],
+  },
 ]
 
 const LABELS = {
