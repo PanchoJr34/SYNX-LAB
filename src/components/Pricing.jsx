@@ -1,101 +1,115 @@
 import { motion } from 'framer-motion'
-import { Check, Search, Code2, LifeBuoy } from 'lucide-react'
+import {
+  ArrowRight,
+  Award,
+  Cable,
+  Database,
+  KeyRound,
+  Layers,
+  Server,
+  ShieldCheck,
+  Users,
+} from 'lucide-react'
 import { useAppSettings } from '../context/AppSettings'
-import ShaderCard from './reactbits/ShaderCard'
-import StarBorder from './reactbits/StarBorder'
+import SpotlightCard from './reactbits/SpotlightCard'
 
-const ICONS = [Search, Code2, LifeBuoy]
+const LEFT_ICONS = [Layers, Cable, Database, ShieldCheck]
+const RIGHT_ICONS = [Server, Award, KeyRound, Users]
 
 const COPY = {
   es: {
-    heading: 'Modelos de trabajo e inversión',
-    subheading:
-      'El software a la medida no tiene un precio de catálogo, pero sí opciones claras de contratación según la etapa de tu negocio.',
-    mostPopular: 'Más solicitado',
-    cta: 'Cotizar proyecto',
-    plans: [
+    eyebrow: 'TRANSPARENCIA Y RESPALDO',
+    leftTitle: '¿De qué depende el costo?',
+    leftIntro:
+      'No inventamos precios al aire. Cotizamos según estos 4 puntos:',
+    factors: [
       {
-        code: '01',
-        name: 'Diagnóstico y auditoría',
-        tagline: 'Evaluamos tu infraestructura técnica, procesos y requerimientos normativos.',
-        features: [
-          'Diagnóstico técnico de tus sistemas actuales',
-          'Revisión de requerimientos normativos (NOM-059, ISO)',
-          'Reporte de riesgos con prioridades claras',
-          'Reunión técnica para explicar los hallazgos',
-        ],
-        highlighted: false,
+        label: 'Tamaño del flujo:',
+        text: 'Cuántas áreas, usuarios y pantallas participan.',
       },
       {
-        code: '02',
-        name: 'Desarrollo a la medida',
-        tagline: 'Construcción completa de plataformas, sistemas internos o aplicaciones.',
-        features: [
-          'Sistemas ERP, CRM o plataformas industriales',
-          'Bases de datos en la nube y tableros operativos',
-          'Atención directa con el ingeniero a cargo',
-          'Entregas funcionales cada semana',
-          'Manuales y código fuente al terminar',
-        ],
-        highlighted: true,
+        label: 'Conexiones:',
+        text: 'Si hay que enlazar tu ERP, facturación CFDI o lectores en planta.',
       },
       {
-        code: '03',
-        name: 'Soporte y continuidad',
-        tagline: 'Póliza mensual de mantenimiento correctivo y mejoras continuas.',
-        features: [
-          'Monitoreo preventivo de servidores y bases de datos',
-          'Tiempo de respuesta acordado por escrito',
-          'Corrección de incidencias y ajustes de funciones',
-          'Canal de comunicación directo por WhatsApp o llamada',
-        ],
-        highlighted: false,
+        label: 'Tus datos actuales:',
+        text: 'Si tu información ya está limpia o hay que migrarla desde Excel.',
+      },
+      {
+        label: 'Normatividad o red:',
+        text: 'Si requiere validación ISO 9001 / NOM-059 o cableado en sitio.',
+      },
+    ],
+    leftClosing:
+      'En una llamada de 20 minutos te damos alcance, fecha de entrega y precio fijo por escrito.',
+    leftCta: 'Cotizar mi proyecto ahora',
+    rightTitle: 'Por qué elegir a SYNX LAB',
+    rightSubtitle:
+      'Lo que nos hace diferentes a una agencia tradicional:',
+    differentiators: [
+      {
+        title: 'Software + Fierros:',
+        text: 'Programamos la nube y también instalamos tu red, SITE y escáneres.',
+      },
+      {
+        title: 'Hecho para México:',
+        text: 'Dominamos CFDI 4.0, auditorías NOM-059 / ISO 9001 y operación en planta.',
+      },
+      {
+        title: '100% tuyo, sin rentas:',
+        text: 'Te entregamos código fuente, accesos y manuales. Cero amarres.',
+      },
+      {
+        title: 'Trato de ingeniero a cliente:',
+        text: 'Sin vendedores intermediarios; hablas con quien escribe el código.',
       },
     ],
   },
   en: {
-    heading: 'Investment and work models',
-    subheading:
-      'Custom software does not have a flat catalog price, but we offer clear engagement models suited to your project stage.',
-    mostPopular: 'Most requested',
-    cta: 'Request a quote',
-    plans: [
+    eyebrow: 'TRANSPARENCY & TRUST',
+    leftTitle: 'What determines the cost?',
+    leftIntro:
+      "We don't make up prices out of thin air. We quote based on these 4 points:",
+    factors: [
       {
-        code: '01',
-        name: 'Audit and technical discovery',
-        tagline: 'We inspect your existing tools, workflows, and compliance needs.',
-        features: [
-          'Technical audit of your current software',
-          'Compliance check for standards like NOM-059 or ISO',
-          'Risk report with ordered priorities',
-          'Findings review meeting with your team',
-        ],
-        highlighted: false,
+        label: 'Workflow size:',
+        text: 'How many departments, users, and screens are involved.',
       },
       {
-        code: '02',
-        name: 'Full custom development',
-        tagline: 'Tailored construction of internal platforms, plant systems, or mobile apps.',
-        features: [
-          'Custom ERP, CRM, or industrial plant systems',
-          'Cloud database setup and operational dashboards',
-          'Direct contact with the lead engineer',
-          'Weekly testable milestones',
-          'Full handover documentation and source code',
-        ],
-        highlighted: true,
+        label: 'Connections:',
+        text: 'Whether we link your ERP, CFDI invoicing, or plant scanners.',
       },
       {
-        code: '03',
-        name: 'Support and maintenance',
-        tagline: 'Monthly retainer for bug fixes, performance monitoring, and updates.',
-        features: [
-          'Preventive monitoring for databases and servers',
-          'Guaranteed response times backed by agreement',
-          'Bug fixes and incremental feature updates',
-          'Direct contact line via WhatsApp or phone',
-        ],
-        highlighted: false,
+        label: 'Your current data:',
+        text: 'Whether your data is clean or needs migration from Excel.',
+      },
+      {
+        label: 'Compliance or network:',
+        text: 'Whether it requires ISO 9001 / NOM-059 validation or on-site cabling.',
+      },
+    ],
+    leftClosing:
+      'After a 20-minute call we send you the scope, delivery date, and fixed price in writing.',
+    leftCta: 'Request a project quote',
+    rightTitle: 'Why choose SYNX LAB',
+    rightSubtitle:
+      'What makes us different from a traditional agency:',
+    differentiators: [
+      {
+        title: 'Software + Hardware:',
+        text: 'We build cloud apps and also install your network, SITE, and scanners.',
+      },
+      {
+        title: 'Built for Mexico:',
+        text: 'We master CFDI 4.0, NOM-059 / ISO 9001 audits, and plant operations.',
+      },
+      {
+        title: '100% yours, no rent:',
+        text: 'We hand over source code, credentials, and manuals. Zero lock-in.',
+      },
+      {
+        title: 'Engineer-to-client:',
+        text: 'No sales middlemen; you talk directly with the people writing the code.',
       },
     ],
   },
@@ -103,144 +117,155 @@ const COPY = {
 
 export default function Pricing() {
   const { language } = useAppSettings()
-  const t = COPY[language]
+  const t = COPY[language] ?? COPY.es
+
+  const handleScrollToContact = (e) => {
+    e.preventDefault()
+    const el = document.getElementById('contact')
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      window.history.pushState(null, '', '#contact')
+    }
+  }
 
   return (
-    <section id="pricing" className="mx-auto max-w-6xl px-6 py-24 md:py-32">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.5 }}
-        transition={{ duration: 0.6 }}
-        className="mx-auto mb-16 max-w-2xl text-center"
-      >
-        <h2 className="font-display text-3xl font-bold tracking-tight text-silver sm:text-4xl">
-          {t.heading}
-        </h2>
-        <p className="mt-4 text-silver-muted">{t.subheading}</p>
-      </motion.div>
+    <section
+      id="pricing"
+      aria-labelledby="pricing-heading"
+      className="relative py-20 md:py-24"
+    >
+      <div id="transparencia" className="absolute -top-24" aria-hidden="true" />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-start">
-        {t.plans.map((plan, i) => {
-          const Icon = ICONS[i]
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.35, ease: 'easeOut' }}
+          className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-400"
+        >
+          {t.eyebrow}
+        </motion.p>
 
-          if (plan.highlighted) {
-            return (
-              <motion.div
-                key={plan.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.4, delay: i * 0.08 }}
-                className="h-full"
-              >
-                <ShaderCard
-                  width="100%"
-                  height="100%"
-                  borderRadius="1rem"
-                  color="#8b5cf6"
-                  highlightColor="#e6d5b8"
-                  backgroundColor="#0f0d1c"
-                  speed={0.4}
-                  scale={3.6}
-                  intensity={1.2}
-                  bloom={0.8}
-                  fade={0.52}
-                  className="border-champagne/60 shadow-[0_0_50px_-15px_rgba(124,58,237,0.35)] ring-1 ring-champagne/30 bg-[#0f0d1c]"
-                >
-                  <div className="absolute top-0 left-0 right-0 flex justify-center -mt-6">
-                    <span className="rounded-b-lg bg-synx-champagne px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-obsidian shadow-sm">
-                      {t.mostPopular}
-                    </span>
-                  </div>
-
-                  <div className="relative flex items-center justify-between mb-6 mt-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-champagne/40 bg-synx-purple/20 text-champagne">
-                      <Icon size={20} strokeWidth={2} />
-                    </div>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-400">
-                      {plan.code}
-                    </span>
-                  </div>
-
-                  <h3 className="relative font-display text-xl font-bold tracking-tight text-white">{plan.name}</h3>
-                  <p className="relative mt-2 text-sm text-silver-muted">{plan.tagline}</p>
-
-                  <ul className="relative mt-8 flex-1 space-y-4">
-                    {plan.features.map((f) => (
-                      <li key={f} className="flex items-start gap-3 text-sm text-silver">
-                        <Check
-                          size={16}
-                          className="mt-0.5 shrink-0 text-champagne"
-                        />
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <StarBorder
-                    as="a"
-                    href="#contact"
-                    color="#ffffff"
-                    trailColor="#d8b4fe"
-                    duration={3}
-                    radius={9999}
-                    glow={0.8}
-                    clickPulse
-                    backgroundColor="#e6d5b8"
-                    textColor="#07060e"
-                    className="relative mt-10 w-full inline-flex items-center justify-center rounded-full px-6 py-3.5 text-sm font-bold tracking-tight shadow-lg shadow-champagne/20 hover:scale-[1.02] active:scale-[0.98] transition-transform cursor-pointer"
+        <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-2 items-stretch">
+          {/* Panel Izquierdo: ¿De qué depende el costo? */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+            className="h-full"
+          >
+            <SpotlightCard className="h-full rounded-2xl p-8 bg-white/[0.03] backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+              <div className="flex h-full flex-col justify-between">
+                <div>
+                  <h2
+                    id="pricing-heading"
+                    className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white leading-snug"
                   >
-                    {t.cta}
-                  </StarBorder>
-                </ShaderCard>
-              </motion.div>
-            )
-          }
+                    {t.leftTitle}
+                  </h2>
 
-          return (
-            <motion.div
-              key={plan.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              whileHover={{ y: -4 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.4, delay: i * 0.08 }}
-              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border hairline bg-surface hover:border-champagne/30 p-8 transition-colors duration-200"
-            >
-              <div className="relative flex items-center justify-between mb-6 mt-1">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border hairline bg-surface-2 text-silver-muted">
-                  <Icon size={20} strokeWidth={2} />
+                  <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-zinc-300">
+                    {t.leftIntro}
+                  </p>
+
+                  <ul className="mt-6 space-y-2.5">
+                    {t.factors.map((f, idx) => {
+                      const Icon = LEFT_ICONS[idx] || Layers
+                      return (
+                        <li
+                          key={f.label}
+                          className="flex items-start gap-3.5 rounded-xl p-3.5 hover:bg-white/[0.04] hover:translate-x-1 transition-all duration-200"
+                        >
+                          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-indigo-500/25 bg-indigo-500/10 text-indigo-300">
+                            <Icon size={17} aria-hidden="true" />
+                          </span>
+                          <div className="text-sm sm:text-base leading-snug text-zinc-300">
+                            <strong className="font-semibold text-white">
+                              {f.label}
+                            </strong>{' '}
+                            <span>{f.text}</span>
+                          </div>
+                        </li>
+                      )
+                    })}
+                  </ul>
                 </div>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-400">
-                  {plan.code}
-                </span>
-              </div>
 
-              <h3 className="relative font-display text-xl font-bold tracking-tight text-silver">{plan.name}</h3>
-              <p className="relative mt-2 text-sm text-silver-muted">{plan.tagline}</p>
-
-              <ul className="relative mt-8 flex-1 space-y-4">
-                {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-3 text-sm text-silver-muted">
-                    <Check
-                      size={16}
-                      className="mt-0.5 shrink-0 text-synx-glow"
+                <div className="mt-6 border-t border-white/10 pt-5">
+                  <p className="text-xs sm:text-sm leading-relaxed text-zinc-300">
+                    {t.leftClosing}
+                  </p>
+                  <a
+                    href="#contact"
+                    onClick={handleScrollToContact}
+                    className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-champagne hover:text-white transition-colors group/cta"
+                  >
+                    <span>{t.leftCta}</span>
+                    <ArrowRight
+                      size={15}
+                      className="transition-transform duration-200 group-hover/cta:translate-x-1"
                     />
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
+                  </a>
+                </div>
+              </div>
+            </SpotlightCard>
+          </motion.div>
 
-              <a
-                href="#contact"
-                className="relative mt-10 inline-flex items-center justify-center rounded-full px-6 py-4 text-sm font-semibold transition-all duration-300 active:scale-[0.96] glass border hairline text-silver hover:border-champagne/40 hover:text-champagne"
-              >
-                {t.cta}
-              </a>
-            </motion.div>
-          )
-        })}
+          {/* Panel Derecho: Por qué elegir a SYNX LAB */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.35, delay: 0.06, ease: 'easeOut' }}
+            className="h-full"
+          >
+            <SpotlightCard className="h-full rounded-2xl p-8 bg-white/[0.03] backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+              <div className="flex h-full flex-col justify-between">
+                <div>
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white leading-snug">
+                    {t.rightTitle}
+                  </h3>
+
+                  <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-zinc-300">
+                    {t.rightSubtitle}
+                  </p>
+
+                  <ul className="mt-6 space-y-2.5">
+                    {t.differentiators.map((d, idx) => {
+                      const Icon = RIGHT_ICONS[idx] || Server
+                      return (
+                        <li
+                          key={d.title}
+                          className="flex items-start gap-3.5 rounded-xl p-3.5 hover:bg-white/[0.04] hover:translate-x-1 transition-all duration-200"
+                        >
+                          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-indigo-500/25 bg-indigo-500/10 text-indigo-300">
+                            <Icon size={17} aria-hidden="true" />
+                          </span>
+                          <div className="text-sm sm:text-base leading-snug text-zinc-300">
+                            <strong className="font-semibold text-white">
+                              {d.title}
+                            </strong>{' '}
+                            <span>{d.text}</span>
+                          </div>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+
+                <div className="mt-6 border-t border-white/10 pt-5">
+                  <p className="text-xs sm:text-sm leading-relaxed text-zinc-400">
+                    {language === 'en'
+                      ? 'On-site care in Morelos & central Mexico, remote nationwide.'
+                      : 'Atención presencial en Morelos y zona centro; remota en todo México.'}
+                  </p>
+                </div>
+              </div>
+            </SpotlightCard>
+          </motion.div>
+        </div>
       </div>
     </section>
   )

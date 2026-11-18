@@ -1,132 +1,156 @@
 import { useId, useRef, useState, useEffect } from 'react'
-import {
-  motion,
-  AnimatePresence,
-  useMotionValue,
-  useSpring,
-  useReducedMotion,
-} from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import {
   ArrowRight,
-  Check,
-  User,
-  Mail,
-  MessageSquare,
   CheckCircle2,
-  Clock,
-  ShieldCheck,
-  MapPin,
+  Mail,
+  MessageCircle,
+  Phone,
 } from 'lucide-react'
-import { COPY } from '../content/synx'
 import { useAppSettings } from '../context/AppSettings'
 import { Link } from '../router'
-import { PRIMARY_WHATSAPP, WHATSAPP_NUMBERS } from '../whatsapp'
-import SynxLogo from './brand/SynxLogo'
-import { cn } from '../lib/cn'
+import { PRIMARY_WHATSAPP } from '../whatsapp'
+import FloatingShape from './reactbits/FloatingShape'
 
-const BUDGETS = ['$5K a $15K', '$15K a $50K', '$50K a $150K', '$150K+']
-const TRUST_ICONS = [Clock, ShieldCheck, MapPin]
-
-function renderSplitHeading(text) {
-  const words = (text || '').trim().split(/\s+/)
-  if (words.length <= 2) {
-    return <span className="text-synx-metallic">{text}</span>
-  }
-  const splitIndex = Math.floor(words.length / 2)
-  const firstHalf = words.slice(0, splitIndex).join(' ')
-  const secondHalf = words.slice(splitIndex).join(' ')
-
-  return (
-    <>
-      <span>{firstHalf} </span>
-      <span className="text-synx-metallic">{secondHalf}</span>
-    </>
-  )
+const COPY = {
+  es: {
+    watermark: 'CONTACTO',
+    eyebrow: 'HABLEMOS DE TU PROYECTO',
+    heading: 'Solicita una cotización',
+    subheading:
+      'Platícanos qué quieres automatizar o desarrollar en tu empresa. Te respondemos el mismo día directo desde ingeniería.',
+    leftBlocks: [
+      {
+        icon: Mail,
+        title: 'Envíanos email',
+        text: 'Estaremos encantados de ayudarte con los detalles de tu proyecto.',
+        linkLabel: 'soyfrancisco.js31@gmail.com',
+        href: 'mailto:soyfrancisco.js31@gmail.com',
+      },
+      {
+        icon: Phone,
+        title: 'Llámanos',
+        text: 'Trato directo con nuestro equipo de ingeniería en Morelos.',
+        linkLabel: '777 996 4947',
+        href: 'tel:+527779964947',
+      },
+      {
+        icon: MessageCircle,
+        title: 'WhatsApp',
+        text: 'Respuesta rápida para agendar diagnóstico o resolver dudas.',
+        linkLabel: 'Enviar mensaje por WhatsApp →',
+        href: PRIMARY_WHATSAPP.href,
+        external: true,
+      },
+    ],
+    formHeader:
+      'LLENA LA SIGUIENTE FORMA DE CONTACTO Y EN BREVE TE CONTACTAREMOS',
+    nameLabel: 'Nombre Completo',
+    emailLabel: 'Email',
+    phoneLabel: 'Teléfono',
+    companyLabel: 'Nombre de Empresa',
+    needLabel: '¿Qué servicio te interesa cotizar?',
+    needOptions: [
+      'Sistema web a la medida (CRM, Planta, RRHH, Inventario)',
+      'Automatización de procesos / Agentes de IA',
+      'Sitio web corporativo o Tienda en línea (E-Commerce)',
+      'Catálogo 3D / Realidad Aumentada / Simulador',
+      'Infraestructura TI, Redes o Consultoría ISO 9001',
+      'Mantenimiento, soporte técnico y capacitación',
+    ],
+    messageLabel: 'Cuéntanos los detalles de tu proyecto',
+    submitBtn: 'ENVIAR MENSAJE',
+    sentBtn: 'MENSAJE LISTO EN WHATSAPP',
+    disclaimer:
+      'Tus datos están protegidos bajo convenio de confidencialidad.',
+    termsPrefix: 'Al enviar aceptas los',
+    termsLink: 'Términos y condiciones',
+    and: 'y el',
+    privacyLink: 'Aviso de privacidad',
+  },
+  en: {
+    watermark: 'CONTACT',
+    eyebrow: 'LET’S TALK ABOUT YOUR PROJECT',
+    heading: 'Request a quote',
+    subheading:
+      'Tell us what you want to automate or build in your company. We reply the same day directly from our engineering team.',
+    leftBlocks: [
+      {
+        icon: Mail,
+        title: 'Send us an email',
+        text: 'We will be glad to help you with all the details of your project.',
+        linkLabel: 'soyfrancisco.js31@gmail.com',
+        href: 'mailto:soyfrancisco.js31@gmail.com',
+      },
+      {
+        icon: Phone,
+        title: 'Call us',
+        text: 'Direct communication with our engineering team in Morelos.',
+        linkLabel: '777 996 4947',
+        href: 'tel:+527779964947',
+      },
+      {
+        icon: MessageCircle,
+        title: 'WhatsApp',
+        text: 'Fast response to schedule a diagnosis call or answer questions.',
+        linkLabel: 'Send message on WhatsApp →',
+        href: PRIMARY_WHATSAPP.href,
+        external: true,
+      },
+    ],
+    formHeader:
+      'FILL OUT THE CONTACT FORM BELOW AND WE WILL GET IN TOUCH SHORTLY',
+    nameLabel: 'Full Name',
+    emailLabel: 'Email',
+    phoneLabel: 'Phone',
+    companyLabel: 'Company Name',
+    needLabel: 'Which service would you like to quote?',
+    needOptions: [
+      'Custom web system (CRM, Plant Floor, HR, Inventory)',
+      'Process automation / AI Agents',
+      'Corporate website or Online Store (E-Commerce)',
+      '3D Catalog / Augmented Reality / Simulator',
+      'IT Infrastructure, Networks or ISO 9001 Consulting',
+      'Maintenance, tech support & training',
+    ],
+    messageLabel: 'Tell us the details of your project',
+    submitBtn: 'SEND MESSAGE',
+    sentBtn: 'MESSAGE OPENED IN WHATSAPP',
+    disclaimer:
+      'Your information is protected under our confidentiality policy.',
+    termsPrefix: 'By submitting you agree to our',
+    termsLink: 'Terms and conditions',
+    and: 'and',
+    privacyLink: 'Privacy notice',
+  },
 }
 
-function MagneticSubmit({ children, sent, disabled, shouldReduceMotion }) {
-  const ref = useRef(null)
-  const x = useMotionValue(0)
-  const y = useMotionValue(0)
-  const springX = useSpring(x, { stiffness: 200, damping: 18 })
-  const springY = useSpring(y, { stiffness: 200, damping: 18 })
-
-  const handleMouseMove = (e) => {
-    if (disabled || shouldReduceMotion) return
-    const rect = ref.current.getBoundingClientRect()
-    x.set(((e.clientX - rect.left) / rect.width - 0.5) * 16)
-    y.set(((e.clientY - rect.top) / rect.height - 0.5) * 10)
-  }
-
-  const reset = () => {
-    x.set(0)
-    y.set(0)
-  }
-
-  return (
-    <motion.button
-      ref={ref}
-      type="submit"
-      disabled={disabled}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={reset}
-      style={{
-        x: shouldReduceMotion ? 0 : springX,
-        y: shouldReduceMotion ? 0 : springY,
-      }}
-      animate={{ scale: sent && !shouldReduceMotion ? 1.02 : 1 }}
-      whileTap={disabled || shouldReduceMotion ? undefined : { scale: 0.96 }}
-      className={cn(
-        'group inline-flex w-full items-center justify-center gap-2 rounded-full px-8 py-4 text-sm font-semibold transition-[opacity,transform,box-shadow] duration-200',
-        disabled
-          ? 'cursor-not-allowed border hairline bg-surface/60 text-silver-muted opacity-60'
-          : sent
-            ? 'bg-emerald-500 text-obsidian shadow-lg shadow-emerald-500/20'
-            : 'bg-synx-champagne text-obsidian shadow-lg shadow-champagne/15 hover:opacity-95'
-      )}
-    >
-      {children}
-    </motion.button>
-  )
-}
-
-function Field({ id, label, icon: Icon, ...props }) {
-  return (
-    <div className="relative">
-      <label htmlFor={id} className="sr-only">
-        {label}
-      </label>
-      <Icon
-        size={16}
-        aria-hidden="true"
-        className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-silver-muted"
-      />
-      <input
-        id={id}
-        aria-label={label}
-        {...props}
-        className="w-full rounded-xl border hairline bg-surface/80 py-3 pl-11 pr-4 text-sm text-silver outline-none transition-colors duration-200 placeholder:text-silver-muted/70 focus:border-champagne/60"
-      />
-    </div>
-  )
-}
-
-export function CallToAction() {
+export function CallToAction({ defaultNeedIndex = 0 }) {
   const { language } = useAppSettings()
-  const t = (COPY[language] || COPY.es).cta
-  const types = t.projectTypes || []
-  const shouldReduceMotion = useReducedMotion()
+  const t = COPY[language] ?? COPY.es
   const formId = useId()
 
-  const [form, setForm] = useState({ name: '', email: '', message: '', company: '' })
-  const [budget, setBudget] = useState(1)
-  const [selectedTypes, setSelectedTypes] = useState([])
-  const [agreed, setAgreed] = useState(false)
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    companyName: '',
+    need: t.needOptions[defaultNeedIndex] || t.needOptions[0],
+    message: '',
+    honeypot: '',
+  })
   const [sent, setSent] = useState(false)
   const sentTimerRef = useRef(null)
 
   useEffect(() => {
+    const onSelectService = (e) => {
+      if (e.detail && typeof e.detail === 'string') {
+        setForm((prev) => ({ ...prev, need: e.detail }))
+      }
+    }
+    window.addEventListener('synx:select-service', onSelectService)
     return () => {
+      window.removeEventListener('synx:select-service', onSelectService)
       if (sentTimerRef.current) clearTimeout(sentTimerRef.current)
     }
   }, [])
@@ -134,29 +158,26 @@ export function CallToAction() {
   const handleChange = (field) => (e) =>
     setForm((f) => ({ ...f, [field]: e.target.value }))
 
-  const toggleType = (type) =>
-    setSelectedTypes((prev) =>
-      prev.includes(type) ? prev.filter((x) => x !== type) : [...prev, type]
-    )
-
-  const sanitize = (value) => value.replace(/[<>]/g, '').trim()
+  const sanitize = (value) => (value || '').replace(/[<>]/g, '').trim()
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (!agreed) return
-    if (form.company) return
+    if (form.honeypot) return
 
-    const message = [
-      `${t.subject}: ${sanitize(form.name) || t.newContact}`,
-      `${t.email}: ${sanitize(form.email)}`,
-      `${t.budgetLabel}: ${BUDGETS[budget]}`,
-      `${t.typeLabel}: ${selectedTypes.join(', ') || 'Sin especificar'}`,
+    const lines = [
+      `Hola SYNX LAB, solicito cotización y diagnóstico:`,
+      `• Nombre: ${sanitize(form.name)}`,
+      `• Empresa: ${sanitize(form.companyName) || 'Por definir'}`,
+      `• Correo: ${sanitize(form.email)}`,
+      `• Teléfono / WhatsApp: ${sanitize(form.phone)}`,
+      `• Servicio de interés: ${sanitize(form.need)}`,
       '',
+      `Detalles del proyecto:`,
       sanitize(form.message),
     ].join('\n')
 
     window.open(
-      `${PRIMARY_WHATSAPP.href}?text=${encodeURIComponent(message)}`,
+      `${PRIMARY_WHATSAPP.href}?text=${encodeURIComponent(lines)}`,
       '_blank',
       'noopener,noreferrer'
     )
@@ -169,294 +190,298 @@ export function CallToAction() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="mx-auto max-w-6xl px-6 py-24 md:py-32"
+      className="relative overflow-hidden py-20 md:py-28"
     >
-      <motion.div
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
-      >
-        <div className="rounded-[2rem] border border-white/10 transition-colors duration-300 hover:border-white/20">
-          <div className="relative overflow-hidden rounded-[2rem]">
-            {/* Ambient Violet Glow Background */}
-            <div
+      <div id="contacto" className="absolute -top-24" aria-hidden="true" />
+
+      <FloatingShape
+        src="/images/shapes/shape-2.webp"
+        variant="star"
+        className="left-4 top-20"
+        delay="-1s"
+      />
+      <FloatingShape
+        src="/images/shapes/shape-3.webp"
+        variant="hex"
+        className="right-5 bottom-16"
+        delay="-4s"
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+        {/* Encabezado Centrado con Marca de Agua CONTACTO */}
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="overflow-hidden">
+            <p
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(168,85,247,0.12),transparent_70%)]"
-            />
+              className="text-[clamp(2.5rem,6vw,4.75rem)] font-black uppercase tracking-tight text-white/[0.03] select-none pointer-events-none leading-none"
+            >
+              {t.watermark}
+            </p>
+          </div>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-400">
+            {t.eyebrow}
+          </p>
+          <h2
+            id="contact-heading"
+            className="mt-2 font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]"
+          >
+            {t.heading}
+          </h2>
+          <p className="mt-4 text-base sm:text-lg leading-relaxed text-zinc-400">
+            {t.subheading}
+          </p>
+        </div>
 
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr]">
-              {/* Left Column */}
-              <div className="flex flex-col justify-between border-b hairline p-7 sm:p-12 lg:border-b-0 lg:border-r">
-                <div>
-                  <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-                    <SynxLogo size={32} />
-                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
-                      {t.eyebrow}
+        {/* Layout dividido 4 cols izquierda + 8 cols tarjeta luminosa derecha (Estilo sourcecode.mx 01:16 / 01:38) */}
+        <div className="mt-14 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Columna Izquierda (4 cols): 3 bloques limpios con icono lineal índigo */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+            className="space-y-6 lg:col-span-4"
+          >
+            {t.leftBlocks.map((block) => {
+              const Icon = block.icon
+              return (
+                <div
+                  key={block.title}
+                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl transition-colors hover:border-indigo-500/40"
+                >
+                  <div className="flex items-start gap-4">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-indigo-500/30 bg-indigo-500/15 text-indigo-400">
+                      <Icon size={22} aria-hidden="true" />
                     </span>
-                  </div>
-
-                  <h2
-                    id="contact-heading"
-                    className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-silver [text-wrap:balance]"
-                  >
-                    {renderSplitHeading(t.heading)}
-                  </h2>
-
-                  <p className="mt-3 font-display text-base sm:text-lg font-medium text-champagne [text-wrap:balance]">
-                    {t.subheading}
-                  </p>
-
-                  <p className="mt-4 text-sm sm:text-base leading-relaxed text-silver-muted max-w-2xl [text-wrap:pretty]">
-                    {t.description}
-                  </p>
-
-                  <ul className="mt-9 space-y-4">
-                    {t.trust.map((itemText, idx) => {
-                      const Icon = TRUST_ICONS[idx] || ShieldCheck
-                      return (
-                        <li key={itemText} className="flex items-center gap-3.5">
-                          <span
-                            aria-hidden="true"
-                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border hairline bg-surface/80"
-                          >
-                            <Icon size={17} className="text-champagne" />
-                          </span>
-                          <span className="text-sm font-medium text-silver">
-                            {itemText}
-                          </span>
-                        </li>
-                      )
-                    })}
-                  </ul>
-                </div>
-
-                <div className="mt-10 border-t hairline pt-7">
-                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
-                    {t.directLabel}
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap gap-4">
-                    {WHATSAPP_NUMBERS.map((num) => (
+                    <div>
+                      <h3 className="font-display text-lg font-bold text-white">
+                        {block.title}
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">
+                        {block.text}
+                      </p>
                       <a
-                        key={num.href}
-                        href={num.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border hairline bg-surface/70 px-4 py-2 text-xs sm:text-sm font-medium text-zinc-200 transition-colors duration-200 hover:border-champagne/50 hover:text-white"
+                        href={block.href}
+                        target={block.external ? '_blank' : undefined}
+                        rel={block.external ? 'noopener noreferrer' : undefined}
+                        className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors break-all"
                       >
-                        {num.label}
+                        <span>{block.linkLabel}</span>
                       </a>
-                    ))}
+                    </div>
                   </div>
                 </div>
-              </div>
+              )
+            })}
+          </motion.div>
 
-              {/* Right Column: Form */}
-              <div className="p-7 sm:p-12">
-                <form onSubmit={handleSubmit} className="grid gap-5">
-                  {/* Honeypot */}
-                  <input
-                    type="text"
-                    name="company"
-                    value={form.company}
-                    onChange={handleChange('company')}
-                    tabIndex={-1}
-                    autoComplete="off"
-                    aria-hidden="true"
-                    className="absolute left-[-9999px] h-0 w-0 opacity-0 pointer-events-none"
-                  />
+          {/* Columna Derecha (8 cols): Tarjeta luminosa de alto contraste (#eaecff) */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.35, delay: 0.06, ease: 'easeOut' }}
+            className="lg:col-span-8"
+          >
+            <div className="rounded-2xl bg-[#eaecff] p-6 sm:p-8 md:p-10 text-zinc-900 shadow-[0_25px_70px_rgba(0,0,0,0.6)] border border-indigo-200/80">
+              <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.08em] text-[#3b399c]">
+                {t.formHeader}
+              </p>
 
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <Field
+              <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+                <input
+                  type="text"
+                  name="website_url"
+                  value={form.honeypot}
+                  onChange={handleChange('honeypot')}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="absolute left-[-9999px] h-0 w-0 opacity-0 pointer-events-none"
+                />
+
+                {/* Grid 2x2 de inputs blancos limpios */}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor={`${formId}-name`}
+                      className="mb-1.5 block text-xs font-semibold text-zinc-700"
+                    >
+                      {t.nameLabel} *
+                    </label>
+                    <input
                       id={`${formId}-name`}
-                      label={t.name}
-                      icon={User}
                       required
                       type="text"
                       name="name"
                       autoComplete="name"
-                      placeholder={t.name}
+                      placeholder="Ej. Roberto Méndez"
                       value={form.name}
                       onChange={handleChange('name')}
+                      className="w-full rounded-lg border border-indigo-200 bg-white px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition-all focus:border-[#5856d6] focus:ring-2 focus:ring-[#5856d6]/20"
                     />
-                    <Field
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor={`${formId}-email`}
+                      className="mb-1.5 block text-xs font-semibold text-zinc-700"
+                    >
+                      {t.emailLabel} *
+                    </label>
+                    <input
                       id={`${formId}-email`}
-                      label={t.email}
-                      icon={Mail}
                       required
                       type="email"
                       name="email"
                       autoComplete="email"
-                      placeholder={t.email}
+                      placeholder="correo@tuempresa.com"
                       value={form.email}
                       onChange={handleChange('email')}
+                      className="w-full rounded-lg border border-indigo-200 bg-white px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition-all focus:border-[#5856d6] focus:ring-2 focus:ring-[#5856d6]/20"
                     />
                   </div>
 
-                  {/* Budget Picker */}
-                  <fieldset className="border-0 p-0 m-0">
-                    <legend className="mb-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
-                      {t.budgetLabel}
-                    </legend>
-                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                      {BUDGETS.map((label, i) => {
-                        const isSelected = i === budget
-                        return (
-                          <button
-                            key={label}
-                            type="button"
-                            aria-pressed={isSelected}
-                            onClick={() => setBudget(i)}
-                            className={cn(
-                              'rounded-full border px-3 py-2.5 text-center text-xs font-medium tabular-nums transition-colors duration-200 active:scale-[0.96]',
-                              isSelected
-                                ? 'border-champagne/60 bg-champagne/10 text-champagne'
-                                : 'hairline bg-surface/80 text-silver-muted hover:text-silver'
-                            )}
-                          >
-                            {label}
-                          </button>
-                        )
-                      })}
-                    </div>
-                  </fieldset>
-
-                  {/* Project Types Picker */}
-                  <fieldset className="border-0 p-0 m-0">
-                    <legend className="mb-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
-                      {t.typeLabel}
-                    </legend>
-                    <div className="flex flex-wrap gap-2">
-                      {types.map((type) => {
-                        const selected = selectedTypes.includes(type)
-                        return (
-                          <button
-                            key={type}
-                            type="button"
-                            aria-pressed={selected}
-                            onClick={() => toggleType(type)}
-                            className={cn(
-                              'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium text-left transition-colors duration-200 active:scale-[0.96]',
-                              selected
-                                ? 'border-champagne/60 bg-champagne/10 text-champagne'
-                                : 'hairline bg-surface/80 text-silver-muted hover:text-silver'
-                            )}
-                          >
-                            {selected && (
-                              <Check
-                                size={12}
-                                aria-hidden="true"
-                                className="shrink-0 text-champagne"
-                              />
-                            )}
-                            <span>{type}</span>
-                          </button>
-                        )
-                      })}
-                    </div>
-                  </fieldset>
-
-                  {/* Message Textarea */}
-                  <div className="relative">
-                    <label htmlFor={`${formId}-message`} className="sr-only">
-                      {t.message}
-                    </label>
-                    <MessageSquare
-                      size={16}
-                      aria-hidden="true"
-                      className="pointer-events-none absolute left-4 top-4 text-silver-muted"
-                    />
-                    <textarea
-                      id={`${formId}-message`}
-                      aria-label={t.message}
-                      name="message"
-                      required
-                      rows={4}
-                      placeholder={t.message}
-                      value={form.message}
-                      onChange={handleChange('message')}
-                      className="w-full resize-none rounded-xl border hairline bg-surface/80 py-3 pl-11 pr-4 text-sm text-silver outline-none transition-colors duration-200 placeholder:text-silver-muted/70 focus:border-champagne/60"
-                    />
-                  </div>
-
-                  {/* Terms Checkbox */}
-                  <label
-                    htmlFor={`${formId}-terms`}
-                    className="flex items-start gap-3 text-xs text-silver-muted cursor-pointer select-none"
-                  >
-                    <input
-                      id={`${formId}-terms`}
-                      required
-                      type="checkbox"
-                      checked={agreed}
-                      onChange={(e) => setAgreed(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 shrink-0 rounded border hairline bg-surface/80 accent-champagne"
-                    />
-                    <span className="leading-relaxed">
-                      {t.terms}{' '}
-                      <Link
-                        to="/terminos"
-                        className="text-champagne underline underline-offset-2 hover:text-white"
-                      >
-                        {t.termsLink}
-                      </Link>{' '}
-                      {t.and}{' '}
-                      <Link
-                        to="/privacidad"
-                        className="text-champagne underline underline-offset-2 hover:text-white"
-                      >
-                        {t.privacyLink}
-                      </Link>
-                      .
-                    </span>
-                  </label>
-
-                  {/* Submit Button */}
                   <div>
-                    <MagneticSubmit
-                      sent={sent}
-                      disabled={!agreed}
-                      shouldReduceMotion={shouldReduceMotion}
+                    <label
+                      htmlFor={`${formId}-phone`}
+                      className="mb-1.5 block text-xs font-semibold text-zinc-700"
                     >
-                      <AnimatePresence mode="wait" initial={false}>
-                        {sent ? (
-                          <motion.span
-                            key="sent"
-                            initial={shouldReduceMotion ? false : { opacity: 0, y: 4 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4 }}
-                            transition={{ duration: 0.2 }}
-                            className="inline-flex items-center gap-2"
-                          >
-                            <CheckCircle2 size={16} aria-hidden="true" />
-                            <span>{t.sent}</span>
-                          </motion.span>
-                        ) : (
-                          <motion.span
-                            key="idle"
-                            initial={shouldReduceMotion ? false : { opacity: 0, y: 4 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4 }}
-                            transition={{ duration: 0.2 }}
-                            className="inline-flex items-center gap-2"
-                          >
-                            <span>{t.send}</span>
-                            <ArrowRight
-                              size={16}
-                              aria-hidden="true"
-                              className="transition-transform duration-200 group-hover:translate-x-1"
-                            />
-                          </motion.span>
-                        )}
-                      </AnimatePresence>
-                    </MagneticSubmit>
+                      {t.phoneLabel} *
+                    </label>
+                    <input
+                      id={`${formId}-phone`}
+                      required
+                      type="tel"
+                      name="phone"
+                      autoComplete="tel"
+                      placeholder="777 000 0000"
+                      value={form.phone}
+                      onChange={handleChange('phone')}
+                      className="w-full rounded-lg border border-indigo-200 bg-white px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition-all focus:border-[#5856d6] focus:ring-2 focus:ring-[#5856d6]/20"
+                    />
                   </div>
-                </form>
-              </div>
+
+                  <div>
+                    <label
+                      htmlFor={`${formId}-company`}
+                      className="mb-1.5 block text-xs font-semibold text-zinc-700"
+                    >
+                      {t.companyLabel}
+                    </label>
+                    <input
+                      id={`${formId}-company`}
+                      type="text"
+                      name="companyName"
+                      autoComplete="organization"
+                      placeholder="Nombre de tu empresa"
+                      value={form.companyName}
+                      onChange={handleChange('companyName')}
+                      className="w-full rounded-lg border border-indigo-200 bg-white px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition-all focus:border-[#5856d6] focus:ring-2 focus:ring-[#5856d6]/20"
+                    />
+                  </div>
+                </div>
+
+                {/* Selector de servicio */}
+                <div>
+                  <label
+                    htmlFor={`${formId}-need`}
+                    className="mb-1.5 block text-xs font-semibold text-zinc-700"
+                  >
+                    {t.needLabel}
+                  </label>
+                  <select
+                    id={`${formId}-need`}
+                    name="need"
+                    value={form.need}
+                    onChange={handleChange('need')}
+                    className="w-full rounded-lg border border-indigo-200 bg-white px-4 py-3 text-sm text-zinc-900 outline-none transition-all focus:border-[#5856d6] focus:ring-2 focus:ring-[#5856d6]/20"
+                  >
+                    {t.needOptions.map((opt) => (
+                      <option key={opt} value={opt} className="bg-white text-zinc-900">
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Área de mensaje */}
+                <div>
+                  <label
+                    htmlFor={`${formId}-message`}
+                    className="mb-1.5 block text-xs font-semibold text-zinc-700"
+                  >
+                    {t.messageLabel} *
+                  </label>
+                  <textarea
+                    id={`${formId}-message`}
+                    name="message"
+                    required
+                    rows={3}
+                    placeholder="Describe brevemente qué proceso quieres digitalizar, tienda o sistema que necesitas..."
+                    value={form.message}
+                    onChange={handleChange('message')}
+                    className="w-full resize-none rounded-lg border border-indigo-200 bg-white p-4 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition-all focus:border-[#5856d6] focus:ring-2 focus:ring-[#5856d6]/20"
+                  />
+                </div>
+
+                {/* Botón ancho azul-índigo vibrante */}
+                <button
+                  type="submit"
+                  className="w-full rounded-lg bg-[#5856d6] hover:bg-[#4745c4] py-3.5 px-6 text-sm font-semibold uppercase tracking-wider text-white shadow-lg shadow-[#5856d6]/30 transition-all cursor-pointer flex items-center justify-center gap-2"
+                >
+                  <AnimatePresence mode="wait" initial={false}>
+                    {sent ? (
+                      <motion.span
+                        key="sent"
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        className="inline-flex items-center gap-2"
+                      >
+                        <CheckCircle2 size={17} />
+                        <span>{t.sentBtn}</span>
+                      </motion.span>
+                    ) : (
+                      <motion.span
+                        key="idle"
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        className="inline-flex items-center gap-2"
+                      >
+                        <span>{t.submitBtn}</span>
+                        <ArrowRight size={16} />
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </button>
+
+                <div className="pt-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-[11px] text-zinc-600">
+                  <span>{t.disclaimer}</span>
+                  <span>
+                    {t.termsPrefix}{' '}
+                    <Link
+                      to="/terminos"
+                      className="font-semibold text-[#5856d6] underline underline-offset-2"
+                    >
+                      {t.termsLink}
+                    </Link>{' '}
+                    {t.and}{' '}
+                    <Link
+                      to="/privacidad"
+                      className="font-semibold text-[#5856d6] underline underline-offset-2"
+                    >
+                      {t.privacyLink}
+                    </Link>
+                    .
+                  </span>
+                </div>
+              </form>
             </div>
-          </div>
+          </motion.div>
         </div>
-      </motion.div>
+      </div>
     </section>
   )
 }

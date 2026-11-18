@@ -4,15 +4,71 @@ import SynxLogo from './brand/SynxLogo'
 import VisitCounter from './VisitCounter'
 import { COPY, CONTACT_EMAIL } from '../content/synx'
 import { useAppSettings } from '../context/AppSettings'
-import { Link, navigateToHash } from '../router'
+import { Link, navigate, navigateToHash } from '../router'
 import { WHATSAPP_NUMBERS } from '../whatsapp'
 
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950'
 
+const FOOTER_COLUMNS = {
+  es: [
+    {
+      title: 'Servicios',
+      links: [
+        { label: 'Software a la Medida y Planta', to: '/servicios/software-a-la-medida' },
+        { label: 'Automatización e IA Aplicada', to: '/servicios/automatizacion-ia' },
+        { label: 'Desarrollo Web y Tiendas en Línea', to: '/servicios/desarrollo-web-ecommerce' },
+        { label: 'Catálogos 3D y Realidad Aumentada', to: '/servicios/catalogos-3d-ar' },
+        { label: 'Infraestructura TI e ISO 9001', to: '/servicios/infraestructura-iso-9001' },
+        { label: 'Mantenimiento y Soporte Técnico', to: '/servicios/mantenimiento-soporte' },
+      ],
+    },
+    {
+      title: 'Estudio',
+      links: [
+        { label: 'Portafolio de Proyectos', href: '#projects' },
+        { label: 'Equipo de Ingeniería', href: '#equipo' },
+        { label: 'Por qué elegir SYNX LAB', href: '#respaldo' },
+        { label: 'Mentorías 1 a 1', to: '/mentorias' },
+      ],
+    },
+    {
+      title: 'Contacto',
+      links: [{ label: 'Cotizar proyecto', href: '#contact' }],
+    },
+  ],
+  en: [
+    {
+      title: 'Services',
+      links: [
+        { label: 'Custom Software & Plant Floor', to: '/servicios/software-a-la-medida' },
+        { label: 'Process Automation & AI', to: '/servicios/automatizacion-ia' },
+        { label: 'Web Development & E-Commerce', to: '/servicios/desarrollo-web-ecommerce' },
+        { label: '3D Catalogs & Augmented Reality', to: '/servicios/catalogos-3d-ar' },
+        { label: 'IT Infrastructure & ISO 9001', to: '/servicios/infraestructura-iso-9001' },
+        { label: 'Maintenance & Tech Support', to: '/servicios/mantenimiento-soporte' },
+      ],
+    },
+    {
+      title: 'Studio',
+      links: [
+        { label: 'Project Portfolio', href: '#projects' },
+        { label: 'Engineering Team', href: '#equipo' },
+        { label: 'Why Choose SYNX LAB', href: '#respaldo' },
+        { label: '1-on-1 Mentoring', to: '/mentorias' },
+      ],
+    },
+    {
+      title: 'Contact',
+      links: [{ label: 'Quote project', href: '#contact' }],
+    },
+  ],
+}
+
 export default function Footer() {
   const { language } = useAppSettings()
   const t = COPY[language] ?? COPY.es
+  const columns = FOOTER_COLUMNS[language] ?? FOOTER_COLUMNS.es
   const currentYear = new Date().getFullYear()
   const [copied, setCopied] = useState(false)
   const timeoutRef = useRef(null)
@@ -31,10 +87,10 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative overflow-hidden bg-zinc-950 text-zinc-400">
+    <footer className="relative z-10 overflow-hidden border-t border-white/10 bg-[#05050b]/90 backdrop-blur-xl text-zinc-400">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Conversion strip */}
-        <div className="flex flex-col gap-8 border-y border-white/10 py-12 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-8 border-b border-white/10 py-12 md:flex-row md:items-center md:justify-between">
           <h2 className="max-w-xl text-balance text-2xl font-semibold tracking-tight text-white md:text-3xl">
             {t.footer.ctaQuestion}
           </h2>
@@ -66,10 +122,13 @@ export default function Footer() {
 
         {/* Middle */}
         <div className="grid grid-cols-1 gap-12 py-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-4">
             <a
-              href="#top"
-              onClick={navigateToHash('#top')}
+              href="/"
+              onClick={(e) => {
+                e.preventDefault()
+                navigate('/')
+              }}
               aria-label="SYNX LAB"
               className={`inline-flex items-center rounded-md ${FOCUS_RING}`}
             >
@@ -98,8 +157,8 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
-            {t.footer.columns.map((column) => (
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:col-span-8">
+            {columns.map((column) => (
               <div key={column.title}>
                 <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
                   {column.title}
@@ -107,13 +166,22 @@ export default function Footer() {
                 <ul className="mt-4 space-y-2.5">
                   {column.links.map((link) => (
                     <li key={`${column.title}-${link.label}`}>
-                      <a
-                        href={link.href}
-                        onClick={navigateToHash(link.href)}
-                        className={`inline-block rounded-sm py-0.5 text-sm text-zinc-400 transition-colors duration-200 hover:text-white ${FOCUS_RING}`}
-                      >
-                        {link.label}
-                      </a>
+                      {link.to ? (
+                        <Link
+                          to={link.to}
+                          className={`inline-block rounded-sm py-0.5 text-sm text-zinc-400 transition-colors duration-200 hover:text-white ${FOCUS_RING}`}
+                        >
+                          {link.label}
+                        </Link>
+                      ) : (
+                        <a
+                          href={link.href}
+                          onClick={navigateToHash(link.href)}
+                          className={`inline-block rounded-sm py-0.5 text-sm text-zinc-400 transition-colors duration-200 hover:text-white ${FOCUS_RING}`}
+                        >
+                          {link.label}
+                        </a>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -144,7 +212,7 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Monumental wordmark: ~8 chars * ~0.7em at 15vw is ~84vw, fits at 360px. */}
+      {/* Monumental wordmark */}
       <div aria-hidden="true" className="h-[11vw] overflow-hidden">
         <p className="select-none whitespace-nowrap bg-gradient-to-b from-white/[0.07] to-transparent bg-clip-text text-center text-[15vw] font-black leading-none tracking-tighter text-transparent">
           SYNX LAB

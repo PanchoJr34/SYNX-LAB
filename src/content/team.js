@@ -1,5 +1,4 @@
 // Perfiles del equipo técnico de SYNX LAB
-// Enfocados en niveles técnicos, arquitectura y capacidades clave.
 
 export const TEAM_MEMBERS = [
   {
@@ -8,41 +7,22 @@ export const TEAM_MEMBERS = [
     shortName: 'Francisco',
     initials: 'FJ',
     badgeId: 'SNX-001',
-    photo: null,
+    avatarUrl: '/images/team/francisco.webp',
+    photo: '/images/team/francisco.webp',
     role: 'Especialista en IA, Automatización y Arquitectura Cloud',
     technicalHeadline:
-      'Diseño y despliegue de sistemas de software resilientes, pipelines de automatización con agentes de IA autónomos y plataformas web cloud de alta disponibilidad.',
-    specialties: [
-      {
-        title: 'Agentes de IA & Protocolo MCP',
-        description:
-          'Construcción de arquitecturas multiagente autónomas con Claude Code, Gemini y Antigravity. Herramientas MCP deterministas, prompts estructurados y flujos sin fricción.',
-        badge: 'Orquestación LLM',
-      },
-      {
-        title: 'Automatización Industrial & Extracción de Datos',
-        description:
-          'Integración directa con ERPs empresariales, scraping headless automatizado con Python y Playwright, y pipelines de datos hacia bases relacionales y dashboards.',
-        badge: 'Pipelines & ETL',
-      },
-      {
-        title: 'Arquitectura Cloud & Full-Stack',
-        description:
-          'Despliegue de aplicaciones web con React, Vite, Node.js y Python. Infraestructura serverless en Cloudflare (Pages, Workers), contenedores Docker y bases de datos MySQL/Firebase.',
-        badge: 'Cloud & Edge',
-      },
+      'Me dedico a quitar el papel y el trabajo manual de las empresas. Coordino cada proyecto desde que levantamos el proceso en planta u oficina hasta que el sistema queda corriendo en la nube, conectando ERPs con bots en Python e IA.',
+    highlights: [
+      'Automatización de reportes y extracción de datos desde ERPs mediante scripts en Python y agentes de IA.',
+      'Desarrollo de plataformas web full-stack con React, Node.js, bases de datos SQL/Firestore y despliegue en Cloudflare o AWS.',
+      'Diseño de simuladores interactivos 3D y catálogos con visualización en Realidad Aumentada para web.',
     ],
     tags: [
-      'Agentes IA (MCP)',
-      'Python',
-      'JavaScript / TypeScript',
-      'React / Vite',
-      'Node.js',
-      'Cloudflare Pages / Workers',
-      'Docker',
+      'Python & Automatización',
+      'React / Node.js',
+      'Agentes de IA',
+      'Cloudflare / AWS',
       'MySQL / Firestore',
-      'Automatización ERP',
-      'Playwright',
     ],
     links: {
       linkedin: 'https://www.linkedin.com/in/francisco-j-214254355/',
@@ -56,39 +36,22 @@ export const TEAM_MEMBERS = [
     shortName: 'David',
     initials: 'DE',
     badgeId: 'SNX-002',
-    photo: null,
-    role: 'Arquitectura Front-End, Control Operativo & Redes',
+    avatarUrl: '/images/team/david.webp',
+    photo: '/images/team/david.webp',
+    role: 'Arquitectura Front-End, Control Operativo y Redes',
     technicalHeadline:
-      'Especialista en conectar el software con la realidad operativa del piso de planta. Interfaces de control en tiempo real, escaneo industrial e infraestructura de comunicaciones críticas.',
-    specialties: [
-      {
-        title: 'Interfaces Operativas para Planta',
-        description:
-          'Desarrollo de front-end para ERPs y CRMs industriales, módulos de control de mantenimiento, trazabilidad de tickets y captura de datos en piso con lectores QR y códigos de barras.',
-        badge: 'Front-End Industrial',
-      },
-      {
-        title: 'Infraestructura de Redes & SITE',
-        description:
-          'Administración física y lógica de centros de cómputo (SITE), switches administrables, topologías LAN/WLAN para entornos de manufactura, CCTV y telefonía IP corporativa.',
-        badge: 'Infraestructura Crítica',
-      },
-      {
-        title: 'Sistemas de Visión & Hardware Industrial',
-        description:
-          'Configuración de sistemas de visión para verificación automática de producto, calibración en línea, integración con impresoras térmicas industriales Zebra y terminales portátiles.',
-        badge: 'Hardware & IoT',
-      },
+      'Conecto los sistemas administrativos con la operación real en piso. Desarrollo interfaces para control de producción y almacén, documento procesos bajo norma ISO 9001 y administro redes, CCTV, telefonía IP y equipos Zebra en planta.',
+    highlights: [
+      'Desarrollo de interfaces operativas para CRMs de mantenimiento, órdenes de trabajo y trazabilidad en líneas de producción.',
+      'Administración física y lógica de SITE, cableado estructurado, switches administrables, CCTV y telefonía IP.',
+      'Integración de lectores de códigos QR / barras 1D y 2D, sistemas de visión e impresoras térmicas Zebra en planta.',
     ],
     tags: [
-      'Front-End ERP / CRM',
-      'Escaneo QR / Barcode',
-      'Redes & Switches L2/L3',
-      'SITE & Servidores',
+      'Interfaces de Planta',
+      'Escaneo QR / Zebra',
+      'Redes & SITE',
       'Sistemas de Visión',
-      'Zebra & Termoimpresión',
-      'Telefonía IP',
-      'Arquitectura de Planta',
+      'Telefonía IP & CCTV',
     ],
     links: {},
   },
@@ -98,38 +61,22 @@ export const TEAM_MEMBERS = [
     shortName: 'Victor',
     initials: 'VO',
     badgeId: 'SNX-003',
-    photo: null,
-    role: 'Ingeniería de Software & Arquitectura de APIs',
+    avatarUrl: '/images/team/victor.webp',
+    photo: '/images/team/victor.webp',
+    role: 'Ingeniería de Software y Arquitectura de APIs',
     technicalHeadline:
-      'Desarrollo del núcleo backend de aplicaciones web distribuidas. Enfoque riguroso en rendimiento de consultas, modelado relacional, contratos de APIs robustos y alta concurrencia.',
-    specialties: [
-      {
-        title: 'Diseño de APIs REST & Microservicios',
-        description:
-          'Construcción de contratos de datos seguros, autenticación tokenizada, rate limiting, validación estricta de esquemas y endpoints preparados para alta demanda.',
-        badge: 'Backend Core',
-      },
-      {
-        title: 'Modelado y Optimización de Bases de Datos',
-        description:
-          'Arquitectura relacional en PostgreSQL y MySQL, diseño de esquemas normalizados, optimización de índices y prevención de cuellos de botella en lectura/escritura.',
-        badge: 'Database Engineering',
-      },
-      {
-        title: 'Patrones de Software & Seguridad',
-        description:
-          'Implementación de lógica de negocio desacoplada, arquitectura limpia, manejo seguro de sesiones y auditoría preventiva de vulnerabilidades web.',
-        badge: 'Clean Architecture',
-      },
+      'Me encargo de la arquitectura backend y las bases de datos de nuestras plataformas, asegurando que cada API, control de roles y consulta funcione rápido y sin caídas.',
+    highlights: [
+      'Construcción de APIs REST seguras, control de sesiones, permisos por rol y sincronización entre sistemas.',
+      'Modelado y optimización de bases de datos PostgreSQL y MySQL para operaciones con alto volumen de registros.',
+      'Arquitectura limpia de software empresarial y validación de seguridad en aplicaciones web.',
     ],
     tags: [
       'Desarrollo Full-Stack',
-      'Arquitectura de APIs',
+      'APIs REST',
       'PostgreSQL / MySQL',
       'Node.js',
-      'Optimización de Queries',
-      'Seguridad de APIs',
-      'Patrones de Diseño',
+      'Seguridad Web',
     ],
     links: {
       linkedin: 'https://www.linkedin.com/in/victor-ochoa-zavala-4656a6210/',
@@ -141,44 +88,26 @@ export const TEAM_MEMBERS = [
     shortName: 'Gabriel',
     initials: 'GP',
     badgeId: 'SNX-004',
-    photo: null,
-    role: 'Ingeniería de Sistemas & Soluciones Empresariales',
+    avatarUrl: '/images/team/gabriel.webp',
+    photo: '/images/team/gabriel.webp',
+    role: 'Ingeniería de Sistemas y Soluciones Empresariales',
     technicalHeadline:
-      'Implementación de soluciones de gestión empresarial a la medida, módulos de inventario y continuidad operativa con despliegues web confiables.',
-    specialties: [
-      {
-        title: 'Sistemas de Gestión & Control Administrativo',
-        description:
-          'Desarrollo de módulos operativos para administración de inventarios, catálogos transaccionales, generación de reportes analíticos y exportaciones estructuradas.',
-        badge: 'Sistemas Empresariales',
-      },
-      {
-        title: 'Despliegues Web & Disponibilidad',
-        description:
-          'Configuración de entornos de producción, gestión de respaldos automatizados, configuración de servidores web y monitoreo preventivo de servicios.',
-        badge: 'DevOps & Despliegue',
-      },
-      {
-        title: 'Control de Acceso & Gobernanza de Datos',
-        description:
-          'Implementación de esquemas de autenticación basados en roles (RBAC), trazabilidad de acciones de usuario y diseño de interfaces funcionales para administración.',
-        badge: 'Seguridad & RBAC',
-      },
+      'Implemento módulos operativos, puntos de venta y sistemas administrativos, además de configurar servidores, respaldos y soporte continuo para que la operación no se detenga.',
+    highlights: [
+      'Desarrollo de módulos administrativos para inventarios, punto de venta, cuentas por pagar y reportes en PDF y Excel.',
+      'Configuración de servidores de producción, respaldos automáticos de bases de datos y monitoreo preventivo.',
+      'Implementación de control de acceso por roles, auditoría de usuarios y documentación técnica operativa.',
     ],
     tags: [
-      'Sistemas Empresariales',
-      'Desarrollo Web Full-Stack',
       'PHP / Laravel',
-      'JavaScript',
-      'Control de Inventarios',
+      'Vue.js / JavaScript',
       'MySQL',
-      'Monitoreo & Respaldo',
-      'RBAC',
+      'Control de Inventarios',
+      'Soporte & Servidores',
     ],
     links: {
       linkedin:
         'https://www.linkedin.com/in/gabriel-p%C3%A9rez-b%C3%A1rcenas-472307194/',
-      github: 'https://github.com/GabrielpBSow',
     },
   },
-];
+]

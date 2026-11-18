@@ -2,21 +2,20 @@ import { useRef } from 'react'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { cn } from '../../lib/cn'
 
-// Cinematic ease: fast start, very long settle, like a title card fading in.
-const CINEMA_EASE = [0.16, 1, 0.3, 1]
+const REVEAL_EASE = [0.22, 1, 0.36, 1]
 
 export default function BlurText({
   text = '',
   as: Component = 'h1',
-  delay = 80,
+  delay = 50,
   animateBy = 'words',
   className = '',
   wordClassName = '',
   highlight,
   highlightClassName = 'text-synx-metallic',
-  blur = 10,
+  blur = 8,
   offsetY = 14,
-  duration = 0.45,
+  duration = 0.5,
   startDelay = 0,
   cinematic = false,
   ...rest
@@ -39,20 +38,14 @@ export default function BlurText({
     return Boolean(highlight)
   }
 
-  // In cinematic mode each word also starts slightly wider-tracked and
-  // smaller, then settles: the "title card" feel.
-  const hidden = cinematic
-    ? { opacity: 0, filter: `blur(${blur}px)`, y: offsetY, scale: 1.04, letterSpacing: '0.04em' }
-    : { opacity: 0, filter: `blur(${blur}px)`, y: offsetY }
-  const shown = cinematic
-    ? { opacity: 1, filter: 'blur(0px)', y: 0, scale: 1, letterSpacing: '0em' }
-    : { opacity: 1, filter: 'blur(0px)', y: 0 }
+  const hidden = { opacity: 0, filter: `blur(${blur}px)`, y: offsetY }
+  const shown = { opacity: 1, filter: 'blur(0px)', y: 0 }
 
   return (
     <Component
       ref={containerRef}
       aria-label={text}
-      className={cn('inline-block tracking-tight', className)}
+      className={cn('block', className)}
       {...rest}
     >
       {tokens.map((token, index) => {
@@ -68,7 +61,10 @@ export default function BlurText({
         }
 
         return (
-          <span key={index} className="inline-block whitespace-pre">
+          <span
+            key={index}
+            className="inline-block mr-[0.26em] last:mr-0"
+          >
             <motion.span
               aria-hidden="true"
               className={cn(
@@ -80,13 +76,12 @@ export default function BlurText({
               animate={shouldReduceMotion || isInView ? shown : hidden}
               transition={{
                 duration: shouldReduceMotion ? 0 : duration,
-                ease: cinematic ? CINEMA_EASE : [0.23, 1, 0.32, 1],
+                ease: cinematic ? REVEAL_EASE : REVEAL_EASE,
                 delay: shouldReduceMotion ? 0 : startDelay + (index * delay) / 1000,
               }}
             >
               {token}
             </motion.span>
-            {!isLetters && index < tokens.length - 1 && ' '}
           </span>
         )
       })}

@@ -1,421 +1,352 @@
-import { useRef, useState } from 'react'
-import { motion, useInView, useReducedMotion } from 'framer-motion'
-import { ShieldCheck, Check } from 'lucide-react'
-import { COPY } from '../../content/synx'
+import { motion } from 'framer-motion'
+import {
+  ArrowRight,
+  Bot,
+  Box,
+  Check,
+  Code2,
+  Globe,
+  LifeBuoy,
+  Network,
+} from 'lucide-react'
 import { useAppSettings } from '../../context/AppSettings'
+import { navigate } from '../../router'
 import SpotlightCard from '../reactbits/SpotlightCard'
-import IPhoneAppDemo from '../reactbits/IPhoneAppDemo'
-import CloudInteractiveConsole from '../reactbits/CloudInteractiveConsole'
-import { cn } from '../../lib/cn'
+import SmartImage from '../reactbits/SmartImage'
+import FloatingShape from '../reactbits/FloatingShape'
 
-function renderSplitHeading(text) {
-  const words = (text || '').trim().split(/\s+/)
-  if (words.length <= 2) {
-    return <span className="text-synx-metallic">{text}</span>
-  }
-  const splitIndex = Math.floor(words.length / 2)
-  const firstHalf = words.slice(0, splitIndex).join(' ')
-  const secondHalf = words.slice(splitIndex).join(' ')
+const SERVICE_ICONS = [Code2, Bot, Globe, Box, Network, LifeBuoy]
 
-  return (
-    <>
-      <span>{firstHalf} </span>
-      <span className="text-synx-metallic">{secondHalf}</span>
-    </>
-  )
-}
-
-const BENTO_LAYOUT = [
-  { span: 'lg:col-span-3', minHeight: 'min-h-[460px]' },
-  { span: 'lg:col-span-3', minHeight: 'min-h-[460px]' },
-  { span: 'lg:col-span-3', minHeight: 'min-h-[460px]' },
-  { span: 'lg:col-span-3', minHeight: 'min-h-[460px]' },
-  { span: 'lg:col-span-3', minHeight: 'min-h-[460px]' },
-  { span: 'lg:col-span-3', minHeight: 'min-h-[460px]' },
-  { span: 'lg:col-span-6', minHeight: 'min-h-[300px]' },
-]
-
-/**
- * Contenedor multimedia versátil para las tarjetas:
- * Presentación limpia sin marcos de ventana falsos de SO ni adornos genéricos de IA.
- */
-function MediaPreviewContainer({
-  imageSrc,
-  videoSrc,
-  caption,
-  alt = '',
-  badge = 'Producción',
-  children,
-  className = '',
-}) {
-  const [hasError, setHasError] = useState(false)
-
-  return (
-    <div
-      className={cn(
-        'group/media relative w-full rounded-2xl border hairline bg-obsidian/80 overflow-hidden transition-all duration-300 shadow-lg shadow-black/40',
-        className
-      )}
-    >
-      {/* Barra superior sobria y profesional: sin botones falsos de macOS ni etiquetas inventadas */}
-      {(caption || badge) && (
-        <div className="flex items-center justify-between border-b hairline bg-surface/60 backdrop-blur-md px-3.5 py-2">
-          <div className="flex items-center gap-2 min-w-0">
-            {caption && (
-              <span className="text-xs font-medium text-silver/85 truncate">
-                {caption}
-              </span>
-            )}
-          </div>
-          {badge && (
-            <span className="text-[10px] text-champagne bg-champagne/10 border border-champagne/20 px-2 py-0.5 rounded-md font-medium shrink-0">
-              {badge}
-            </span>
-          )}
-        </div>
-      )}
-
-      {/* Área de contenido visual */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-obsidian/90 flex items-center justify-center">
-        {videoSrc ? (
-          <video
-            src={videoSrc}
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="h-full w-full object-cover object-top"
-          />
-        ) : imageSrc && !hasError ? (
-          <img
-            src={imageSrc}
-            alt={alt || caption}
-            onError={() => setHasError(true)}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover/media:scale-105"
-          />
-        ) : (
-          children
-        )}
-      </div>
-    </div>
-  )
-}
-
-/* 1. Preview visual para Sistemas Empresariales (ERP / CRM): Video y captura integrados sin clics */
-function ErpPreviewVisual() {
-  return (
-    <div className="space-y-3">
-      {/* Video en producción 1500x450 (10:3) */}
-      <div className="relative aspect-[16/8] sm:aspect-[21/9] w-full overflow-hidden rounded-xl border hairline bg-black shadow-inner flex items-center justify-center">
-        <video
-          src="/videos/sistemas.webm"
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="h-full w-full object-contain"
-        />
-      </div>
-
-      {/* Captura del panel de operaciones ERP */}
-      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border hairline bg-obsidian shadow-lg flex items-center justify-center">
-        <img
-          src="/images/projects/panel-operaciones-erp.jpg"
-          alt="Panel de control de operaciones integradas ERP"
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover object-center"
-        />
-      </div>
-    </div>
-  )
-}
-
-/* 2. Preview visual para IA, Agentes y Automatización: Video y diagrama integrados sin clics */
-function AiAgentsPreviewVisual() {
-  return (
-    <div className="space-y-3">
-      {/* Video de bots y automatización 1500x450 (10:3) */}
-      <div className="relative aspect-[16/8] sm:aspect-[21/9] w-full overflow-hidden rounded-xl border hairline bg-black shadow-inner flex items-center justify-center">
-        <video
-          src="/videos/bots-whatsapp.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="h-full w-full object-contain"
-        />
-      </div>
-
-      {/* Diagrama de integraciones y flujos inteligentes */}
-      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border hairline bg-obsidian shadow-lg flex items-center justify-center">
-        <img
-          src="/images/projects/agentes-ia-integraciones.jpg"
-          alt="Flujo de trabajo inteligente e integraciones"
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover object-center"
-        />
-      </div>
-    </div>
-  )
-}
-
-/* 3. Preview visual para Plataformas Industriales y Cumplimiento NOM */
-function ScadaPreviewVisual() {
-  return (
-    <MediaPreviewContainer
-      imageSrc="/images/projects/checklist-pt-scan.png"
-      caption="Trazabilidad y validación de planta"
-      badge="Cumplimiento NOM-059"
-      alt="Sistema de monitoreo industrial y cumplimiento NOM"
-    >
-      <div className="p-4 w-full h-full flex flex-col justify-between">
-        <div className="flex items-center justify-between text-xs">
-          <span className="text-silver">Línea de producción 01</span>
-          <span className="text-champagne font-medium">Operativa</span>
-        </div>
-        <div className="h-10 w-full rounded bg-surface/80 border hairline" />
-      </div>
-    </MediaPreviewContainer>
-  )
-}
-
-/* 4. Preview visual para Arquitectura Cloud e Integraciones (AWS, Azure, GCP, Firebase, Power BI) */
-function CloudPreviewVisual() {
-  return <CloudInteractiveConsole />
-}
-
-/* 5. Tarjeta de Desarrollo Web y Móvil (Integra el iPhone interactivo) */
-function MobileWebCardVisual({ active }) {
-  return (
-    <div className="w-full flex justify-center py-2">
-      <IPhoneAppDemo active={active} className="w-full max-w-[270px]" />
-    </div>
-  )
-}
-
-/* 6. Preview para Infraestructura TI y Seguridad en Sitio (Morelos) */
-function OnsiteInfraPreviewVisual() {
-  const nodes = [
-    { label: 'Cámaras IP / CCTV', status: 'Grabación local y remota' },
-    { label: 'Cableado Cat 6A', status: 'Certificación 10G' },
-    { label: 'Servidor / Rack', status: 'Respaldo eléctrico UPS' },
-    { label: 'Redes locales VLAN', status: 'Segmentación segura' },
-  ]
-
-  return (
-    <div
-      aria-hidden="true"
-      className="relative w-full rounded-2xl border hairline bg-obsidian/75 p-3.5 overflow-hidden space-y-2.5"
-    >
-      <div className="flex items-center justify-between pb-2 border-b hairline text-[11px]">
-        <span className="text-silver-muted">Instalación y soporte</span>
-        <span className="text-champagne font-medium">Exclusivo Morelos</span>
-      </div>
-
-      <div className="grid grid-cols-2 gap-2">
-        {nodes.map((node, idx) => (
-          <div
-            key={idx}
-            className="rounded-xl border hairline bg-surface/80 p-2.5 flex flex-col justify-between gap-1"
-          >
-            <div className="flex items-center justify-between">
-              <span className="font-display text-xs font-semibold text-silver truncate">
-                {node.label}
-              </span>
-            </div>
-            <span className="text-[10px] text-silver-muted">
-              {node.status}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function PillarCardVisual({ id, active }) {
-  switch (id) {
-    case 'enterprise-systems':
-      return <ErpPreviewVisual />
-    case 'ai-agents-automation':
-      return <AiAgentsPreviewVisual />
-    case 'industrial-iot-scada':
-      return <ScadaPreviewVisual />
-    case 'cloud-architecture':
-      return <CloudPreviewVisual />
-    case 'mobile-web-engineering':
-      return <MobileWebCardVisual active={active} />
-    case 'onsite-infrastructure':
-    case 'qa-testing':
-      return <QaTestingPreviewVisual active={active} />
-    default:
-      return <OnsiteInfraPreviewVisual />
-  }
-}
-
-function QaTestingPreviewVisual({ active }) {
-  const { language = 'es' } = useAppSettings()
-  const es = language !== 'en'
-
-  const checks = es
-    ? [
-        { name: 'Integridad transaccional y SQL', detail: 'Validación ACID, bloqueos y rollbacks' },
-        { name: 'Pruebas de carga y estrés en APIs', detail: 'Concurrencia simultánea en flujos críticos' },
-        { name: 'Regresión E2E y permisos por rol', detail: 'Control de accesos y bitácoras auditables' },
-        { name: 'Resiliencia offline y sincronización', detail: 'Colas locales hacia nube sin pérdida de datos' },
-      ]
-    : [
-        { name: 'Transactional & SQL integrity', detail: 'ACID consistency, lock contention, rollbacks' },
-        { name: 'API load & concurrency stress', detail: 'Peak traffic resilience on critical endpoints' },
-        { name: 'E2E regression & RBAC security', detail: 'Role permissions and immutable audit trails' },
-        { name: 'Offline queue & cloud sync checks', detail: 'Local SQLite persistence through drops' },
-      ]
-
-  return (
-    <MediaPreviewContainer
-      caption={es ? 'Matriz de verificación pre-producción' : 'Pre-release QA verification suite'}
-      badge={es ? 'Auditoría QA' : 'QA Audit'}
-    >
-      <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
-        {checks.map((item, idx) => (
-          <div
-            key={item.name}
-            className="rounded-xl border border-white/[0.08] bg-surface/65 p-3.5 transition-colors hover:border-synx-purple/35"
-          >
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-start gap-2.5">
-                <ShieldCheck
-                  className="mt-0.5 h-4 w-4 shrink-0 text-synx-purple-light"
-                  aria-hidden="true"
-                />
-                <div>
-                  <p className="text-xs font-semibold text-silver leading-snug">
-                    {item.name}
-                  </p>
-                  <p className="mt-1 text-[11px] text-silver-muted leading-snug">
-                    {item.detail}
-                  </p>
-                </div>
-              </div>
-              <span
-                className={cn(
-                  'inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors duration-300',
-                  active
-                    ? 'border-emerald-400/35 bg-emerald-400/15 text-emerald-300'
-                    : 'border-white/15 bg-white/5 text-zinc-400'
-                )}
-                style={{ transitionDelay: `${idx * 90}ms` }}
-                aria-hidden="true"
-              >
-                <Check className="h-3.5 w-3.5" />
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </MediaPreviewContainer>
-  )
+const COPY = {
+  es: {
+    eyebrow: 'Líneas de negocio',
+    headingStart: 'Soluciones de ingeniería para ',
+    headingHighlight: 'resolver tu operación',
+    subheading:
+      'Desde la automatización de tu ERP y sistemas en planta hasta tiendas en línea, catálogos 3D e infraestructura física.',
+    ctaLabel: 'Explorar servicio',
+    cards: [
+      {
+        id: 'servicio-software-planta',
+        code: '01',
+        to: '/servicios/software-a-la-medida',
+        image: '/images/services/srv-software.webp',
+        title: 'Software a la Medida y Sistemas en Planta',
+        description:
+          'Construimos plataformas adaptadas a la operación diaria de tu planta u oficina, sin licencias por usuario.',
+        checks: [
+          'CRMs de mantenimiento y control de producción',
+          'Portales internos de RRHH y evaluaciones',
+          'Lectura QR, escáneres 1D/2D e impresoras Zebra',
+        ],
+      },
+      {
+        id: 'servicio-automatizacion-ia',
+        code: '02',
+        to: '/servicios/automatizacion-ia',
+        image: '/images/services/srv-ia.webp',
+        title: 'Automatización de Procesos e IA Aplicada',
+        description:
+          'Eliminamos la captura manual conectando tus sistemas actuales con robots en Python y agentes de IA.',
+        checks: [
+          'Extracción automática de tu ERP a reportes diarios',
+          'Agentes de IA entrenados con tus documentos',
+          'Clasificación automática de correos y cotizaciones',
+        ],
+      },
+      {
+        id: 'servicio-desarrollo-web',
+        code: '03',
+        to: '/servicios/desarrollo-web-ecommerce',
+        image: '/images/services/srv-ecommerce.webp',
+        title: 'Desarrollo Web y Tiendas en Línea',
+        description:
+          'Sitios corporativos y tiendas en línea veloces, listas para cobrar, facturar y posicionar en Google.',
+        checks: [
+          'Diseño rápido optimizado para móvil y SEO',
+          'Pagos con Stripe, Mercado Pago, SPEI y OXXO',
+          'Facturación automática CFDI 4.0 e inventario',
+        ],
+      },
+      {
+        id: 'servicio-catalogos-3d',
+        code: '04',
+        to: '/servicios/catalogos-3d-ar',
+        image: '/images/services/srv-3d.webp',
+        title: 'Catálogos 3D y Realidad Aumentada',
+        description:
+          'Muestra tus productos a escala real desde el navegador del celular sin instalar aplicaciones.',
+        checks: [
+          'Catálogos web con Realidad Aumentada (WebAR)',
+          'Simuladores interactivos en Unity y Roblox',
+          'Modelado 3D industrial desde planos CAD',
+        ],
+      },
+      {
+        id: 'servicio-infraestructura-ti',
+        code: '05',
+        to: '/servicios/infraestructura-iso-9001',
+        image: '/images/services/srv-infra.webp',
+        title: 'Infraestructura TI, Redes e ISO 9001',
+        description:
+          'Conectamos el software con los equipos físicos de tu planta y documentamos tus procesos normativos.',
+        checks: [
+          'SITE, cableado estructurado, switches y CCTV',
+          'Manuales operativos y PNOs para ISO 9001',
+          'Bitácoras digitales auditables bajo NOM-059',
+        ],
+      },
+      {
+        id: 'servicio-mantenimiento-soporte',
+        code: '06',
+        to: '/servicios/mantenimiento-soporte',
+        image: '/images/services/srv-soporte.webp',
+        title: 'Mantenimiento, Soporte y Capacitación',
+        description:
+          'Cuidamos la estabilidad de tus servidores, bases de datos y capacitamos a tu equipo.',
+        checks: [
+          'Pólizas preventivas, respaldos y seguridad cloud',
+          'Optimización de bases de datos MySQL y SQL',
+          'Capacitación grabada y soporte técnico directo',
+        ],
+      },
+    ],
+  },
+  en: {
+    eyebrow: 'Business lines',
+    headingStart: 'Engineering solutions to ',
+    headingHighlight: 'run your operation',
+    subheading:
+      'From ERP automation and shop-floor platforms to e-commerce stores, 3D/WebAR catalogs, and physical IT infrastructure.',
+    ctaLabel: 'Explore service',
+    cards: [
+      {
+        id: 'servicio-software-planta',
+        code: '01',
+        to: '/servicios/software-a-la-medida',
+        image: '/images/services/srv-software.webp',
+        title: 'Custom Software & Plant Systems',
+        description:
+          'We build platforms tailored to your daily plant or office operation with zero per-seat fees.',
+        checks: [
+          'Maintenance CRMs and production control',
+          'Internal HR portals and staff evaluations',
+          'QR codes, 1D/2D scanners, and Zebra printers',
+        ],
+      },
+      {
+        id: 'servicio-automatizacion-ia',
+        code: '02',
+        to: '/servicios/automatizacion-ia',
+        image: '/images/services/srv-ia.webp',
+        title: 'Process Automation & Applied AI',
+        description:
+          'We eliminate manual data entry by connecting your existing systems with Python bots and AI agents.',
+        checks: [
+          'Automated ERP extraction into daily reports',
+          'AI agents trained on your company docs',
+          'Automated email and quote classification',
+        ],
+      },
+      {
+        id: 'servicio-desarrollo-web',
+        code: '03',
+        to: '/servicios/desarrollo-web-ecommerce',
+        image: '/images/services/srv-ecommerce.webp',
+        title: 'Corporate Web & Online Stores',
+        description:
+          'High-speed corporate sites and online stores ready to accept payments, invoice, and rank on Google.',
+        checks: [
+          'Fast mobile design optimized for technical SEO',
+          'Stripe, Mercado Pago, SPEI, and OXXO payments',
+          'Automated CFDI 4.0 invoicing and inventory',
+        ],
+      },
+      {
+        id: 'servicio-catalogos-3d',
+        code: '04',
+        to: '/servicios/catalogos-3d-ar',
+        image: '/images/services/srv-3d.webp',
+        title: '3D Catalogs & Augmented Reality',
+        description:
+          'Showcase your products at true scale on any mobile browser with zero app installs.',
+        checks: [
+          'Full-scale Augmented Reality (WebAR) catalogs',
+          'Interactive training simulators in Unity / Roblox',
+          'Precision industrial 3D modeling from CAD',
+        ],
+      },
+      {
+        id: 'servicio-infraestructura-ti',
+        code: '05',
+        to: '/servicios/infraestructura-iso-9001',
+        image: '/images/services/srv-infra.webp',
+        title: 'IT Infrastructure, Networks & ISO 9001',
+        description:
+          'We bridge your software with physical hardware and document your compliance procedures.',
+        checks: [
+          'Server rooms (SITE), cabling, switches & CCTV',
+          'Standard Operating Procedures for ISO 9001',
+          'Audit-ready digital logs for NOM-059',
+        ],
+      },
+      {
+        id: 'servicio-mantenimiento-soporte',
+        code: '06',
+        to: '/servicios/mantenimiento-soporte',
+        image: '/images/services/srv-soporte.webp',
+        title: 'Maintenance, Support & Training',
+        description:
+          'We keep your servers and databases running smoothly and train your staff to master them.',
+        checks: [
+          'Preventive retainers, backups & cloud security',
+          'MySQL and SQL database query optimization',
+          'Recorded staff training and direct tech support',
+        ],
+      },
+    ],
+  },
 }
 
 export function Solutions() {
   const { language } = useAppSettings()
-  const t = (COPY[language] || COPY.es).solutions
-  const shouldReduceMotion = useReducedMotion()
-  const gridRef = useRef(null)
-  const isInView = useInView(gridRef, { margin: '80px' })
-  const activeVisuals = isInView && !shouldReduceMotion
+  const t = COPY[language] ?? COPY.es
+
+  const handleOpenService = (to) => (e) => {
+    e.preventDefault()
+    navigate(to)
+  }
 
   return (
     <section
-      id="solutions"
+      id="servicios"
       aria-labelledby="solutions-heading"
-      className="relative py-24 md:py-32"
+      className="relative overflow-hidden py-20 md:py-24"
     >
-      <div className="mx-auto max-w-7xl px-6">
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55, ease: [0.23, 1, 0.32, 1] }}
-          className="max-w-3xl mb-14 sm:mb-16"
+      <div id="solutions" className="absolute -top-24" aria-hidden="true" />
+
+      <FloatingShape
+        src="/images/shapes/shape-1.webp"
+        variant="sphere"
+        className="left-4 top-24"
+        delay="-1.5s"
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+        <p
+          aria-hidden="true"
+          className="text-[7vw] md:text-[5.5rem] font-black uppercase tracking-tight text-white/[0.03] select-none pointer-events-none -mb-6 md:-mb-9 leading-none"
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
+          {language === 'en' ? 'SERVICES' : 'SERVICIOS'}
+        </p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.35, ease: 'easeOut' }}
+          className="max-w-3xl"
+        >
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-400">
             {t.eyebrow}
           </p>
           <h2
             id="solutions-heading"
-            className="mt-4 font-display text-3xl sm:text-5xl font-bold tracking-tight text-silver [text-wrap:balance]"
+            className="mt-3 font-display text-3xl font-bold tracking-tight text-white text-balance md:text-5xl leading-[1.12]"
           >
-            {renderSplitHeading(t.heading)}
+            {t.headingStart}
+            <span className="bg-gradient-to-br from-white via-zinc-100 to-indigo-300 bg-clip-text text-transparent">
+              {t.headingHighlight}
+            </span>
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-silver-muted max-w-2xl [text-wrap:pretty] leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-zinc-400 leading-relaxed">
             {t.subheading}
           </p>
         </motion.div>
 
-        <div
-          ref={gridRef}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5"
-        >
-          {t.cards.map((card, index) => {
-            const layout = BENTO_LAYOUT[index] || BENTO_LAYOUT[0]
-            const cardInner = (
-              <SpotlightCard
-                as="article"
-                className={cn(
-                  'h-full p-6 sm:p-8 flex flex-col justify-between',
-                  layout.minHeight
-                )}
-              >
-                <div
-                  className={cn(
-                    'flex h-full justify-between gap-6',
-                    card.id === 'qa-testing'
-                      ? 'flex-col lg:flex-row lg:items-center lg:gap-10'
-                      : 'flex-col'
-                  )}
-                >
-                  <div className={card.id === 'qa-testing' ? 'lg:w-[42%]' : undefined}>
-                    <div className="flex items-center justify-between gap-3 mb-4">
-                      <span className="text-xs font-semibold tabular-nums text-zinc-400">
-                        0{index + 1}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-silver [text-wrap:balance]">
-                      {card.title}
-                    </h3>
-
-                    <p className="mt-2.5 text-sm sm:text-base text-silver-muted leading-relaxed [text-wrap:pretty]">
-                      {card.description}
-                    </p>
-                  </div>
-
-                  <div className={card.id === 'qa-testing' ? 'lg:w-[58%]' : undefined}>
-                    <PillarCardVisual id={card.id} active={activeVisuals} />
-                  </div>
-                </div>
-              </SpotlightCard>
-            )
-
+        {/* Cuadrícula 3x2 de las 6 líneas de negocio conectadas a sus páginas individuales */}
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {t.cards.map((card, i) => {
+            const Icon = SERVICE_ICONS[i] || Code2
             return (
               <motion.div
                 key={card.id}
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+                id={card.id}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{
-                  duration: 0.5,
-                  delay: shouldReduceMotion ? 0 : index * 0.06,
-                  ease: [0.23, 1, 0.32, 1],
+                  duration: 0.35,
+                  delay: (i % 3) * 0.06,
+                  ease: 'easeOut',
                 }}
-                className={cn('h-full', layout.span)}
+                className="scroll-mt-28 h-full"
               >
-                {cardInner}
+                <SpotlightCard
+                  spotlightColor="rgba(99, 102, 241, 0.18)"
+                  onClick={() => navigate(card.to)}
+                  className="flex h-full flex-col justify-between p-7 md:p-8 cursor-pointer"
+                >
+                  <div>
+                    <div className="relative mb-6 flex h-40 w-full items-center justify-center overflow-hidden rounded-lg bg-zinc-900/40 border border-white/[0.06]">
+                      <div className="h-full w-full transition-transform duration-300 ease-out group-hover:-translate-y-1">
+                        <SmartImage
+                          src={card.image}
+                          alt={card.title}
+                          icon={Icon}
+                          label={card.code}
+                          imgClassName="h-full w-full object-cover object-center"
+                        />
+                      </div>
+                      <span className="pointer-events-none absolute right-2.5 top-2.5 rounded-md border border-white/10 bg-black/70 px-2 py-0.5 font-mono text-[11px] font-semibold text-zinc-300 backdrop-blur-sm">
+                        {card.code}
+                      </span>
+                    </div>
+
+                    <h3 className="font-display text-xl font-semibold text-white leading-snug">
+                      {card.title}
+                    </h3>
+
+                    <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+                      {card.description}
+                    </p>
+
+                    <ul className="mt-5 space-y-3 border-t border-white/[0.08] pt-5">
+                      {card.checks.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 text-sm text-zinc-300 leading-snug"
+                        >
+                          <Check
+                            size={15}
+                            strokeWidth={2.2}
+                            className="mt-0.5 shrink-0 text-indigo-400"
+                            aria-hidden="true"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-7 pt-4 border-t border-white/[0.06]">
+                    <a
+                      href={card.to}
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        handleOpenService(card.to)(e)
+                      }}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-400 transition-colors group-hover:text-indigo-300 group/link"
+                    >
+                      <span>{t.ctaLabel}</span>
+                      <ArrowRight
+                        size={15}
+                        className="transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </div>
+                </SpotlightCard>
               </motion.div>
             )
           })}

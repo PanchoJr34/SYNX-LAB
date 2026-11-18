@@ -4,7 +4,7 @@ import { cn } from '../../lib/cn'
 export default function SpotlightCard({
   as: Component = 'div',
   className = '',
-  spotlightColor,
+  spotlightColor = 'rgba(99, 102, 241, 0.18)',
   children,
   ...rest
 }) {
@@ -29,12 +29,12 @@ export default function SpotlightCard({
     containerRef.current.style.setProperty('--spotlight-opacity', '0')
   }
 
-  const backgroundGradient =
-    spotlightColor ??
-    'radial-gradient(circle 380px at var(--x, -999px) var(--y, -999px), rgba(168, 85, 247, 0.14) 0%, rgba(230, 213, 184, 0.08) 35%, transparent 70%)'
+  const backgroundGradient = spotlightColor.startsWith('radial-gradient')
+    ? spotlightColor
+    : `radial-gradient(circle 420px at var(--x, -999px) var(--y, -999px), ${spotlightColor} 0%, rgba(139, 92, 246, 0.06) 45%, transparent 75%)`
 
   const borderGradient =
-    'radial-gradient(circle 280px at var(--x, -999px) var(--y, -999px), rgba(230, 213, 184, 0.6) 0%, rgba(168, 85, 247, 0.5) 40%, transparent 80%)'
+    'radial-gradient(circle 300px at var(--x, -999px) var(--y, -999px), rgba(165, 180, 252, 0.65) 0%, rgba(99, 102, 241, 0.5) 45%, transparent 80%)'
 
   return (
     <Component
@@ -43,7 +43,7 @@ export default function SpotlightCard({
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
       className={cn(
-        'group relative rounded-3xl bg-surface border hairline overflow-hidden transition-colors duration-300',
+        'group relative rounded-2xl bg-white/[0.03] backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)] overflow-hidden transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-indigo-500/35 hover:shadow-[0_20px_50px_-15px_rgba(79,70,229,0.25)]',
         className
       )}
       style={{
@@ -53,7 +53,13 @@ export default function SpotlightCard({
       }}
       {...rest}
     >
-      {/* Spotlight de fondo interior */}
+      {/* 1px Top Specular Edge */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-indigo-400/40 to-transparent"
+      />
+
+      {/* Cursor-following Radial Halo */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300 ease-out"
@@ -63,7 +69,7 @@ export default function SpotlightCard({
         }}
       />
 
-      {/* Spotlight de borde 1px (mezcla de #A855F7 y #E6D5B8) */}
+      {/* Cursor-following 1px Specular Border */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 rounded-[inherit] transition-opacity duration-300 ease-out"
@@ -78,7 +84,6 @@ export default function SpotlightCard({
         }}
       />
 
-      {/* Contenido */}
       <div className="relative z-10 h-full w-full">{children}</div>
     </Component>
   )

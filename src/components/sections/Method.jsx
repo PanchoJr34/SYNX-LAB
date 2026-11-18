@@ -1,163 +1,186 @@
-import { useState, useEffect } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
-import { COPY } from '../../content/synx'
+import { motion } from 'framer-motion'
 import { useAppSettings } from '../../context/AppSettings'
-import ScrollStack, { ScrollStackItem } from '../reactbits/ScrollStack'
-import CipherText from '../reactbits/CipherText'
+import SpotlightCard from '../reactbits/SpotlightCard'
 
-function renderSplitHeading(text) {
-  const words = (text || '').trim().split(/\s+/)
-  if (words.length <= 2) {
-    return <span className="text-synx-metallic">{text}</span>
-  }
-  const splitIndex = Math.floor(words.length / 2)
-  const firstHalf = words.slice(0, splitIndex).join(' ')
-  const secondHalf = words.slice(splitIndex).join(' ')
+const PROCESS_ICONS = [
+  '/images/process/step-1-diagnostico.webp',
+  '/images/process/step-2-propuesta.webp',
+  '/images/process/step-3-diseno.webp',
+  '/images/process/step-4-desarrollo.webp',
+  '/images/process/step-5-lanzamiento.webp',
+]
 
-  return (
-    <>
-      <span>{firstHalf} </span>
-      <span className="text-synx-metallic">{secondHalf}</span>
-    </>
-  )
-}
+const MASK = 'radial-gradient(circle, black 58%, transparent 100%)'
 
-function StepCardBody({ step, index, total }) {
-  return (
-    <div className="relative overflow-hidden">
-      {/* Subtle top highlight */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-synx-purple/10 blur-3xl"
-      />
-
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[180px_1fr_320px] gap-6 lg:gap-10 items-start">
-        <div className="flex items-baseline lg:flex-col justify-between gap-3">
-          <CipherText
-            text={step.number}
-            trigger="view"
-            className="font-mono text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-none text-synx-metallic [&>span]:text-synx-metallic"
-          />
-          <span className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
-            0{index + 1} / 0{total}
-          </span>
-        </div>
-
-        <div>
-          <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-silver [text-wrap:balance]">
-            {step.title}
-          </h3>
-          <p className="mt-3 text-sm sm:text-base text-silver-muted leading-relaxed max-w-xl [text-wrap:pretty]">
-            {step.description}
-          </p>
-        </div>
-
-        <div className="rounded-2xl border hairline bg-obsidian/65 p-5 sm:p-6">
-          <ul className="space-y-3" aria-label={step.title}>
-            {step.deliverables.map((item) => (
-              <li
-                key={item}
-                className="flex items-start gap-3 text-xs sm:text-sm text-silver"
-              >
-                <span
-                  aria-hidden="true"
-                  className="mt-1.5 h-2 w-2 rounded-full bg-champagne shrink-0 shadow-[0_0_8px_rgba(230,213,184,0.65)]"
-                />
-                <span className="leading-snug">{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </div>
-  )
+const COPY = {
+  es: {
+    eyebrow: 'CÓMO TRABAJAMOS',
+    headingStart: 'De la idea al sistema funcionando ',
+    headingHighlight: 'en 5 pasos',
+    subheading:
+      'Sin burocracia ni cobros sorpresa. Hablas siempre directo con los ingenieros que construyen tu proyecto.',
+    footnote:
+      'Tiempo típico de implementación: de 3 a 10 semanas según el alcance y las integraciones.',
+    steps: [
+      {
+        number: '01',
+        title: 'Diagnóstico rápido',
+        description:
+          'Vemos cómo operas hoy y qué cuello de botella vamos a resolver.',
+      },
+      {
+        number: '02',
+        title: 'Propuesta cerrada',
+        description:
+          'Te damos alcance, fecha de entrega y precio fijo por escrito.',
+      },
+      {
+        number: '03',
+        title: 'Prototipo visual',
+        description: 'Revisas y apruebas las pantallas antes de programar.',
+      },
+      {
+        number: '04',
+        title: 'Construcción',
+        description:
+          'Desarrollamos el sistema y conectamos tu ERP, planta o IA.',
+      },
+      {
+        number: '05',
+        title: 'Entrega y capacitación',
+        description:
+          'Probamos todo en vivo y dejamos a tu equipo capacitado.',
+      },
+    ],
+  },
+  en: {
+    eyebrow: 'HOW WE WORK',
+    headingStart: 'From idea to a running system ',
+    headingHighlight: 'in 5 steps',
+    subheading:
+      'No bureaucracy or surprise charges. You always talk directly with the engineers building your project.',
+    footnote:
+      'Typical implementation timeline: 3 to 10 weeks depending on scope and integrations.',
+    steps: [
+      {
+        number: '01',
+        title: 'Quick diagnosis',
+        description:
+          'We check how you operate today and which bottleneck we will solve.',
+      },
+      {
+        number: '02',
+        title: 'Fixed proposal',
+        description:
+          'We give you the scope, delivery date, and fixed price in writing.',
+      },
+      {
+        number: '03',
+        title: 'Visual prototype',
+        description: 'You review and approve the screens before coding starts.',
+      },
+      {
+        number: '04',
+        title: 'Construction',
+        description:
+          'We build the system and connect your ERP, plant hardware, or AI.',
+      },
+      {
+        number: '05',
+        title: 'Handover & training',
+        description:
+          'We test everything live and leave your team fully trained.',
+      },
+    ],
+  },
 }
 
 export function Method() {
   const { language } = useAppSettings()
-  const t = (COPY[language] || COPY.es).method
-  const shouldReduceMotion = useReducedMotion()
-  const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== 'undefined'
-      ? window.matchMedia('(min-width: 768px)').matches
-      : true
-  )
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return undefined
-    const mq = window.matchMedia('(min-width: 768px)')
-    setIsDesktop(mq.matches)
-    const handleChange = (e) => setIsDesktop(e.matches)
-    if (mq.addEventListener) {
-      mq.addEventListener('change', handleChange)
-      return () => mq.removeEventListener('change', handleChange)
-    }
-    mq.addListener(handleChange)
-    return () => mq.removeListener(handleChange)
-  }, [])
-
-  const totalSteps = t.steps.length
+  const t = COPY[language] ?? COPY.es
 
   return (
     <section
       id="method"
       aria-labelledby="method-heading"
-      className="relative py-24 md:py-32"
+      className="relative py-20 md:py-24"
     >
-      <div className="mx-auto max-w-6xl px-6">
+      <div id="proceso" className="absolute -top-24" aria-hidden="true" />
+
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55, ease: [0.23, 1, 0.32, 1] }}
-          className="max-w-3xl mb-14 sm:mb-16"
+          transition={{ duration: 0.35, ease: 'easeOut' }}
+          className="max-w-3xl"
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-400">
             {t.eyebrow}
           </p>
           <h2
             id="method-heading"
-            className="mt-4 font-display text-3xl sm:text-5xl font-bold tracking-tight text-silver [text-wrap:balance]"
+            className="mt-3 font-display text-3xl font-bold tracking-tight text-white text-balance md:text-5xl leading-[1.12]"
           >
-            {renderSplitHeading(t.heading)}
+            {t.headingStart}
+            <span className="bg-gradient-to-br from-white via-zinc-100 to-indigo-300 bg-clip-text text-transparent">
+              {t.headingHighlight}
+            </span>
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-silver-muted max-w-2xl [text-wrap:pretty] leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg leading-relaxed text-zinc-400">
             {t.subheading}
           </p>
         </motion.div>
 
-        {isDesktop ? (
-          <ScrollStack stackOffset={28} baseScale={0.9}>
-            {t.steps.map((step, index) => (
-              <ScrollStackItem
+        {/* Grid de 5 pasos con UN SOLO badge numérico moderno por tarjeta + entrada secuencial */}
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6">
+          {t.steps.map((step, i) => {
+            const colSpan = i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'
+            return (
+              <motion.div
                 key={step.number}
-                topOffset={96 + index * 28}
-                className="p-8 sm:p-10 lg:p-12 bg-surface/95 backdrop-blur-xl"
-              >
-                <StepCardBody step={step} index={index} total={totalSteps} />
-              </ScrollStackItem>
-            ))}
-          </ScrollStack>
-        ) : (
-          <div className="flex flex-col gap-6">
-            {t.steps.map((step, index) => (
-              <motion.article
-                key={step.number}
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{
-                  duration: 0.45,
-                  delay: shouldReduceMotion ? 0 : index * 0.05,
-                  ease: [0.23, 1, 0.32, 1],
+                  duration: 0.35,
+                  delay: i * 0.07,
+                  ease: 'easeOut',
                 }}
-                className="relative w-full rounded-3xl bg-surface border hairline p-6 sm:p-8 shadow-2xl"
+                className={`h-full ${colSpan}`}
               >
-                <StepCardBody step={step} index={index} total={totalSteps} />
-              </motion.article>
-            ))}
-          </div>
-        )}
+                <SpotlightCard className="group h-full rounded-2xl bg-white/[0.03] backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)] p-7 md:p-8">
+                  <div className="flex h-full flex-col justify-start">
+                    <img
+                      src={PROCESS_ICONS[i]}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      width={96}
+                      height={96}
+                      className="h-24 w-24 mx-auto mb-4 object-contain mix-blend-lighten transition-transform duration-300 group-hover:-translate-y-1"
+                      style={{ maskImage: MASK, WebkitMaskImage: MASK }}
+                    />
+
+                    <span className="mb-2 font-mono text-xs font-bold tracking-widest text-indigo-400">
+                      {step.number}
+                    </span>
+
+                    <h3 className="font-display text-xl font-semibold text-white leading-snug">
+                      {step.title}
+                    </h3>
+
+                    <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-zinc-300">
+                      {step.description}
+                    </p>
+                  </div>
+                </SpotlightCard>
+              </motion.div>
+            )
+          })}
+        </div>
+
+        <p className="mt-8 text-sm text-zinc-400">{t.footnote}</p>
       </div>
     </section>
   )

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
 import { Move, RotateCcw } from 'lucide-react'
+import { MATERIALS, buildFloorGrid, getEngineeringModel } from './mesh3d'
 
 const TAU = Math.PI * 2
 
@@ -41,12 +42,15 @@ function mat3RotateZ(angle) {
   return [c, -s, 0, s, c, 0, 0, 0, 1]
 }
 
-function createInitialOrientation() {
-  // Clean 3/4 calibrated isometric presentation angle
-  const rx = mat3RotateX(0.46)
-  const ry = mat3RotateY(-0.58)
-  const rz = mat3RotateZ(0.12)
-  return mat3Mul(rx, mat3Mul(ry, rz))
+function createInitialOrientation(modelId = 'robot-arm') {
+  if (modelId === 'lidar-drone') {
+    return mat3Mul(mat3RotateX(0.38), mat3Mul(mat3RotateY(-0.62), mat3RotateZ(0.06)))
+  }
+  if (modelId === 'turbine') {
+    return mat3Mul(mat3RotateX(0.46), mat3Mul(mat3RotateY(-0.58), mat3RotateZ(0.12)))
+  }
+  // Balanced 3/4 silhouette for the 6-DOF industrial robotic arm
+  return mat3Mul(mat3RotateX(0.26), mat3Mul(mat3RotateY(-0.46), mat3RotateZ(0.0)))
 }
 
 function normalize3(x, y, z) {
@@ -63,444 +67,7 @@ function lerp(a, b, t) {
 }
 
 // ============================================================================
-// Procedural 3D Engineering Mesh Builder (Axial Turbine & Gimbal Actuator)
-// ============================================================================
-
-const MATERIALS = {
-  titanium: {
-    base: [46, 48, 66],
-    ambient: [18, 17, 28],
-    specular: [170, 185, 220],
-    shininess: 36,
-    specPower: 0.55,
-  },
-  chrome: {
-    base: [185, 196, 218],
-    ambient: [42, 46, 62],
-    specular: [255, 255, 255],
-    shininess: 72,
-    specPower: 0.95,
-  },
-  champagne: {
-    base: [230, 213, 184],
-    ambient: [64, 52, 38],
-    specular: [255, 248, 232],
-    shininess: 54,
-    specPower: 0.85,
-  },
-  amethyst: {
-    base: [124, 58, 237],
-    ambient: [38, 18, 76],
-    specular: [216, 180, 254],
-    shininess: 48,
-    specPower: 0.78,
-  },
-  slateDark: {
-    base: [28, 28, 40],
-    ambient: [12, 12, 19],
-    specular: [120, 130, 165],
-    shininess: 24,
-    specPower: 0.35,
-  },
-}
-
-function buildEngineeringAssembly() {
-  const vertices = []
-  const faces = []
-  const edges = []
-  const edgeSeen = new Set()
-
-  function addVertex(x, y, z, isKey = false) {
-    vertices.push({ x, y, z, isKey })
-    return vertices.length - 1
-  }
-
-  function addEdge(a, b, subtle = false) {
-    const lo = a < b ? a : b
-    const hi = a < b ? b : a
-    const key = `${lo}_${hi}`
-    if (!edgeSeen.has(key)) {
-      edgeSeen.add(key)
-      edges.push({ a: lo, b: hi, subtle })
-    }
-  }
-
-  function addFace(indices, material, doubleSided = false, invertNormal = false) {
-    faces.push({
-      indices,
-      material,
-      doubleSided,
-      invertNormal,
-    })
-    for (let i = 0; i < indices.length; i++) {
-      addEdge(indices[i], indices[(i + 1) % indices.length], false)
-    }
-  }
-
-  // Helper: Lathe closed or open axisymmetric profile around Y axis
-  // profile: Array of { r, y, key? }
-  function addLathe(profile, segments, material, closedProfile = false, flipWinding = false) {
-    const rings = []
-    for (let p = 0; p < profile.length; p++) {
-      const { r, y, key } = profile[p]
-      const ring = []
-      for (let s = 0; s < segments; s++) {
-        const theta = (s / segments) * TAU
-        ring.push(addVertex(r * Math.cos(theta), y, r * Math.sin(theta), Boolean(key)))
-      }
-      rings.push(ring)
-    }
-
-    const rowCount = closedProfile ? profile.length : profile.length - 1
-    for (let p = 0; p < rowCount; p++) {
-      const r0 = rings[p]
-      const r1 = rings[(p + 1) % profile.length]
-      for (let s = 0; s < segments; s++) {
-        const sn = (s + 1) % segments
-        const quad = flipWinding
-          ? [r0[s], r0[sn], r1[sn], r1[s]]
-          : [r0[s], r1[s], r1[sn], r0[sn]]
-        addFace(quad, material, false, false)
-      }
-    }
-  }
-
-  // Helper: Oriented rectangular 3D box beam between centers or axis-aligned
-  function addBox(cx, cy, cz, hx, hy, hz, rotY = 0, rotZ = 0, material = 'titanium') {
-    const localPts = [
-      [-hx, -hy, -hz],
-      [hx, -hy, -hz],
-      [hx, hy, -hz],
-      [-hx, hy, -hz],
-      [-hx, -hy, hz],
-      [hx, -hy, hz],
-      [hx, hy, hz],
-      [-hx, hy, hz],
-    ]
-    const cz0 = Math.cos(rotZ)
-    const sz0 = Math.sin(rotZ)
-    const cy0 = Math.cos(rotY)
-    const sy0 = Math.sin(rotY)
-
-    const idx = localPts.map(([lx, ly, lz]) => {
-      // rotZ then rotY
-      const x1 = lx * cz0 - ly * sz0
-      const y1 = lx * sz0 + ly * cz0
-      const z1 = lz
-      const x2 = x1 * cy0 + z1 * sy0
-      const y2 = y1
-      const z2 = -x1 * sy0 + z1 * cy0
-      return addVertex(cx + x2, cy + y2, cz + z2, true)
-    })
-
-    // Outward CCW faces
-    addFace([idx[0], idx[3], idx[2], idx[1]], material) // back (-Z)
-    addFace([idx[4], idx[5], idx[6], idx[7]], material) // front (+Z)
-    addFace([idx[0], idx[1], idx[5], idx[4]], material) // bottom (-Y)
-    addFace([idx[3], idx[7], idx[6], idx[2]], material) // top (+Y)
-    addFace([idx[0], idx[4], idx[7], idx[3]], material) // left (-X)
-    addFace([idx[1], idx[2], idx[6], idx[5]], material) // right (+X)
-  }
-
-  // 1) Central Stepped Titanium & Amethyst Rotor Shaft
-  addLathe(
-    [
-      { r: 0.001, y: -0.68, key: false },
-      { r: 0.16, y: -0.68, key: true },
-      { r: 0.21, y: -0.60, key: false },
-      { r: 0.21, y: -0.34, key: false },
-      { r: 0.36, y: -0.28, key: true },
-      { r: 0.39, y: -0.22, key: false },
-      { r: 0.39, y: 0.22, key: false },
-      { r: 0.36, y: 0.28, key: true },
-      { r: 0.22, y: 0.34, key: false },
-      { r: 0.22, y: 0.56, key: false },
-      { r: 0.15, y: 0.66, key: true },
-      { r: 0.001, y: 0.66, key: false },
-    ],
-    20,
-    'titanium',
-    false,
-    false
-  )
-
-  // Luminous violet stator core collar around rotor waist
-  addLathe(
-    [
-      { r: 0.38, y: -0.14 },
-      { r: 0.43, y: -0.09, key: true },
-      { r: 0.43, y: 0.09, key: true },
-      { r: 0.38, y: 0.14 },
-    ],
-    20,
-    'amethyst',
-    true,
-    false
-  )
-
-  // Champagne precision calibration rings on upper and lower shaft shoulders
-  addLathe(
-    [
-      { r: 0.21, y: 0.36 },
-      { r: 0.27, y: 0.36, key: true },
-      { r: 0.27, y: 0.44, key: true },
-      { r: 0.21, y: 0.44 },
-    ],
-    20,
-    'champagne',
-    true,
-    false
-  )
-  addLathe(
-    [
-      { r: 0.20, y: -0.46 },
-      { r: 0.26, y: -0.46, key: true },
-      { r: 0.26, y: -0.38, key: true },
-      { r: 0.20, y: -0.38 },
-    ],
-    20,
-    'champagne',
-    true,
-    false
-  )
-
-  // 2) Main CNC Outer Containment Shroud (Thick hollow machined ring with chamfers)
-  addLathe(
-    [
-      { r: 0.86, y: -0.20 },
-      { r: 0.90, y: -0.25, key: true },
-      { r: 1.00, y: -0.25, key: true },
-      { r: 1.05, y: -0.19 },
-      { r: 1.05, y: 0.19 },
-      { r: 1.00, y: 0.25, key: true },
-      { r: 0.90, y: 0.25, key: true },
-      { r: 0.86, y: 0.20 },
-    ],
-    24,
-    'chrome',
-    true,
-    false
-  )
-
-  // Secondary dark outer rib band on the shroud exterior
-  addLathe(
-    [
-      { r: 1.045, y: -0.09 },
-      { r: 1.11, y: -0.07, key: true },
-      { r: 1.11, y: 0.07, key: true },
-      { r: 1.045, y: 0.09 },
-    ],
-    24,
-    'slateDark',
-    true,
-    false
-  )
-
-  // 3) 8 Radial Cooling / Structural Stator Fins around the Shroud
-  const finCount = 8
-  for (let i = 0; i < finCount; i++) {
-    const theta = (i / finCount) * TAU
-    const rMid = 1.13
-    addBox(
-      rMid * Math.cos(theta),
-      0,
-      rMid * Math.sin(theta),
-      0.085,
-      0.20,
-      0.032,
-      -theta,
-      0,
-      i % 2 === 0 ? 'titanium' : 'slateDark'
-    )
-  }
-
-  // 4) 10 Swept Twisted Turbine Blades inside the open annular gap (r: 0.41 -> 0.85)
-  const bladeCount = 10
-  for (let i = 0; i < bladeCount; i++) {
-    const baseAngle = (i / bladeCount) * TAU
-    const rIn = 0.40
-    const rMid = 0.64
-    const rOut = 0.85
-
-    const cos0 = Math.cos(baseAngle)
-    const sin0 = Math.sin(baseAngle)
-    const tanX = -sin0
-    const tanZ = cos0
-
-    // Root -> Mid -> Tip twisted chord
-    const rootChord = 0.13
-    const midChord = 0.16
-    const tipChord = 0.14
-
-    const pR0 = addVertex(
-      rIn * cos0 - tanX * rootChord * 0.4,
-      -0.11,
-      rIn * sin0 - tanZ * rootChord * 0.4
-    )
-    const pR1 = addVertex(
-      rIn * cos0 + tanX * rootChord * 0.6,
-      0.11,
-      rIn * sin0 + tanZ * rootChord * 0.6
-    )
-
-    const angleMid = baseAngle + 0.09
-    const cm = Math.cos(angleMid)
-    const sm = Math.sin(angleMid)
-    const tmX = -sm
-    const tmZ = cm
-    const pM0 = addVertex(
-      rMid * cm - tmX * midChord * 0.35,
-      -0.08,
-      rMid * sm - tmZ * midChord * 0.35
-    )
-    const pM1 = addVertex(
-      rMid * cm + tmX * midChord * 0.65,
-      0.14,
-      rMid * sm + tmZ * midChord * 0.65
-    )
-
-    const angleTip = baseAngle + 0.16
-    const ct = Math.cos(angleTip)
-    const st = Math.sin(angleTip)
-    const ttX = -st
-    const ttZ = ct
-    const pT0 = addVertex(
-      rOut * ct - ttX * tipChord * 0.3,
-      -0.05,
-      rOut * st - ttZ * tipChord * 0.3,
-      true
-    )
-    const pT1 = addVertex(
-      rOut * ct + ttX * tipChord * 0.7,
-      0.16,
-      rOut * st + ttZ * tipChord * 0.7,
-      true
-    )
-
-    addFace([pR0, pR1, pM1, pM0], 'amethyst', true)
-    addFace([pM0, pM1, pT1, pT0], 'chrome', true)
-  }
-
-  // 5) 12 Precision Flange Bolts (6 top + 6 bottom on shroud face)
-  const boltPairs = 6
-  for (let i = 0; i < boltPairs; i++) {
-    const thetaTop = (i / boltPairs) * TAU + 0.2
-    const thetaBot = ((i + 0.5) / boltPairs) * TAU + 0.2
-    const rBolt = 0.955
-    addBox(
-      rBolt * Math.cos(thetaTop),
-      0.275,
-      rBolt * Math.sin(thetaTop),
-      0.036,
-      0.028,
-      0.036,
-      -thetaTop,
-      0,
-      'champagne'
-    )
-    addBox(
-      rBolt * Math.cos(thetaBot),
-      -0.275,
-      rBolt * Math.sin(thetaBot),
-      0.036,
-      0.028,
-      0.036,
-      -thetaBot,
-      0,
-      'champagne'
-    )
-  }
-
-  // 6) Symmetrical External Gimbal Yoke Arms & Base Mounting Block (gives distinct directional silhouette)
-  // Top clevis bridge + bearing block
-  addBox(0, 0.71, 0, 0.42, 0.06, 0.14, 0, 0, 'titanium')
-  addBox(0, 0.78, 0, 0.16, 0.04, 0.16, 0, 0, 'champagne')
-  // Left & Right side structural trunnions connecting yoke to central shroud
-  addBox(-1.22, 0.28, 0, 0.065, 0.35, 0.10, 0, -0.14, 'titanium')
-  addBox(1.22, 0.28, 0, 0.065, 0.35, 0.10, 0, 0.14, 'titanium')
-  // Upper diagonal yoke struts locked cleanly into clevis bridge and side trunnions
-  addBox(-0.78, 0.64, 0, 0.44, 0.055, 0.09, 0, 0.19, 'chrome')
-  addBox(0.78, 0.64, 0, 0.44, 0.055, 0.09, 0, -0.19, 'chrome')
-  // Trunnion pivot pins into shroud rib band
-  addBox(-1.14, 0, 0, 0.09, 0.08, 0.08, 0, 0, 'champagne')
-  addBox(1.14, 0, 0, 0.09, 0.08, 0.08, 0, 0, 'champagne')
-  // Lower heavy base plate & mounting lugs
-  addBox(0, -0.73, 0, 0.56, 0.055, 0.34, 0, 0, 'slateDark')
-  addBox(-0.42, -0.68, 0.22, 0.06, 0.025, 0.06, 0, 0, 'champagne')
-  addBox(0.42, -0.68, 0.22, 0.06, 0.025, 0.06, 0, 0, 'champagne')
-  addBox(-0.42, -0.68, -0.22, 0.06, 0.025, 0.06, 0, 0, 'champagne')
-  addBox(0.42, -0.68, -0.22, 0.06, 0.025, 0.06, 0, 0, 'champagne')
-
-  // Compute exact local bounding box for physics/bounds mode
-  let minX = Infinity
-  let maxX = -Infinity
-  let minY = Infinity
-  let maxY = -Infinity
-  let minZ = Infinity
-  let maxZ = -Infinity
-  for (let i = 0; i < vertices.length; i++) {
-    const v = vertices[i]
-    if (v.x < minX) minX = v.x
-    if (v.x > maxX) maxX = v.x
-    if (v.y < minY) minY = v.y
-    if (v.y > maxY) maxY = v.y
-    if (v.z < minZ) minZ = v.z
-    if (v.z > maxZ) maxZ = v.z
-  }
-
-  const bboxCorners = [
-    [minX, minY, minZ],
-    [maxX, minY, minZ],
-    [maxX, maxY, minZ],
-    [minX, maxY, minZ],
-    [minX, minY, maxZ],
-    [maxX, minY, maxZ],
-    [maxX, maxY, maxZ],
-    [minX, maxY, maxZ],
-  ]
-
-  const bboxEdges = [
-    [0, 1],
-    [1, 2],
-    [2, 3],
-    [3, 0],
-    [4, 5],
-    [5, 6],
-    [6, 7],
-    [7, 4],
-    [0, 4],
-    [1, 5],
-    [2, 6],
-    [3, 7],
-  ]
-
-  return {
-    vertices,
-    faces,
-    edges,
-    bboxCorners,
-    bboxEdges,
-    bounds: { minX, maxX, minY, maxY, minZ, maxZ },
-  }
-}
-
-// Reference CAD floor grid in 3D space (sits underneath y = -0.84)
-function buildFloorGrid() {
-  const lines = []
-  const y = -0.84
-  const extent = 1.65
-  const steps = 6
-  for (let i = -steps; i <= steps; i++) {
-    const pos = (i / steps) * extent
-    const isMajor = i === 0 || Math.abs(i) === steps
-    lines.push({ a: [-extent, y, pos], b: [extent, y, pos], isMajor })
-    lines.push({ a: [pos, y, -extent], b: [pos, y, extent], isMajor })
-  }
-  return lines
-}
-
-// ============================================================================
-// Lighting & Projection Pipeline
+// Lighting Constants
 // ============================================================================
 
 const LIGHT_KEY = normalize3(-0.46, 0.72, 0.52)
@@ -509,20 +76,23 @@ const LIGHT_BOUNCE = normalize3(0.18, -0.75, 0.35)
 const VIEW_DIR = [0, 0, 1]
 
 export default function RenderBuildCanvas({
-  mode = 0,
+  mode = 2,
+  modelId = 'robot-arm',
   language = 'es',
 }) {
   const containerRef = useRef(null)
   const canvasRef = useRef(null)
+  const renderFnRef = useRef(null)
 
   const stateRef = useRef({
-    rotMat: createInitialOrientation(),
+    modelId,
+    rotMat: createInitialOrientation(modelId),
     velX: 0,
     velY: 0,
     isDragging: false,
     lastPointerX: 0,
     lastPointerY: 0,
-    mode: 0,
+    mode,
     isVisible: false,
     prefersReducedMotion: false,
     needsDraw: true,
@@ -533,7 +103,6 @@ export default function RenderBuildCanvas({
   })
 
   const [isDraggingUI, setIsDraggingUI] = useState(false)
-  const renderFnRef = useRef(null)
 
   // Keep latest mode synced with ref & request instant redraw
   useEffect(() => {
@@ -542,11 +111,26 @@ export default function RenderBuildCanvas({
     renderFnRef.current?.()
   }, [mode])
 
+  // Switch active 3D assembly cleanly and frame at ideal 3/4 orientation
+  useEffect(() => {
+    const s = stateRef.current
+    s.modelId = modelId
+    s.mesh = getEngineeringModel(modelId)
+    s.floorGrid = buildFloorGrid(s.mesh.floorY)
+    s.rotMat = createInitialOrientation(modelId)
+    s.velX = 0
+    s.velY = 0
+    s.needsDraw = true
+    renderFnRef.current?.()
+  }, [modelId])
+
   const handleResetView = useCallback(() => {
-    stateRef.current.rotMat = createInitialOrientation()
-    stateRef.current.velX = 0
-    stateRef.current.velY = 0
-    stateRef.current.needsDraw = true
+    const s = stateRef.current
+    s.rotMat = createInitialOrientation(s.modelId)
+    s.velX = 0
+    s.velY = 0
+    s.needsDraw = true
+    renderFnRef.current?.()
   }, [])
 
   useEffect(() => {
@@ -558,8 +142,8 @@ export default function RenderBuildCanvas({
     if (!ctx) return
 
     if (!stateRef.current.mesh) {
-      stateRef.current.mesh = buildEngineeringAssembly()
-      stateRef.current.floorGrid = buildFloorGrid()
+      stateRef.current.mesh = getEngineeringModel(stateRef.current.modelId)
+      stateRef.current.floorGrid = buildFloorGrid(stateRef.current.mesh.floorY)
     }
 
     const mql = window.matchMedia?.('(prefers-reduced-motion: reduce)')
@@ -611,7 +195,6 @@ export default function RenderBuildCanvas({
     }
     document.addEventListener('visibilitychange', handleVisibility)
 
-    // Transform & project single 3D point
     const transformAndProject = (x, y, z, m, cx, cy, focal, camDist) => {
       const tx = m[0] * x + m[1] * y + m[2] * z
       const ty = m[3] * x + m[4] * y + m[5] * z
@@ -631,17 +214,19 @@ export default function RenderBuildCanvas({
 
     const renderFrame = () => {
       const s = stateRef.current
+      if (!s.mesh) return
+
       const w = s.cssWidth
       const h = s.cssHeight
       const cx = w * 0.5
       const cy = h * 0.50
       const minDim = Math.min(w, h)
-      const camDist = 4.65
-      const focal = minDim * 1.24
+      const camDist = 4.75
+      const focal = minDim * (s.modelId === 'turbine' ? 1.26 : 1.44)
 
       ctx.clearRect(0, 0, w, h)
 
-      // Subtle atmospheric studio radial backdrop
+      // Atmospheric studio backdrop gradient
       const bgGrad = ctx.createRadialGradient(cx, cy, minDim * 0.04, cx, cy, minDim * 0.78)
       if (s.mode === 0) {
         bgGrad.addColorStop(0, 'rgba(56, 189, 248, 0.09)')
@@ -662,7 +247,6 @@ export default function RenderBuildCanvas({
       const m = s.rotMat
       const { vertices, faces, bboxCorners, bboxEdges } = s.mesh
 
-      // Transform all vertices once
       const tv = new Array(vertices.length)
       for (let i = 0; i < vertices.length; i++) {
         const v = vertices[i]
@@ -670,8 +254,8 @@ export default function RenderBuildCanvas({
         tv[i].isKey = v.isKey
       }
 
-      // Draw 3D rotating floor reference grid first (for depth perception)
-      if (s.mode === 0 || s.mode === 1) {
+      // 3D perspective floor reference grid in wireframe / physics inspection modes
+      if ((s.mode === 0 || s.mode === 1) && s.floorGrid) {
         ctx.lineCap = 'round'
         for (let i = 0; i < s.floorGrid.length; i++) {
           const line = s.floorGrid[i]
@@ -693,9 +277,7 @@ export default function RenderBuildCanvas({
         }
       }
 
-      // ======================================================================
-      // MODE 0: MALLA & TOPOLOGÍA (WIREFRAME WITH HIDDEN-EDGE DEPTH & NODES)
-      // ======================================================================
+      // MODE 0: Wireframe & Structural Topology
       if (s.mode === 0) {
         const frontEdges = new Set()
         const allFaceEdges = []
@@ -706,7 +288,6 @@ export default function RenderBuildCanvas({
           const p1 = tv[f.indices[1]]
           const p2 = tv[f.indices[2]]
 
-          // 3D normal Z component in rotated space
           const ux = p1.tx - p0.tx
           const uy = p1.ty - p0.ty
           const vx = p2.tx - p0.tx
@@ -725,7 +306,7 @@ export default function RenderBuildCanvas({
           }
         }
 
-        // First draw back-facing occluded wireframe edges (dashed & recessed)
+        // Hidden back-face lines (dashed & recessed)
         const drawn = new Set()
         ctx.save()
         ctx.setLineDash([3, 4])
@@ -744,7 +325,7 @@ export default function RenderBuildCanvas({
         ctx.stroke()
         ctx.restore()
 
-        // Slight solid semi-transparent dark interior occlusion so front cage stands out cleanly
+        // Slight dark depth fill so foreground mesh reads crisply over back lines
         const sortedForDepth = []
         for (let i = 0; i < faces.length; i++) {
           const f = faces[i]
@@ -779,7 +360,7 @@ export default function RenderBuildCanvas({
           ctx.fill()
         }
 
-        // Draw crisp front-facing topological edges
+        // Front-facing topological edges
         const drawnFront = new Set()
         ctx.lineCap = 'round'
         for (let i = 0; i < allFaceEdges.length; i++) {
@@ -800,7 +381,7 @@ export default function RenderBuildCanvas({
           ctx.stroke()
         }
 
-        // Draw key structural vertex control points
+        // Structural vertex nodes
         for (let i = 0; i < tv.length; i++) {
           const pt = tv[i]
           if (!pt.isKey || pt.tz < -0.55) continue
@@ -814,10 +395,7 @@ export default function RenderBuildCanvas({
           ctx.fill()
         }
       } else {
-        // ====================================================================
-        // MODE 1 (NORMALS / BOUNDS) & MODE 2 (PBR & PRODUCTION)
-        // Z-sorted Painter's Algorithm Solid Rendering
-        // ====================================================================
+        // MODE 1 (Normals / Bounds) & MODE 2 (PBR & Production)
         const drawList = []
         for (let i = 0; i < faces.length; i++) {
           const f = faces[i]
@@ -855,13 +433,7 @@ export default function RenderBuildCanvas({
           }
           avgZ /= f.indices.length
 
-          drawList.push({
-            f,
-            nx,
-            ny,
-            nz,
-            avgZ,
-          })
+          drawList.push({ f, nx, ny, nz, avgZ })
         }
 
         drawList.sort((a, b) => a.avgZ - b.avgZ)
@@ -871,58 +443,61 @@ export default function RenderBuildCanvas({
 
           let r, g, b
           if (s.mode === 1) {
-            // Mode 1: Authentic Tangent/View-Space RGB Normal Map Shading
             const nr = clamp01(nx * 0.5 + 0.5)
             const ng = clamp01(ny * 0.5 + 0.5)
             const nb = clamp01(nz * 0.45 + 0.55)
-            // Subtle directional shading to preserve clear 3D edge readability
-            const shade = 0.78 + 0.22 * clamp01(nx * LIGHT_KEY[0] + ny * LIGHT_KEY[1] + nz * LIGHT_KEY[2])
+            const shade =
+              0.78 + 0.22 * clamp01(nx * LIGHT_KEY[0] + ny * LIGHT_KEY[1] + nz * LIGHT_KEY[2])
             r = Math.round((24 + nr * 218) * shade)
             g = Math.round((28 + ng * 212) * shade)
             b = Math.round((55 + nb * 200) * shade)
           } else {
-            // Mode 2: PBR Metallic / Anodized Material Response
             const mat = MATERIALS[f.material] || MATERIALS.titanium
             const nDotK = Math.max(0, nx * LIGHT_KEY[0] + ny * LIGHT_KEY[1] + nz * LIGHT_KEY[2])
             const nDotR = Math.max(0, nx * LIGHT_RIM[0] + ny * LIGHT_RIM[1] + nz * LIGHT_RIM[2])
-            const nDotB = Math.max(0, nx * LIGHT_BOUNCE[0] + ny * LIGHT_BOUNCE[1] + nz * LIGHT_BOUNCE[2])
+            const nDotB = Math.max(
+              0,
+              nx * LIGHT_BOUNCE[0] + ny * LIGHT_BOUNCE[1] + nz * LIGHT_BOUNCE[2]
+            )
 
-            // Half-vector Blinn-Phong specular for key light
-            const hx = normalize3(LIGHT_KEY[0] + VIEW_DIR[0], LIGHT_KEY[1] + VIEW_DIR[1], LIGHT_KEY[2] + VIEW_DIR[2])
+            const hx = normalize3(
+              LIGHT_KEY[0] + VIEW_DIR[0],
+              LIGHT_KEY[1] + VIEW_DIR[1],
+              LIGHT_KEY[2] + VIEW_DIR[2]
+            )
             const nDotH = Math.max(0, nx * hx[0] + ny * hx[1] + nz * hx[2])
             const spec = Math.pow(nDotH, mat.shininess) * mat.specPower
-
-            // Fresnel rim reflection (view direction = +Z)
             const fresnel = Math.pow(clamp01(1 - Math.abs(nz)), 2.4) * 0.42
+            const emissiveBoost = f.material === 'opticCyan' ? 0.25 : 0
 
             r = Math.min(
               255,
               Math.round(
                 mat.ambient[0] +
-                  mat.base[0] * (nDotK * 0.92 + nDotB * 0.16) +
+                  mat.base[0] * (nDotK * 0.92 + nDotB * 0.16 + emissiveBoost) +
                   mat.specular[0] * spec +
-                  168 * nDotR * 0.32 +
-                  210 * fresnel * 0.25
+                  168 * nDotR * 0.28 +
+                  210 * fresnel * 0.24
               )
             )
             g = Math.min(
               255,
               Math.round(
                 mat.ambient[1] +
-                  mat.base[1] * (nDotK * 0.92 + nDotB * 0.14) +
+                  mat.base[1] * (nDotK * 0.92 + nDotB * 0.14 + emissiveBoost) +
                   mat.specular[1] * spec +
-                  85 * nDotR * 0.22 +
-                  195 * fresnel * 0.25
+                  85 * nDotR * 0.20 +
+                  195 * fresnel * 0.24
               )
             )
             b = Math.min(
               255,
               Math.round(
                 mat.ambient[2] +
-                  mat.base[2] * (nDotK * 0.95 + nDotB * 0.12) +
+                  mat.base[2] * (nDotK * 0.95 + nDotB * 0.12 + emissiveBoost) +
                   mat.specular[2] * spec +
-                  247 * nDotR * 0.45 +
-                  240 * fresnel * 0.35
+                  247 * nDotR * 0.42 +
+                  240 * fresnel * 0.34
               )
             )
           }
@@ -939,13 +514,12 @@ export default function RenderBuildCanvas({
           const fillCol = `rgb(${r}, ${g}, ${b})`
           ctx.fillStyle = fillCol
           ctx.fill()
-          // 0.7px matching stroke eliminates sub-pixel polygon seams while giving crisp PBR finish
           ctx.lineWidth = 0.75
           ctx.strokeStyle = s.mode === 1 ? 'rgba(255,255,255,0.16)' : fillCol
           ctx.stroke()
         }
 
-        // Mode 1 Extra Overlays: Synchronous 3D Bounding Box & XYZ Origin Axis Vectors
+        // Bounding Box & Synchronized XYZ Local Axis Vectors in Mode 1
         if (s.mode === 1) {
           const pCorners = bboxCorners.map(([bx, by, bz]) =>
             transformAndProject(bx, by, bz, m, cx, cy, focal, camDist)
@@ -964,18 +538,16 @@ export default function RenderBuildCanvas({
           ctx.stroke()
           ctx.restore()
 
-          // Highlight the 8 bounding corner brackets
           ctx.fillStyle = '#e6d5b8'
           for (let i = 0; i < pCorners.length; i++) {
             ctx.fillRect(pCorners[i].sx - 2, pCorners[i].sy - 2, 4, 4)
           }
 
-          // Synchronous Local 3D XYZ Basis Axes extending cleanly from model center
           const origin = transformAndProject(0, 0, 0, m, cx, cy, focal, camDist)
           const axes = [
-            { label: 'X', vec: [1.55, 0, 0], color: '#f87171' },
+            { label: 'X', vec: [1.52, 0, 0], color: '#f87171' },
             { label: 'Y', vec: [0, 1.18, 0], color: '#4ade80' },
-            { label: 'Z', vec: [0, 0, 1.55], color: '#60a5fa' },
+            { label: 'Z', vec: [0, 0, 1.52], color: '#60a5fa' },
           ]
 
           for (let a = 0; a < axes.length; a++) {
@@ -998,7 +570,6 @@ export default function RenderBuildCanvas({
             ctx.strokeStyle = axis.color
             ctx.stroke()
 
-            // Arrowhead dot + axis label
             ctx.beginPath()
             ctx.arc(tip.sx, tip.sy, 3.2, 0, TAU)
             ctx.fillStyle = axis.color
@@ -1033,7 +604,6 @@ export default function RenderBuildCanvas({
         let moved = false
 
         if (!s.isDragging) {
-          // Apply rotational inertia decay
           if (Math.abs(s.velX) > 0.0005 || Math.abs(s.velY) > 0.0005) {
             const ry = mat3RotateY(s.velY)
             const rx = mat3RotateX(s.velX)
@@ -1043,7 +613,6 @@ export default function RenderBuildCanvas({
             s.velY *= damp
             moved = true
           } else if (!s.prefersReducedMotion) {
-            // Subtle calm turntable idle motion
             s.rotMat = mat3Mul(mat3RotateY(0.32 * dt), s.rotMat)
             moved = true
           }
@@ -1058,7 +627,6 @@ export default function RenderBuildCanvas({
       rafId = requestAnimationFrame(tick)
     }
 
-    // Assign ref and perform initial synchronous size + draw so frame 1 is never empty
     renderFnRef.current = renderFrame
     handleResize()
     rafId = requestAnimationFrame(tick)
@@ -1073,7 +641,6 @@ export default function RenderBuildCanvas({
     }
   }, [])
 
-  // Pointer drag interaction for free 360-degree 3D tumbling
   const handlePointerDown = (e) => {
     const s = stateRef.current
     s.isDragging = true
@@ -1097,11 +664,11 @@ export default function RenderBuildCanvas({
     const rotYDelta = dx * sensitivity
     const rotXDelta = dy * sensitivity
 
-    // Screen-space horizontal drag rotates around world Y; vertical drag rotates around world X
     s.rotMat = mat3Mul(mat3RotateY(rotYDelta), mat3Mul(mat3RotateX(rotXDelta), s.rotMat))
     s.velY = rotYDelta * 0.72
     s.velX = rotXDelta * 0.72
     s.needsDraw = true
+    renderFnRef.current?.()
   }
 
   const handlePointerUp = (e) => {
@@ -1118,6 +685,19 @@ export default function RenderBuildCanvas({
     : 'Drag to rotate 3D model 360°'
   const resetLabel = es ? 'Restablecer ángulo' : 'Reset angle'
 
+  const ariaModelName =
+    modelId === 'lidar-drone'
+      ? es
+        ? 'dron autónomo LiDAR cuadricóptero'
+        : 'autonomous LiDAR quadcopter drone'
+      : modelId === 'turbine'
+        ? es
+          ? 'ensamblaje mecánico de turbina axial CNC'
+          : 'CNC axial turbine mechanical assembly'
+        : es
+          ? 'brazo robótico industrial articulado de 6 ejes'
+          : '6-axis articulated industrial robotic arm'
+
   return (
     <div
       ref={containerRef}
@@ -1132,15 +712,14 @@ export default function RenderBuildCanvas({
         role="img"
         aria-label={
           es
-            ? 'Visor 3D interactivo de ensamblaje mecánico de turbina industrial'
-            : 'Interactive 3D viewer of an industrial turbine mechanical assembly'
+            ? `Visor 3D interactivo de ${ariaModelName}`
+            : `Interactive 3D viewer of ${ariaModelName}`
         }
         className={`block h-full w-full touch-none ${
           isDraggingUI ? 'cursor-grabbing' : 'cursor-grab'
         }`}
       />
 
-      {/* Discrete Reset Orientation control */}
       <button
         type="button"
         onClick={handleResetView}
@@ -1152,7 +731,6 @@ export default function RenderBuildCanvas({
         <span className="hidden sm:inline">{resetLabel}</span>
       </button>
 
-      {/* Discrete bottom corner interaction hint */}
       <div className="pointer-events-none absolute bottom-3.5 left-3.5 z-10 inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-obsidian/70 px-2.5 py-1.5 text-[11px] font-medium text-silver-muted backdrop-blur-md">
         <Move className="h-3.5 w-3.5 text-synx-champagne" aria-hidden="true" />
         <span>{dragHint}</span>

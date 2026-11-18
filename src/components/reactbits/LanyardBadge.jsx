@@ -17,14 +17,15 @@ export default function LanyardBadge({
   bandColor = '#5227ff',
   accentColor = '#a855f7',
   photo = null,
-  avatar = null,
+  avatarUrl = null,
   initials = 'SX',
-  details = {},
   className = '',
 }) {
   const containerRef = useRef(null);
   const [isFlipped, setIsFlipped] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
+  const [imgError, setImgError] = useState(false);
+  const resolvedPhoto = avatarUrl || photo;
 
   // Physics state
   const stateRef = useRef({
@@ -419,14 +420,11 @@ export default function LanyardBadge({
             }}
           />
 
-          {/* Top Header: Badge Slot & Brand */}
+          {/* Top Header: Brand */}
           <div className="relative z-10 flex items-center justify-between pt-1">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span className="text-[10px] font-mono tracking-widest text-emerald-300 uppercase">
-                {id}
-              </span>
-            </div>
+            <span className="text-[10px] font-semibold tracking-wider text-indigo-300 uppercase">
+              INGENIERÍA
+            </span>
             <span className="text-[10px] font-semibold tracking-wider text-white/50 uppercase">
               SYNX LAB
             </span>
@@ -437,13 +435,20 @@ export default function LanyardBadge({
             {/* Holographic Ring Avatar */}
             <div className="relative mb-3 flex items-center justify-center">
               <div
-                className="w-18 h-18 rounded-2xl flex items-center justify-center overflow-hidden font-bold text-xl text-white shadow-xl border border-white/20"
+                className="group w-18 h-18 rounded-2xl flex items-center justify-center overflow-hidden font-bold text-xl text-white shadow-xl border border-white/20"
                 style={{
                   background: `linear-gradient(135deg, ${bandColor} 0%, #1e1b38 100%)`,
                 }}
               >
-                {photo ? (
-                  <img src={photo} alt="" className="h-full w-full object-cover grayscale" />
+                {resolvedPhoto && !imgError ? (
+                  <img
+                    src={resolvedPhoto}
+                    alt={name}
+                    loading="lazy"
+                    decoding="async"
+                    onError={() => setImgError(true)}
+                    className="h-full w-full object-cover grayscale contrast-110 group-hover:grayscale-0 transition-all duration-300"
+                  />
                 ) : (
                   initials
                 )}

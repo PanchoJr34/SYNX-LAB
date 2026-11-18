@@ -1,128 +1,261 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
 import { useAppSettings } from '../../context/AppSettings'
-import BlurText from '../reactbits/BlurText'
 import CountUp from '../reactbits/CountUp'
-
-const EASE = [0.23, 1, 0.32, 1]
+import SpotlightCard from '../reactbits/SpotlightCard'
+import SmartImage from '../reactbits/SmartImage'
 
 export function Showcase() {
   const { language } = useAppSettings()
   const isEn = language === 'en'
-  const reduce = useReducedMotion()
+  const [activeStep, setActiveStep] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
+
+  useEffect(() => {
+    if (isPaused) return
+    const timer = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % 4)
+    }, 3500)
+    return () => clearInterval(timer)
+  }, [isPaused])
 
   const t = isEn
     ? {
-        eyebrow: 'Case study',
-        title: 'From reports lost between shifts to full shop-floor traceability',
-        body: 'On manufacturing lines, reporting a machine stop over WhatsApp or on loose sheets means nobody knows how long the failure lasted or who handled it when the audit comes. We replaced that flow with a web app linked to a QR code on every machine.',
+        eyebrow: 'REAL PLANT CASE STUDY',
+        titleStart: 'Say goodbye to machine stops ',
+        titleHighlight: 'reported over WhatsApp',
+        body: 'When a failure is reported on paper or chat, nobody knows how long the line stood still. We install QR codes per machine to track every work order in real time.',
         metrics: [
-          { count: 5, prefix: '', suffix: ' min', text: 'Average time to assign a technician after the machine QR is scanned.' },
-          { count: 100, prefix: '', suffix: '% digital', text: 'Logs with photo evidence, unique folio and e-signature.' },
-          { isBadge: true, value: 'NOM-059 / ISO 9001', text: 'History ready to export for quality audits, no paper folders.' },
+          {
+            count: 5,
+            suffix: ' min',
+            text: 'To assign a technician after scanning the QR.',
+          },
+          {
+            count: 100,
+            suffix: '%',
+            text: 'Digital with photo, folio, and on-screen sign-off.',
+          },
+          {
+            isBadge: true,
+            value: 'ISO / NOM',
+            text: 'Ready for NOM-059 and ISO 9001 audits.',
+          },
         ],
         stepsTitle: 'How it works on the floor',
         steps: [
-          { title: 'The operator scans the machine QR', text: 'From their phone, nothing to install. The report already knows the machine, line and shift.' },
-          { title: 'The available technician is assigned', text: 'They get the work order with photos and priority; the clock starts right then.' },
-          { title: 'The repair is documented', text: 'Root cause, parts, photo evidence and sign-off from whoever receives the machine.' },
-          { title: "It's audit-ready", text: 'Every order has a folio and exports by machine, period or technician.' },
+          {
+            code: '01',
+            title: 'Machine scan:',
+            text: 'The operator scans the QR from their phone with no apps to install.',
+          },
+          {
+            code: '02',
+            title: 'Technician alert:',
+            text: 'The work order arrives with photos and the timer starts immediately.',
+          },
+          {
+            code: '03',
+            title: 'Verified closure:',
+            text: 'Spare parts, photos, and sign-off are logged on screen.',
+          },
+          {
+            code: '04',
+            title: 'Audit history:',
+            text: 'Everything is stored by machine and shift, ready to export.',
+          },
         ],
       }
     : {
-        eyebrow: 'Caso de estudio',
-        title: 'De reportes perdidos en turno a trazabilidad completa en piso',
-        body: 'En líneas de manufactura, reportar un paro de máquina por WhatsApp o en hojas sueltas provoca que nadie sepa cuánto duró la falla ni quién la atendió al llegar la auditoría. Reemplazamos ese flujo con una aplicación web conectada a códigos QR en cada equipo.',
+        eyebrow: 'CASO REAL EN PLANTA',
+        titleStart: 'Adiós a los paros de máquina ',
+        titleHighlight: 'reportados por WhatsApp',
+        body: 'Cuando una falla se reporta en papel o por chat, nadie sabe cuánto tiempo estuvo parada la línea. Instalamos códigos QR por máquina para controlar cada orden en tiempo real.',
         metrics: [
-          { count: 5, prefix: '', suffix: ' min', text: 'Tiempo promedio de asignación de técnico desde que se escanea el QR en máquina.' },
-          { count: 100, prefix: '', suffix: '% digital', text: 'Bitácoras con evidencia fotográfica, folio único y firma electrónica.' },
-          { isBadge: true, value: 'NOM-059 / ISO 9001', text: 'Historial listo para exportar en auditorías de calidad sin buscar carpetas físicas.' },
+          {
+            count: 5,
+            suffix: ' min',
+            text: 'Para asignar técnico tras escanear el QR.',
+          },
+          {
+            count: 100,
+            suffix: '%',
+            text: 'Digital con foto, folio y firma en pantalla.',
+          },
+          {
+            isBadge: true,
+            value: 'ISO / NOM',
+            text: 'Listo para auditorías NOM-059 e ISO 9001.',
+          },
         ],
         stepsTitle: 'Cómo funciona en planta',
         steps: [
-          { title: 'El operador escanea el QR de la máquina', text: 'Desde su celular, sin instalar nada. El reporte ya sabe qué equipo, línea y turno es.' },
-          { title: 'Se asigna al técnico disponible', text: 'Recibe la orden con fotos y prioridad; el tiempo empieza a contar en ese momento.' },
-          { title: 'Se documenta la reparación', text: 'Causa, refacciones, evidencia fotográfica y firma de quien recibe el equipo.' },
-          { title: 'Queda listo para auditoría', text: 'Cada orden tiene folio y se exporta por equipo, periodo o técnico.' },
+          {
+            code: '01',
+            title: 'Escaneo en máquina:',
+            text: 'El operador escanea el QR desde su celular sin instalar apps.',
+          },
+          {
+            code: '02',
+            title: 'Alerta al técnico:',
+            text: 'Llega la orden con foto y empieza a correr el tiempo.',
+          },
+          {
+            code: '03',
+            title: 'Cierre con evidencia:',
+            text: 'Se registran refacciones, fotos y firma de conformidad.',
+          },
+          {
+            code: '04',
+            title: 'Historial para auditoría:',
+            text: 'Todo queda guardado por equipo y turno listo para exportar.',
+          },
         ],
       }
 
   const reveal = (delay = 0) => ({
-    initial: reduce ? { opacity: 0 } : { opacity: 0, y: 14 },
-    whileInView: reduce ? { opacity: 1 } : { opacity: 1, y: 0 },
-    viewport: { once: true, margin: '-60px' },
-    transition: { duration: 0.5, ease: EASE, delay },
+    initial: { opacity: 0, y: 14 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: '-50px' },
+    transition: { duration: 0.35, ease: 'easeOut', delay },
   })
 
+  const progressPercentage = ((activeStep + 1) / 4) * 100
+
   return (
-    <section id="showcase" className="py-24 md:py-32">
+    <section id="showcase" className="relative py-20 md:py-24">
+      <div id="caso-real" className="absolute -top-24" aria-hidden="true" />
+
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid gap-16 lg:grid-cols-2 lg:gap-20">
-          <motion.div {...reveal()}>
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-14">
+          {/* Izquierda: Título directo, párrafo de 2 líneas y las 3 tarjetas de métricas alineadas */}
+          <motion.div {...reveal()} className="lg:col-span-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-400">
               {t.eyebrow}
             </p>
-            <div className="mt-4">
-              <BlurText
-                as="h2"
-                cinematic
-                text={t.title}
-                highlight={isEn ? 'full shop-floor traceability' : 'trazabilidad completa en piso'}
-                highlightClassName="text-white"
-                blur={12}
-                offsetY={14}
-                duration={0.9}
-                delay={60}
-                className="font-display text-3xl font-semibold tracking-tight text-white text-balance md:text-5xl leading-[1.08]"
-              />
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white text-balance md:text-5xl leading-[1.12]">
+              {t.titleStart}
+              <span className="bg-gradient-to-br from-white via-zinc-100 to-indigo-300 bg-clip-text text-transparent">
+                {t.titleHighlight}
+              </span>
+            </h2>
+            <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-zinc-300">
+              {t.body}
+            </p>
+
+            {/* 3 métricas en tarjetas compactas de cristal con la misma altura y alineación */}
+            <dl className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3 items-stretch">
+              {t.metrics.map((m) => (
+                <SpotlightCard
+                  key={m.text}
+                  className="rounded-xl p-4 bg-white/[0.03] backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
+                >
+                  <div className="flex h-full flex-col justify-between gap-2.5">
+                    <dd className="text-2xl sm:text-3xl font-bold tracking-tight text-white tabular-nums whitespace-nowrap">
+                      {m.isBadge ? (
+                        <span className="bg-gradient-to-r from-white to-indigo-200 bg-clip-text text-transparent">
+                          {m.value}
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-baseline">
+                          <CountUp from={0} to={m.count} duration={1.4} />
+                          <span className="text-indigo-300">{m.suffix}</span>
+                        </span>
+                      )}
+                    </dd>
+                    <dt className="text-xs sm:text-sm leading-snug text-zinc-300">
+                      {m.text}
+                    </dt>
+                  </div>
+                </SpotlightCard>
+              ))}
+            </dl>
+
+            {/* Fotografía de caso real en piso de planta */}
+            <div className="mt-7 overflow-hidden rounded-2xl border border-white/10 bg-[#11111a] shadow-[0_12px_36px_rgba(0,0,0,0.5)]">
+              <div className="relative aspect-[16/9] w-full overflow-hidden">
+                <SmartImage
+                  src="/images/photos/planta-qr.webp"
+                  fallbackSrc="/images/projects/proy-crm.webp"
+                  alt={isEn ? 'Plant telemetry & work order tablet' : 'Telemetría y órdenes de trabajo en planta'}
+                  imgClassName="h-full w-full object-cover"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11111a] via-transparent to-transparent" />
+              </div>
             </div>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-zinc-400">{t.body}</p>
           </motion.div>
 
-          <div>
-            <motion.h3 {...reveal()} className="text-sm font-semibold text-white">
+          {/* Derecha: Línea del tiempo 01 a 04 auto-animada e interactiva */}
+          <div
+            className="lg:col-span-6"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
+            <motion.h3
+              {...reveal()}
+              className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-400"
+            >
               {t.stepsTitle}
             </motion.h3>
-            <ol className="mt-8 space-y-8 border-l border-white/10 pl-6">
-              {t.steps.map((s, i) => (
-                <motion.li
-                  key={s.title}
-                  {...reveal(0.06 * (i + 1))}
-                  className="group relative transition-transform duration-200 hover:translate-x-1"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[29px] top-1.5 h-2 w-2 rounded-full bg-zinc-500 ring-4 ring-obsidian transition-colors group-hover:bg-purple-400"
-                  />
-                  <p className="text-base font-medium text-white group-hover:text-purple-200 transition-colors">
-                    {s.title}
-                  </p>
-                  <p className="mt-1 text-sm leading-relaxed text-zinc-400">{s.text}</p>
-                </motion.li>
-              ))}
-            </ol>
+
+            <div className="relative mt-6 pl-8">
+              {/* Barra vertical base */}
+              <div
+                aria-hidden="true"
+                className="absolute left-[7px] top-3 bottom-3 w-0.5 rounded-full bg-white/10 overflow-hidden"
+              >
+                {/* Barra vertical con gradiente animado */}
+                <div
+                  className="w-full bg-gradient-to-b from-indigo-400 via-violet-500 to-cyan-400 transition-all duration-500 ease-out"
+                  style={{ height: `${progressPercentage}%` }}
+                />
+              </div>
+
+              <ol className="space-y-3.5">
+                {t.steps.map((s, i) => {
+                  const isActive = activeStep === i
+                  return (
+                    <motion.li
+                      key={s.code}
+                      {...reveal(0.05 * (i + 1))}
+                      onMouseEnter={() => setActiveStep(i)}
+                      onClick={() => setActiveStep(i)}
+                      className={`group relative rounded-xl p-4 backdrop-blur-xl transition-all duration-300 cursor-pointer ${
+                        isActive
+                          ? 'bg-indigo-500/10 border border-indigo-500/30 translate-x-1 shadow-[0_8px_28px_rgba(79,70,229,0.2)]'
+                          : 'bg-white/[0.03] border border-white/10 hover:bg-white/[0.05]'
+                      }`}
+                    >
+                      {/* Círculo indicador en la línea */}
+                      <span
+                        aria-hidden="true"
+                        className={`absolute -left-[31px] top-5 h-3.5 w-3.5 rounded-full transition-all duration-300 ${
+                          isActive
+                            ? 'bg-indigo-500 ring-4 ring-indigo-500/25 scale-110 shadow-[0_0_14px_rgba(99,102,241,0.9)]'
+                            : 'bg-zinc-600 ring-4 ring-[#06060e] group-hover:bg-indigo-400'
+                        }`}
+                      />
+
+                      <div className="flex flex-wrap items-baseline gap-2">
+                        <span
+                          className={`font-mono text-xs font-bold transition-colors ${
+                            isActive ? 'text-indigo-300' : 'text-indigo-400/80'
+                          }`}
+                        >
+                          {s.code}
+                        </span>
+                        <span className="text-sm sm:text-base font-semibold text-white">
+                          {s.title}
+                        </span>
+                        <span className="text-sm text-zinc-300">{s.text}</span>
+                      </div>
+                    </motion.li>
+                  )
+                })}
+              </ol>
+            </div>
           </div>
         </div>
-
-        <motion.dl {...reveal(0.1)} className="mt-20 grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-3">
-          {t.metrics.map((m) => (
-            <div
-              key={m.text}
-              className="group flex flex-col-reverse border-t border-white/10 pt-6 transition-colors hover:border-purple-500/30"
-            >
-              <dt className="mt-2 max-w-xs text-sm leading-relaxed text-zinc-400">{m.text}</dt>
-              <dd className="text-3xl font-semibold tracking-tight text-white tabular-nums">
-                {m.isBadge ? (
-                  <span>{m.value}</span>
-                ) : (
-                  <span className="flex items-baseline gap-1">
-                    <CountUp from={0} to={m.count} duration={1.6} />
-                    <span className="text-xl font-normal text-zinc-400">{m.suffix}</span>
-                  </span>
-                )}
-              </dd>
-            </div>
-          ))}
-        </motion.dl>
       </div>
     </section>
   )
