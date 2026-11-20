@@ -27,7 +27,6 @@ export const TEAM_MEMBERS = [
     links: {
       linkedin: 'https://www.linkedin.com/in/francisco-j-214254355/',
       github: 'https://github.com/PanchoJr34',
-      cv: 'https://cv-digital-802.pages.dev',
     },
   },
   {
