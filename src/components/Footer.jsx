@@ -6,6 +6,7 @@ import { COPY, CONTACT_EMAIL } from '../content/synx'
 import { useAppSettings } from '../context/AppSettings'
 import { Link, navigate, navigateToHash } from '../router'
 import { WHATSAPP_NUMBERS } from '../whatsapp'
+import LoopingBlobButton from './reactbits/LoopingBlobButton'
 
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950'
@@ -15,52 +16,50 @@ const FOOTER_COLUMNS = {
     {
       title: 'Servicios',
       links: [
-        { label: 'Software a la Medida y Planta', to: '/servicios/software-a-la-medida' },
-        { label: 'Automatización e IA Aplicada', to: '/servicios/automatizacion-ia' },
-        { label: 'Desarrollo Web y Tiendas en Línea', to: '/servicios/desarrollo-web-ecommerce' },
-        { label: 'Catálogos 3D y Realidad Aumentada', to: '/servicios/catalogos-3d-ar' },
-        { label: 'Infraestructura TI e ISO 9001', to: '/servicios/infraestructura-iso-9001' },
-        { label: 'Mantenimiento y Soporte Técnico', to: '/servicios/mantenimiento-soporte' },
+        { label: 'Software a la medida y plantas', to: '/servicios/software-a-la-medida' },
+        { label: 'Automatización e IA', to: '/servicios/automatizacion-ia' },
+        { label: 'Sitios web y tiendas en línea', to: '/servicios/desarrollo-web-ecommerce' },
+        { label: 'Catálogos 3D y realidad aumentada', to: '/servicios/catalogos-3d-ar' },
+        { label: 'Redes, TI e ISO 9001', to: '/servicios/infraestructura-iso-9001' },
+        { label: 'Mantenimiento y soporte técnico', to: '/servicios/mantenimiento-soporte' },
       ],
     },
     {
       title: 'Estudio',
       links: [
-        { label: 'Portafolio de Proyectos', href: '#projects' },
-        { label: 'Equipo de Ingeniería', href: '#equipo' },
-        { label: 'Por qué elegir SYNX LAB', href: '#respaldo' },
+        { label: 'Proyectos', href: '#projects' },
+        { label: 'Por qué SYNX LAB', href: '#respaldo' },
         { label: 'Mentorías 1 a 1', to: '/mentorias' },
       ],
     },
     {
       title: 'Contacto',
-      links: [{ label: 'Cotizar proyecto', href: '#contact' }],
+      links: [{ label: 'Cotiza tu proyecto', href: '#contact' }],
     },
   ],
   en: [
     {
       title: 'Services',
       links: [
-        { label: 'Custom Software & Plant Floor', to: '/servicios/software-a-la-medida' },
-        { label: 'Process Automation & AI', to: '/servicios/automatizacion-ia' },
-        { label: 'Web Development & E-Commerce', to: '/servicios/desarrollo-web-ecommerce' },
-        { label: '3D Catalogs & Augmented Reality', to: '/servicios/catalogos-3d-ar' },
-        { label: 'IT Infrastructure & ISO 9001', to: '/servicios/infraestructura-iso-9001' },
-        { label: 'Maintenance & Tech Support', to: '/servicios/mantenimiento-soporte' },
+        { label: 'Custom software and plant floor', to: '/servicios/software-a-la-medida' },
+        { label: 'Automation and AI', to: '/servicios/automatizacion-ia' },
+        { label: 'Websites and online stores', to: '/servicios/desarrollo-web-ecommerce' },
+        { label: '3D catalogs and augmented reality', to: '/servicios/catalogos-3d-ar' },
+        { label: 'IT, networks and ISO 9001', to: '/servicios/infraestructura-iso-9001' },
+        { label: 'Maintenance and tech support', to: '/servicios/mantenimiento-soporte' },
       ],
     },
     {
       title: 'Studio',
       links: [
-        { label: 'Project Portfolio', href: '#projects' },
-        { label: 'Engineering Team', href: '#equipo' },
-        { label: 'Why Choose SYNX LAB', href: '#respaldo' },
-        { label: '1-on-1 Mentoring', to: '/mentorias' },
+        { label: 'Projects', href: '#projects' },
+        { label: 'Why SYNX LAB', href: '#respaldo' },
+        { label: '1-on-1 mentoring', to: '/mentorias' },
       ],
     },
     {
       title: 'Contact',
-      links: [{ label: 'Quote project', href: '#contact' }],
+      links: [{ label: 'Get a quote', href: '#contact' }],
     },
   ],
 }
@@ -87,7 +86,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative z-10 overflow-hidden border-t border-white/10 bg-[#05050b]/90 backdrop-blur-xl text-zinc-400">
+    <footer className="relative z-10 overflow-hidden border-t border-white/10 bg-[#05050b]/[0.96] md:bg-[#05050b]/90 md:backdrop-blur-xl text-zinc-400">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Conversion strip */}
         <div className="flex flex-col gap-8 border-b border-white/10 py-12 md:flex-row md:items-center md:justify-between">
@@ -95,13 +94,11 @@ export default function Footer() {
             {t.footer.ctaQuestion}
           </h2>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a
+            <LoopingBlobButton
               href="#contact"
               onClick={navigateToHash('#contact')}
-              className={`inline-flex items-center justify-center rounded-lg bg-white px-6 py-3 font-medium text-zinc-950 transition-colors duration-200 hover:bg-zinc-200 ${FOCUS_RING}`}
-            >
-              {t.footer.ctaButton}
-            </a>
+              label={t.footer.ctaButton}
+            />
             {CONTACT_EMAIL ? (
               <button
                 type="button"
@@ -147,7 +144,7 @@ export default function Footer() {
                     href={num.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-2 rounded-full border border-white/10 px-3.5 py-1.5 text-xs font-medium text-zinc-400 transition-colors duration-200 hover:border-white/25 hover:text-white ${FOCUS_RING}`}
+                    className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/10 px-3.5 py-1.5 text-xs font-medium text-zinc-400 transition-colors duration-200 hover:border-white/25 hover:text-white sm:min-h-0 ${FOCUS_RING}`}
                   >
                     <MessageCircle size={13} aria-hidden="true" />
                     <span>{num.label}</span>
@@ -163,13 +160,13 @@ export default function Footer() {
                 <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
                   {column.title}
                 </h3>
-                <ul className="mt-4 space-y-2.5">
+                <ul className="mt-4 space-y-0.5 sm:space-y-2.5">
                   {column.links.map((link) => (
                     <li key={`${column.title}-${link.label}`}>
                       {link.to ? (
                         <Link
                           to={link.to}
-                          className={`inline-block rounded-sm py-0.5 text-sm text-zinc-400 transition-colors duration-200 hover:text-white ${FOCUS_RING}`}
+                          className={`inline-flex min-h-[44px] items-center rounded-sm py-0.5 text-sm text-zinc-400 transition-colors duration-200 hover:text-white sm:min-h-0 ${FOCUS_RING}`}
                         >
                           {link.label}
                         </Link>
@@ -177,7 +174,7 @@ export default function Footer() {
                         <a
                           href={link.href}
                           onClick={navigateToHash(link.href)}
-                          className={`inline-block rounded-sm py-0.5 text-sm text-zinc-400 transition-colors duration-200 hover:text-white ${FOCUS_RING}`}
+                          className={`inline-flex min-h-[44px] items-center rounded-sm py-0.5 text-sm text-zinc-400 transition-colors duration-200 hover:text-white sm:min-h-0 ${FOCUS_RING}`}
                         >
                           {link.label}
                         </a>
@@ -201,7 +198,7 @@ export default function Footer() {
               <Link
                 key={item.to}
                 to={item.to}
-                className={`rounded-sm transition-colors duration-200 hover:text-white ${FOCUS_RING}`}
+                className={`inline-flex min-h-[44px] items-center rounded-sm transition-colors duration-200 hover:text-white sm:min-h-0 ${FOCUS_RING}`}
               >
                 {item.label}
               </Link>

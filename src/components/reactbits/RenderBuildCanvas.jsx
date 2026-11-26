@@ -83,6 +83,7 @@ export default function RenderBuildCanvas({
   const containerRef = useRef(null)
   const canvasRef = useRef(null)
   const renderFnRef = useRef(null)
+  const wakeRef = useRef(null)
 
   const stateRef = useRef({
     modelId,
@@ -185,6 +186,7 @@ export default function RenderBuildCanvas({
         const entry = entries[0]
         stateRef.current.isVisible = Boolean(entry?.isIntersecting)
         stateRef.current.needsDraw = true
+        wakeRef.current?.()
       },
       { threshold: 0.05 }
     )
@@ -192,6 +194,7 @@ export default function RenderBuildCanvas({
 
     const handleVisibility = () => {
       stateRef.current.needsDraw = true
+      wakeRef.current?.()
     }
     document.addEventListener('visibilitychange', handleVisibility)
 
@@ -600,7 +603,13 @@ export default function RenderBuildCanvas({
       const s = stateRef.current
       const activeWindow = s.isVisible && !document.hidden
 
-      if (activeWindow) {
+      // Stop the clock while offscreen or hidden; observers wake it again.
+      if (!activeWindow) {
+        rafId = null
+        return
+      }
+
+      {
         let moved = false
 
         if (!s.isDragging) {
@@ -628,11 +637,17 @@ export default function RenderBuildCanvas({
     }
 
     renderFnRef.current = renderFrame
+    wakeRef.current = () => {
+      if (rafId) return
+      lastTime = performance.now()
+      rafId = requestAnimationFrame(tick)
+    }
     handleResize()
     rafId = requestAnimationFrame(tick)
 
     return () => {
       renderFnRef.current = null
+      wakeRef.current = null
       if (rafId) cancelAnimationFrame(rafId)
       resizeObserver.disconnect()
       intersectionObserver.disconnect()
@@ -715,7 +730,7 @@ export default function RenderBuildCanvas({
             ? `Visor 3D interactivo de ${ariaModelName}`
             : `Interactive 3D viewer of ${ariaModelName}`
         }
-        className={`block h-full w-full touch-none ${
+        className={`block h-full w-full touch-pan-y md:touch-none ${
           isDraggingUI ? 'cursor-grabbing' : 'cursor-grab'
         }`}
       />

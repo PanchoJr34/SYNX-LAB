@@ -53,7 +53,6 @@ const COPY = {
     cards: [
       {
         id: 'simulators',
-        num: '01',
         title: 'Simuladores y Mundos en Unity y Roblox (+16M visitas)',
         subtitle: 'Unity & Roblox Studio · Caso real: Mexico Contemporary Studios',
         description:
@@ -68,7 +67,6 @@ const COPY = {
       },
       {
         id: 'webar',
-        num: '02',
         title: 'Realidad Aumentada (WebAR) y Catálogos 3D Interactivos',
         subtitle: 'Visualización de productos a escala real desde el navegador',
         description:
@@ -83,7 +81,6 @@ const COPY = {
       },
       {
         id: 'industrial-3d',
-        num: '03',
         title: 'Modelado 3D Industrial y Visualización de Activos',
         subtitle: 'Desde el plano CAD hasta el modelo listo para web o motor gráfico',
         description:
@@ -139,7 +136,6 @@ const COPY = {
     cards: [
       {
         id: 'simulators',
-        num: '01',
         title: 'Game Development from Scratch & Technical Simulators',
         subtitle: 'Unity & Roblox Studio · Custom mechanics, physics, and interactive worlds',
         description:
@@ -154,7 +150,6 @@ const COPY = {
       },
       {
         id: 'webar',
-        num: '02',
         title: 'Augmented Reality (WebAR) & Interactive 3D Catalogs',
         subtitle: 'Inspect true-scale products directly from any mobile browser',
         description:
@@ -169,7 +164,6 @@ const COPY = {
       },
       {
         id: 'industrial-3d',
-        num: '03',
         title: 'Industrial 3D Modeling & Asset Visualization',
         subtitle: 'From CAD schematics to browser- or engine-ready production meshes',
         description:
@@ -242,7 +236,7 @@ export default function Lab3D() {
             <div className="flex flex-col gap-3">
               {/* 3D Model Selector */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 shrink-0">
+                <span className="text-xs font-mono uppercase tracking-wider text-zinc-400 shrink-0">
                   {t.viewer.modelTablistLabel}:
                 </span>
                 <div
@@ -259,9 +253,9 @@ export default function Lab3D() {
                         role="radio"
                         aria-checked={isSelected}
                         onClick={() => setActiveModel(item.id)}
-                        className={`rounded-xl px-3.5 py-2 text-xs font-mono font-medium transition-all sm:whitespace-nowrap ${
+                        className={`inline-flex min-h-[44px] items-center justify-center rounded-xl px-3.5 py-2 text-xs font-mono font-medium transition-all sm:min-h-0 sm:whitespace-nowrap ${
                           isSelected
-                            ? 'border border-synx-champagne/40 bg-synx-champagne/15 text-synx-champagne shadow-inner'
+                            ? 'border border-indigo-400/50 bg-indigo-500/20 text-indigo-200 shadow-inner'
                             : 'border border-transparent text-zinc-400 hover:text-silver hover:bg-white/[0.04]'
                         }`}
                       >
@@ -274,7 +268,7 @@ export default function Lab3D() {
 
               {/* Instant 3-Mode Visualization Selector */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 shrink-0">
+                <span className="text-xs font-mono uppercase tracking-wider text-zinc-400 shrink-0">
                   {t.viewer.tablistLabel}:
                 </span>
                 <div
@@ -292,7 +286,7 @@ export default function Lab3D() {
                         role="tab"
                         aria-selected={isSelected}
                         onClick={() => setActiveMode(index)}
-                        className={`flex items-center justify-center sm:justify-start gap-2 rounded-xl px-4 py-2 text-xs font-medium transition-all sm:whitespace-nowrap ${
+                        className={`flex min-h-[44px] items-center justify-center sm:min-h-0 sm:justify-start gap-2 rounded-xl px-4 py-2 text-xs font-medium transition-all sm:whitespace-nowrap ${
                           isSelected
                             ? 'bg-synx-purple text-white shadow-lg shadow-synx-purple/25'
                             : 'text-silver-muted hover:text-silver hover:bg-white/[0.04]'
@@ -322,7 +316,7 @@ export default function Lab3D() {
             <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-3xl">
               {currentMode.description}
             </p>
-            <p className="shrink-0 font-mono text-[11px] text-zinc-400">
+            <p className="shrink-0 font-mono text-xs text-zinc-400">
               {t.viewer.engineNote}
             </p>
           </div>
@@ -347,10 +341,7 @@ export default function Lab3D() {
                       imgClassName="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                     />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11111a] via-transparent to-transparent" />
-                    <span className="absolute bottom-2.5 left-3 rounded-md border border-white/20 bg-black/75 px-2 py-0.5 font-mono text-[11px] font-semibold text-white backdrop-blur-md">
-                      {card.num}
-                    </span>
-                    <div className="absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-xl border hairline bg-black/70 text-synx-champagne backdrop-blur-md">
+                    <div className="absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-xl border hairline bg-black/70 text-indigo-400 backdrop-blur-md">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </div>
                   </div>
@@ -358,7 +349,7 @@ export default function Lab3D() {
                   <h3 className="font-display text-xl font-bold tracking-tight text-silver [text-wrap:balance]">
                     {card.title}
                   </h3>
-                  <p className="mt-1.5 text-xs font-medium text-synx-champagne">
+                  <p className="mt-1.5 text-xs font-medium text-indigo-400">
                     {card.subtitle}
                   </p>
 
@@ -373,7 +364,7 @@ export default function Lab3D() {
                         className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300 leading-relaxed"
                       >
                         <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-synx-purple-light"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-indigo-300"
                           aria-hidden="true"
                         />
                         <span>{bullet}</span>
@@ -387,7 +378,7 @@ export default function Lab3D() {
                     {card.stack.map((tech) => (
                       <li
                         key={tech}
-                        className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[11px] font-mono text-zinc-300"
+                        className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-xs font-mono text-zinc-300"
                       >
                         {tech}
                       </li>

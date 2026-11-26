@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import { useRoute } from './router'
+import { useAppSettings } from './context/AppSettings'
 import ScrollProgress from './components/ScrollProgress'
 import ScrollToTop from './components/ScrollToTop'
 import Navbar from './components/Navbar'
@@ -10,9 +12,10 @@ import Hero from './components/Hero'
 import TechStack from './components/sections/TechStack'
 import AboutSynx from './components/sections/AboutSynx'
 import Solutions from './components/sections/Solutions'
+import VideoShowcase from './components/sections/VideoShowcase'
 import Projects from './components/Projects'
-import TeamLanyard from './components/sections/TeamLanyard'
 import CallToAction from './components/CallToAction'
+import HelloSteps from './components/sections/HelloSteps'
 import Footer from './components/Footer'
 import ServicePage from './pages/ServicePage'
 import MentoriasPage from './pages/MentoriasPage'
@@ -27,8 +30,30 @@ function SectionDivider() {
   )
 }
 
+const BASE_TITLE = 'Software a la medida en Jiutepec y Cuernavaca | SYNX LAB'
+const PAGE_TITLES = {
+  '/servicios': { es: 'Servicios', en: 'Services' },
+  '/portafolio': { es: 'Proyectos', en: 'Projects' },
+  '/contacto': { es: 'Contacto', en: 'Contact' },
+  '/mentorias': { es: 'Mentorías', en: 'Mentoring' },
+  '/terminos': { es: 'Términos y condiciones', en: 'Terms and conditions' },
+  '/privacidad': { es: 'Aviso de privacidad', en: 'Privacy notice' },
+}
+
+// Título de la pestaña por ruta e idioma (SEO y pestañas del navegador).
+function useDocumentTitle(path) {
+  const { language } = useAppSettings()
+  useEffect(() => {
+    const lang = language === 'en' ? 'en' : 'es'
+    const service = SERVICE_PAGES[path]
+    const name = service?.[lang]?.breadcrumbName ?? PAGE_TITLES[path]?.[lang]
+    document.title = name ? `${name} | SYNX LAB` : BASE_TITLE
+  }, [path, language])
+}
+
 export default function App() {
   const path = useRoute()
+  useDocumentTitle(path)
 
   if (path === '/terminos') return <TermsPage />
   if (path === '/privacidad') return <PrivacyPage />
@@ -40,7 +65,7 @@ export default function App() {
   const isMentoriasPage = path === '/mentorias'
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#06060e] text-silver">
+    <div className="relative min-h-svh overflow-x-clip bg-[#06060e] text-silver">
       <ParallaxBackdrop />
       <ScrollProgress />
       <ScrollToTop />
@@ -77,9 +102,11 @@ export default function App() {
             <SectionDivider />
             <Solutions />
             <SectionDivider />
+            <VideoShowcase />
+            <SectionDivider />
             <Projects />
             <SectionDivider />
-            <TeamLanyard />
+            <HelloSteps />
             <SectionDivider />
             <CallToAction />
           </>

@@ -30,7 +30,7 @@ const TERMS_CONTENT = {
       },
       {
         h: '5. Servicios Presenciales en Morelos',
-        p: 'Los servicios de instalación física (CCTV, cableado estructurado, cómputo) están disponibles exclusivamente para clientes ubicados dentro del estado de Morelos, México (incluyendo Cuernavaca, Jiutepec, CIVAC y zonas industriales aledañas). Cualquier visita técnica fuera de esta cobertura requiere una cotización especial y no está garantizada.',
+        p: 'Los servicios de instalación física (CCTV, cableado estructurado, cómputo) están disponibles exclusivamente para clientes ubicados dentro del estado de Morelos, México (incluyendo Jiutepec, Cuernavaca y alrededores). Cualquier visita técnica fuera de esta cobertura requiere una cotización especial y no está garantizada.',
       },
       {
         h: '6. Limitación de Responsabilidad',
@@ -71,7 +71,7 @@ const TERMS_CONTENT = {
       },
       {
         h: '5. On-Site Services in Morelos',
-        p: 'Physical installation services (CCTV, structured cabling, computers) are available exclusively to clients located within Morelos state, Mexico (including Cuernavaca, Jiutepec, CIVAC, and nearby industrial zones). Any technical visit outside this coverage requires a special quote and is not guaranteed.',
+        p: 'Physical installation services (CCTV, structured cabling, computers) are available exclusively to clients located within Morelos state, Mexico (including Jiutepec, Cuernavaca, and nearby areas). Any technical visit outside this coverage requires a special quote and is not guaranteed.',
       },
       {
         h: '6. Limitation of Liability',
@@ -149,7 +149,7 @@ export default function TermsModal({ isOpen, onClose }) {
               duration: shouldReduceMotion ? 0 : 0.25,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="relative flex flex-col w-full max-w-2xl max-h-[85vh] rounded-3xl border border-white/10 bg-[#0c0a18]/95 backdrop-blur-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_30px_rgba(168,85,247,0.18)] overflow-hidden text-left"
+            className="relative flex flex-col w-full max-w-2xl max-h-[85dvh] rounded-3xl border border-white/10 bg-[#0c0a18]/95 backdrop-blur-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_30px_rgba(168,85,247,0.18)] overflow-hidden text-left"
           >
             {/* Top specular glow */}
             <div
@@ -181,14 +181,14 @@ export default function TermsModal({ isOpen, onClose }) {
                 type="button"
                 onClick={onClose}
                 aria-label={t.closeBtn}
-                className="h-8 w-8 rounded-full bg-white/[0.05] border border-white/10 hover:bg-white/[0.1] hover:text-white text-silver transition-colors flex items-center justify-center cursor-pointer"
+                className="h-11 w-11 shrink-0 rounded-full bg-white/[0.05] border border-white/10 hover:bg-white/[0.1] hover:text-white text-silver transition-colors flex items-center justify-center cursor-pointer"
               >
                 <X size={16} />
               </button>
             </div>
 
             {/* Modal Content - Scrollable */}
-            <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5 text-sm text-silver/90 leading-relaxed [scrollbar-width:thin] [scrollbar-color:rgba(230,213,184,0.3)_transparent]">
+            <div className="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-6 space-y-5 text-sm text-silver/90 leading-relaxed [scrollbar-width:thin] [scrollbar-color:rgba(230,213,184,0.3)_transparent]">
               {t.sections.map((sec) => (
                 <div
                   key={sec.h}
@@ -210,7 +210,7 @@ export default function TermsModal({ isOpen, onClose }) {
               <button
                 type="button"
                 onClick={handleGoToFullPage}
-                className="inline-flex items-center gap-2 text-xs font-medium text-champagne hover:text-white transition-colors cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-2 text-xs font-medium text-champagne hover:text-white transition-colors cursor-pointer sm:min-h-0"
               >
                 <span>{t.fullPageBtn}</span>
                 <ExternalLink size={13} />
@@ -219,7 +219,7 @@ export default function TermsModal({ isOpen, onClose }) {
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full sm:w-auto px-5 py-2 rounded-full bg-champagne text-obsidian text-xs font-semibold hover:brightness-105 active:scale-95 transition-all shadow-md cursor-pointer"
+                className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-5 py-2 rounded-full bg-champagne text-obsidian text-xs font-semibold hover:brightness-105 active:scale-95 transition-all shadow-md cursor-pointer"
               >
                 {t.closeBtn}
               </button>

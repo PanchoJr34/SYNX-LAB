@@ -30,14 +30,18 @@ export default function DappledLight({ className = '' }) {
     const io = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting
+        if (visible && !rafId) rafId = requestAnimationFrame(draw)
       },
       { threshold: 0.05 }
     )
     io.observe(canvas)
 
     const draw = () => {
+      if (!visible || document.hidden) {
+        rafId = 0
+        return
+      }
       rafId = requestAnimationFrame(draw)
-      if (!visible) return
 
       if (!shouldReduceMotion) t += 0.008
       const w = canvas.width
@@ -74,9 +78,14 @@ export default function DappledLight({ className = '' }) {
       }
     }
 
+    const onVisibility = () => {
+      if (!document.hidden && visible && !rafId) rafId = requestAnimationFrame(draw)
+    }
+    document.addEventListener('visibilitychange', onVisibility)
     rafId = requestAnimationFrame(draw)
     return () => {
       cancelAnimationFrame(rafId)
+      document.removeEventListener('visibilitychange', onVisibility)
       ro.disconnect()
       io.disconnect()
     }

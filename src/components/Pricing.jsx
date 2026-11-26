@@ -258,8 +258,8 @@ export default function Pricing() {
                 <div className="mt-6 border-t border-white/10 pt-5">
                   <p className="text-xs sm:text-sm leading-relaxed text-zinc-400">
                     {language === 'en'
-                      ? 'On-site care in Morelos & central Mexico, remote nationwide.'
-                      : 'Atención presencial en Morelos y zona centro; remota en todo México.'}
+                      ? 'On-site in Morelos; remote across Mexico.'
+                      : 'En sitio en Morelos; a distancia en todo México.'}
                   </p>
                 </div>
               </div>

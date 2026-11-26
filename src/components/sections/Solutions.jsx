@@ -19,93 +19,87 @@ const SERVICE_ICONS = [Code2, Bot, Globe, Box, Network, LifeBuoy]
 
 const COPY = {
   es: {
-    eyebrow: 'Líneas de negocio',
-    headingStart: 'Soluciones de ingeniería para ',
-    headingHighlight: 'resolver tu operación',
+    eyebrow: 'Servicios',
+    headingStart: 'Qué podemos construir ',
+    headingHighlight: 'para tu empresa',
     subheading:
-      'Desde la automatización de tu ERP y sistemas en planta hasta tiendas en línea, catálogos 3D e infraestructura física.',
-    ctaLabel: 'Explorar servicio',
+      'Trabajamos con comercios, consultorios, escuelas, servicios y fábricas. Hacemos tu página web, tu tienda en línea o el sistema que tu negocio necesita.',
+    ctaLabel: 'Ver qué incluye',
     cards: [
       {
         id: 'servicio-software-planta',
-        code: '01',
         to: '/servicios/software-a-la-medida',
         image: '/images/services/srv-software.webp',
-        title: 'Software a la Medida y Sistemas en Planta',
+        title: 'Software a la medida',
         description:
-          'Construimos plataformas adaptadas a la operación diaria de tu planta u oficina, sin licencias por usuario.',
+          'Hacemos tu CRM, ERP, punto de venta o app móvil a la medida, sin pagar licencia por usuario.',
         checks: [
-          'CRMs de mantenimiento y control de producción',
-          'Portales internos de RRHH y evaluaciones',
-          'Lectura QR, escáneres 1D/2D e impresoras Zebra',
+          'CRM y ERP pensados para cómo trabaja tu negocio',
+          'Puntos de venta con control de inventario',
+          'Apps móviles, códigos QR y lectores de código de barras',
         ],
       },
       {
         id: 'servicio-automatizacion-ia',
-        code: '02',
         to: '/servicios/automatizacion-ia',
         image: '/images/services/srv-ia.webp',
-        title: 'Automatización de Procesos e IA Aplicada',
+        title: 'Automatización con IA',
         description:
-          'Eliminamos la captura manual conectando tus sistemas actuales con robots en Python y agentes de IA.',
+          'Conectamos las herramientas que ya usas para que dejes de capturar a mano, con programas automáticos y agentes de IA.',
         checks: [
-          'Extracción automática de tu ERP a reportes diarios',
-          'Agentes de IA entrenados con tus documentos',
-          'Clasificación automática de correos y cotizaciones',
+          'Reportes automáticos desde tus sistemas o tu Excel',
+          'Agentes de IA que aprenden de tus documentos',
+          'Correos, cotizaciones y pedidos ordenados solos',
         ],
       },
       {
         id: 'servicio-desarrollo-web',
-        code: '03',
         to: '/servicios/desarrollo-web-ecommerce',
         image: '/images/services/srv-ecommerce.webp',
-        title: 'Desarrollo Web y Tiendas en Línea',
+        title: 'Landing pages, sitios y tiendas en línea',
         description:
-          'Sitios corporativos y tiendas en línea veloces, listas para cobrar, facturar y posicionar en Google.',
+          'Hacemos landing pages, sitios web y tiendas en línea rápidos, listos para vender, facturar y aparecer en Google.',
         checks: [
-          'Diseño rápido optimizado para móvil y SEO',
-          'Pagos con Stripe, Mercado Pago, SPEI y OXXO',
-          'Facturación automática CFDI 4.0 e inventario',
+          'Landing pages y sitios que cargan rápido en el celular',
+          'Tiendas con pagos por Stripe, Mercado Pago, SPEI y OXXO',
+          'Facturación CFDI 4.0 e inventario automáticos',
         ],
       },
       {
         id: 'servicio-catalogos-3d',
-        code: '04',
         to: '/servicios/catalogos-3d-ar',
         image: '/images/services/srv-3d.webp',
-        title: 'Catálogos 3D y Realidad Aumentada',
+        title: 'Catálogos 3D y realidad aumentada',
         description:
-          'Muestra tus productos a escala real desde el navegador del celular sin instalar aplicaciones.',
+          'Tus clientes ven tus productos a escala real desde el navegador del celular, sin instalar nada.',
         checks: [
-          'Catálogos web con Realidad Aumentada (WebAR)',
+          'Catálogos web con realidad aumentada (WebAR)',
           'Simuladores interactivos en Unity y Roblox',
-          'Modelado 3D industrial desde planos CAD',
+          'Modelado 3D industrial a partir de planos CAD',
         ],
       },
       {
         id: 'servicio-infraestructura-ti',
-        code: '05',
         to: '/servicios/infraestructura-iso-9001',
         image: '/images/services/srv-infra.webp',
-        title: 'Infraestructura TI, Redes e ISO 9001',
+        title: 'Redes e ISO 9001',
         description:
-          'Conectamos el software con los equipos físicos de tu planta y documentamos tus procesos normativos.',
+          'Instalamos tu red, cableado y servidores, y documentamos tus procesos para auditorías y normas.',
         checks: [
-          'SITE, cableado estructurado, switches y CCTV',
-          'Manuales operativos y PNOs para ISO 9001',
-          'Bitácoras digitales auditables bajo NOM-059',
+          'Cableado, switches, cuarto de servidores y cámaras',
+          'Manuales operativos y procedimientos para ISO 9001',
+          'Atención en sitio en Morelos y a distancia en todo México',
         ],
       },
       {
         id: 'servicio-mantenimiento-soporte',
-        code: '06',
         to: '/servicios/mantenimiento-soporte',
         image: '/images/services/srv-soporte.webp',
-        title: 'Mantenimiento, Soporte y Capacitación',
+        title: 'Soporte y capacitación',
         description:
-          'Cuidamos la estabilidad de tus servidores, bases de datos y capacitamos a tu equipo.',
+          'Cuidamos tus servidores y bases de datos, resolvemos fallas y capacitamos a tu equipo.',
         checks: [
-          'Pólizas preventivas, respaldos y seguridad cloud',
+          'Pólizas preventivas, respaldos y seguridad en la nube',
           'Optimización de bases de datos MySQL y SQL',
           'Capacitación grabada y soporte técnico directo',
         ],
@@ -113,95 +107,89 @@ const COPY = {
     ],
   },
   en: {
-    eyebrow: 'Business lines',
-    headingStart: 'Engineering solutions to ',
-    headingHighlight: 'run your operation',
+    eyebrow: 'Services',
+    headingStart: 'What we can build ',
+    headingHighlight: 'for your company',
     subheading:
-      'From ERP automation and shop-floor platforms to e-commerce stores, 3D/WebAR catalogs, and physical IT infrastructure.',
-    ctaLabel: 'Explore service',
+      'We work with shops, clinics, schools, service businesses and factories. We build your website, your online store or the system your business needs.',
+    ctaLabel: "See what's included",
     cards: [
       {
         id: 'servicio-software-planta',
-        code: '01',
         to: '/servicios/software-a-la-medida',
         image: '/images/services/srv-software.webp',
-        title: 'Custom Software & Plant Systems',
+        title: 'Custom software',
         description:
-          'We build platforms tailored to your daily plant or office operation with zero per-seat fees.',
+          'We build your CRM, ERP, point of sale or mobile app around your business, with no per-user license fees.',
         checks: [
-          'Maintenance CRMs and production control',
-          'Internal HR portals and staff evaluations',
-          'QR codes, 1D/2D scanners, and Zebra printers',
+          'CRM and ERP built around how your business works',
+          'Point of sale with inventory control',
+          'Mobile apps, QR codes and barcode scanners',
         ],
       },
       {
         id: 'servicio-automatizacion-ia',
-        code: '02',
         to: '/servicios/automatizacion-ia',
         image: '/images/services/srv-ia.webp',
-        title: 'Process Automation & Applied AI',
+        title: 'Automation with AI',
         description:
-          'We eliminate manual data entry by connecting your existing systems with Python bots and AI agents.',
+          'We connect the tools you already use so you stop typing data by hand, with automated scripts and AI agents.',
         checks: [
-          'Automated ERP extraction into daily reports',
-          'AI agents trained on your company docs',
-          'Automated email and quote classification',
+          'Automatic reports from your systems or your Excel files',
+          'AI agents that learn from your documents',
+          'Emails, quotes and orders sorted automatically',
         ],
       },
       {
         id: 'servicio-desarrollo-web',
-        code: '03',
         to: '/servicios/desarrollo-web-ecommerce',
         image: '/images/services/srv-ecommerce.webp',
-        title: 'Corporate Web & Online Stores',
+        title: 'Landing pages, websites and online stores',
         description:
-          'High-speed corporate sites and online stores ready to accept payments, invoice, and rank on Google.',
+          'We build landing pages, websites and online stores that are fast and ready to sell, invoice and show up on Google.',
         checks: [
-          'Fast mobile design optimized for technical SEO',
-          'Stripe, Mercado Pago, SPEI, and OXXO payments',
-          'Automated CFDI 4.0 invoicing and inventory',
+          'Landing pages and sites that load fast on phones',
+          'Stores with payments by Stripe, Mercado Pago, SPEI and OXXO',
+          'Automatic CFDI 4.0 invoicing and inventory',
         ],
       },
       {
         id: 'servicio-catalogos-3d',
-        code: '04',
         to: '/servicios/catalogos-3d-ar',
         image: '/images/services/srv-3d.webp',
-        title: '3D Catalogs & Augmented Reality',
+        title: '3D catalogs and augmented reality',
         description:
-          'Showcase your products at true scale on any mobile browser with zero app installs.',
+          'Your customers see your products at real scale in their phone browser, with nothing to install.',
         checks: [
-          'Full-scale Augmented Reality (WebAR) catalogs',
-          'Interactive training simulators in Unity / Roblox',
-          'Precision industrial 3D modeling from CAD',
+          'Web catalogs with augmented reality (WebAR)',
+          'Interactive simulators in Unity and Roblox',
+          'Industrial 3D modeling from CAD drawings',
         ],
       },
       {
         id: 'servicio-infraestructura-ti',
-        code: '05',
         to: '/servicios/infraestructura-iso-9001',
         image: '/images/services/srv-infra.webp',
-        title: 'IT Infrastructure, Networks & ISO 9001',
+        title: 'Networks and ISO 9001',
         description:
-          'We bridge your software with physical hardware and document your compliance procedures.',
+          'We set up your network, cabling and servers, and document your processes for audits and standards.',
         checks: [
-          'Server rooms (SITE), cabling, switches & CCTV',
-          'Standard Operating Procedures for ISO 9001',
-          'Audit-ready digital logs for NOM-059',
+          'Cabling, switches, server room and cameras',
+          'Operating manuals and procedures for ISO 9001',
+          'On site in Morelos and remote across all of Mexico',
         ],
       },
       {
         id: 'servicio-mantenimiento-soporte',
-        code: '06',
         to: '/servicios/mantenimiento-soporte',
         image: '/images/services/srv-soporte.webp',
-        title: 'Maintenance, Support & Training',
+        title: 'Support and training',
         description:
-          'We keep your servers and databases running smoothly and train your staff to master them.',
+          'We look after your servers and databases, fix problems and train your team.',
         checks: [
-          'Preventive retainers, backups & cloud security',
-          'MySQL and SQL database query optimization',
-          'Recorded staff training and direct tech support',
+          'Preventive plans, backups and cloud security',
+          'MySQL and SQL database tuning',
+          'Recorded training and direct tech support',
         ],
       },
     ],
@@ -235,9 +223,9 @@ export function Solutions() {
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <p
           aria-hidden="true"
-          className="text-[7vw] md:text-[5.5rem] font-black uppercase tracking-tight text-white/[0.03] select-none pointer-events-none -mb-6 md:-mb-9 leading-none"
+          className="hidden text-[7vw] md:text-[5.5rem] font-black uppercase tracking-tight text-white/[0.03] select-none pointer-events-none -mb-6 md:-mb-9 leading-none"
         >
-          {language === 'en' ? 'SERVICES' : 'SERVICIOS'}
+          {language === 'en' ? 'Services' : 'Servicios'}
         </p>
 
         <motion.div
@@ -294,13 +282,10 @@ export function Solutions() {
                           src={card.image}
                           alt={card.title}
                           icon={Icon}
-                          label={card.code}
+                          label={card.title}
                           imgClassName="h-full w-full object-cover object-center"
                         />
                       </div>
-                      <span className="pointer-events-none absolute right-2.5 top-2.5 rounded-md border border-white/10 bg-black/70 px-2 py-0.5 font-mono text-[11px] font-semibold text-zinc-300 backdrop-blur-sm">
-                        {card.code}
-                      </span>
                     </div>
 
                     <h3 className="font-display text-xl font-semibold text-white leading-snug">
@@ -336,7 +321,7 @@ export function Solutions() {
                         e.stopPropagation()
                         handleOpenService(card.to)(e)
                       }}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-400 transition-colors group-hover:text-indigo-300 group/link"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-indigo-400 transition-colors group-hover:text-indigo-300 group/link sm:min-h-0"
                     >
                       <span>{t.ctaLabel}</span>
                       <ArrowRight

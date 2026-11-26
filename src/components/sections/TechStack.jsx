@@ -28,8 +28,8 @@ export function TechStack() {
   const { language } = useAppSettings()
   const label =
     language === 'en'
-      ? 'Technologies and cloud platforms we deploy in production'
-      : 'Tecnologías e infraestructura cloud que desplegamos en producción'
+      ? 'Tools we use to build and host your systems'
+      : 'Herramientas con las que construimos y alojamos tus sistemas'
 
   return (
     <section

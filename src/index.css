@@ -110,6 +110,7 @@ html {
   scroll-behavior: smooth;
   background: var(--bg-primary);
   -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -148,31 +149,18 @@ textarea {
   }
 }
 
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
 h1,
 h2 {
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: -0.015em !important;
-  word-spacing: 0.06em !important;
-}
-
-h3,
-h4,
-h5,
-h6,
-p,
-span,
-li,
-dt,
-dd,
-label {
-  letter-spacing: 0 !important;
-  word-spacing: 0.04em !important;
-}
-
-.uppercase {
-  letter-spacing: 0.14em !important;
-  word-spacing: 0.2em !important;
 }
 
 .animate-profile-swap {
@@ -203,7 +191,7 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--champagne-gold);
+  outline: 2px solid #818cf8;
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -213,7 +201,30 @@ textarea:focus-visible,
   will-change: transform;
 }
 
-.marquee[data-paused] .marquee-track,
-.marquee-hover:hover .marquee-track {
+.marquee[data-paused] .marquee-track {
   animation-play-state: paused;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marquee-hover:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track,
+  .animate-marquee,
+  .animate-aurora,
+  .animate-float,
+  .animate-shine,
+  [class*="animate-[aurora"],
+  [class*="animate-[float"],
+  [class*="animate-[shine"],
+  [class*="animate-[marquee"] {
+    animation-play-state: paused !important;
+  }
 }

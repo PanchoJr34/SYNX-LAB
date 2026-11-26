@@ -94,7 +94,8 @@ export default function Hero() {
             className="lg:col-span-7"
           >
             {eyebrow && (
-              <p className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-indigo-300">
+              <p className="flex items-center gap-3 text-sm font-medium text-zinc-400 sm:text-base">
+                <span aria-hidden="true" className="h-px w-8 bg-indigo-400/70" />
                 {eyebrow}
               </p>
             )}
@@ -102,16 +103,16 @@ export default function Hero() {
             <h1 className="mt-5 font-display text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
               {isEn ? (
                 <>
-                  We digitize your company’s operation.{' '}
+                  Custom software to get your business{' '}
                   <span className="bg-gradient-to-br from-white via-zinc-100 to-indigo-300 bg-clip-text text-transparent">
-                    Zero paper or manual data entry.
+                    off paper and manual data entry.
                   </span>
                 </>
               ) : (
                 <>
-                  Digitalizamos la operación de tu empresa.{' '}
+                  Software a la medida para que tu negocio{' '}
                   <span className="bg-gradient-to-br from-white via-zinc-100 to-indigo-300 bg-clip-text text-transparent">
-                    Sin papel ni captura manual.
+                    deje el papel y las capturas a mano.
                   </span>
                 </>
               )}
@@ -142,7 +143,7 @@ export default function Hero() {
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-medium text-zinc-200 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-white/30 hover:text-white"
               >
                 <span>
-                  {isEn ? 'Explore live projects' : 'Ver proyectos en producción'}
+                  {t.hero.ctaSecondary}
                 </span>
               </a>
             </div>

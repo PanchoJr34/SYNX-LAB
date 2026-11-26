@@ -32,3 +32,6 @@ firebase-debug.log
 *.njsproj
 *.sln
 *.sw?
+
+# Capturas temporales de herramientas
+.playwright-mcp/

@@ -4,20 +4,48 @@ import { ArrowUp } from 'lucide-react'
 import { navigateToHash } from '../router'
 
 export default function ScrollToTop() {
-  const [isVisible, setIsVisible] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [footerInView, setFooterInView] = useState(false)
 
   useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)')
     const toggleVisibility = () => {
-      if (window.scrollY > 300) {
-        setIsVisible(true)
-      } else {
-        setIsVisible(false)
-      }
+      // Móvil: solo tras ~1.5 pantallas; md+: umbral corto.
+      const threshold = mq.matches ? 300 : window.innerHeight * 1.5
+      setScrolled(window.scrollY > threshold)
     }
-
-    window.addEventListener('scroll', toggleVisibility)
-    return () => window.removeEventListener('scroll', toggleVisibility)
+    toggleVisibility()
+    window.addEventListener('scroll', toggleVisibility, { passive: true })
+    window.addEventListener('resize', toggleVisibility)
+    return () => {
+      window.removeEventListener('scroll', toggleVisibility)
+      window.removeEventListener('resize', toggleVisibility)
+    }
   }, [])
+
+  useEffect(() => {
+    let current = null
+    const io = new IntersectionObserver(([entry]) => setFooterInView(entry.isIntersecting), {
+      threshold: 0,
+    })
+    const attach = () => {
+      const footer = document.querySelector('footer')
+      if (footer === current) return
+      if (current) io.unobserve(current)
+      current = footer
+      if (footer) io.observe(footer)
+      else setFooterInView(false)
+    }
+    attach()
+    const mo = new MutationObserver(attach)
+    mo.observe(document.body, { childList: true, subtree: true })
+    return () => {
+      mo.disconnect()
+      io.disconnect()
+    }
+  }, [])
+
+  const isVisible = scrolled && !footerInView
 
   return (
     <AnimatePresence>
@@ -29,7 +57,7 @@ export default function ScrollToTop() {
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           onClick={(e) => navigateToHash('#top')(e)}
-          className="fixed bottom-24 right-5 z-40 flex h-11 w-11 items-center justify-center glass rounded-full border hairline text-champagne shadow-lg shadow-black/40 hover:text-white sm:bottom-20 sm:right-6"
+          className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] left-[calc(1.25rem+env(safe-area-inset-left,0px))] z-40 hidden h-11 w-11 min-h-11 min-w-11 items-center justify-center glass rounded-full border hairline text-indigo-300 md:flex shadow-lg shadow-black/40 hover:text-white md:bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:left-auto md:right-[calc(1.25rem+env(safe-area-inset-right,0px))]"
           aria-label="Volver arriba"
         >
           <ArrowUp size={20} />

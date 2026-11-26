@@ -18,30 +18,10 @@ export default function ParallaxBackdrop() {
         }}
       />
 
-      {/* Orbe 1: Índigo profundo */}
+      {/* Resplandor índigo sutil, estático, arriba */}
       <div
-        className="absolute -top-24 -left-24 h-[560px] w-[560px] rounded-full blur-[140px] animate-[aurora_18s_ease-in-out_infinite_alternate]"
-        style={{
-          background: 'rgba(79, 70, 229, 0.14)',
-        }}
-      />
-
-      {/* Orbe 2: Violeta atmosférico */}
-      <div
-        className="absolute top-[28%] -right-32 h-[620px] w-[620px] rounded-full blur-[140px] animate-[aurora_18s_ease-in-out_infinite_alternate]"
-        style={{
-          background: 'rgba(139, 92, 246, 0.11)',
-          animationDelay: '-6s',
-        }}
-      />
-
-      {/* Orbe 3: Cian oscuro */}
-      <div
-        className="absolute -bottom-32 left-[18%] h-[540px] w-[540px] rounded-full blur-[140px] animate-[aurora_18s_ease-in-out_infinite_alternate]"
-        style={{
-          background: 'rgba(14, 165, 233, 0.07)',
-          animationDelay: '-12s',
-        }}
+        className="absolute -top-40 left-1/2 h-[360px] w-[640px] -translate-x-1/2 rounded-full blur-[64px] md:h-[480px] md:w-[900px] md:blur-[140px]"
+        style={{ background: 'rgba(79, 70, 229, 0.14)' }}
       />
     </div>
   )

@@ -1,0 +1,98 @@
+.llc-root {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+.llc-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(380px, calc(100vw / 1.55), 88svh);
+  touch-action: pan-y;
+}
+
+@media (max-width: 767px) {
+  .llc-stage {
+    /* aspecto ~1.1 para que los laterales caigan en la zona de borde de la lente */
+    height: min(calc(100vw / 1.1), 80svh);
+  }
+}
+
+.llc-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.llc-canvas[data-dragging='true'] {
+  cursor: grabbing;
+}
+
+.llc-canvas:focus-visible {
+  outline: 2px solid rgba(129, 140, 248, 0.85);
+  outline-offset: -3px;
+  border-radius: 14px;
+}
+
+.llc-hint {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: rgb(113 113 122);
+}
+
+/* Fallback sin WebGL: tira estática con scroll-snap */
+.llc-static {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding: 0 calc(50vw - min(10.25vw, 235px));
+  scrollbar-width: none;
+  outline: none;
+}
+
+.llc-static::-webkit-scrollbar {
+  display: none;
+}
+
+.llc-static:focus-visible {
+  outline: 2px solid rgba(129, 140, 248, 0.85);
+  outline-offset: -3px;
+}
+
+.llc-static-item {
+  flex: 0 0 auto;
+  width: min(20.5vw, 470px);
+  aspect-ratio: 1.509;
+  scroll-snap-align: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #0d0d16;
+}
+
+.llc-static-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+@media (max-width: 767px) {
+  .llc-static {
+    gap: 10px;
+    padding: 0 18vw;
+  }
+  .llc-static-item {
+    width: 64vw;
+  }
+}

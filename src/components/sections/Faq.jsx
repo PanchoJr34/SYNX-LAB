@@ -12,27 +12,27 @@ const COPY = {
     items: [
       {
         q: '¿Cuánto tiempo tarda en estar listo un sistema o automatización?',
-        a: 'Un script de automatización o sitio web corporativo toma entre 2 y 4 semanas. Un sistema web a la medida (como un CRM de mantenimiento o portal operativo) toma típicamente de 6 a 10 semanas. Te damos el calendario por escrito desde la propuesta.',
+        a: 'Una automatización o landing page toma de 2 a 4 semanas. Un sistema a la medida como CRM, ERP o punto de venta toma de 6 a 10 semanas. Te damos el calendario por escrito desde la propuesta.',
       },
       {
         q: '¿El código y la plataforma son míos al terminar?',
-        a: 'Sí. Al finalizar te entregamos los repositorios, accesos de administrador, bases de datos y una sesión de capacitación grabada para que tu equipo pueda operarlo sin depender de nosotros.',
+        a: 'Sí. Te entregamos el código, accesos de administrador y bases de datos. También incluimos capacitación grabada para que operes todo sin depender de nosotros.',
       },
       {
         q: '¿Pueden conectar la solución con el ERP o sistema que ya usamos?',
-        a: 'Sí. Desarrollamos integraciones mediante APIs o agentes automatizados en Python (Playwright) capaces de extraer y procesar información incluso en sistemas ERP antiguos que no tienen API moderna.',
+        a: 'Sí. Conectamos tus herramientas mediante APIs o robots en Python. Podemos extraer y procesar datos incluso desde sistemas antiguos sin API.',
       },
       {
         q: '¿Qué pasa después del lanzamiento si necesitamos soporte o cambios?',
-        a: 'Todos nuestros proyectos incluyen garantía post-lanzamiento. Después puedes administrar el sistema por tu cuenta o contratar una póliza mensual de mantenimiento, respaldos y mejoras continuas sin plazos forzosos.',
+        a: 'Todos nuestros proyectos incluyen garantía tras la entrega. Después puedes administrar el sistema por tu cuenta o contratar una póliza mensual de soporte sin plazos forzosos.',
       },
       {
         q: '¿Trabajan solo en Morelos o en todo México?',
-        a: 'Nuestra base está en Cuernavaca y Jiutepec, Morelos (donde atendemos presencialmente en planta y oficinas en la zona centro del país), y trabajamos de forma remota con empresas en todo México.',
+        a: 'Nuestra base está en Jiutepec y Cuernavaca. Atendemos en sitio en Morelos (Jiutepec, Cuernavaca y alrededores) y a distancia con todo México.',
       },
       {
         q: '¿Emiten factura fiscal (CFDI)?',
-        a: 'Sí, todos nuestros proyectos de desarrollo, infraestructura y pólizas de soporte se facturan formalmente en México y trabajamos bajo contrato de prestación de servicios y confidencialidad (NDA).',
+        a: 'Sí, facturamos todos los proyectos con CFDI en México. También firmamos contrato de servicios y acuerdo de confidencialidad (NDA) antes de empezar.',
       },
     ],
   },
@@ -44,27 +44,27 @@ const COPY = {
     items: [
       {
         q: 'How long does it take to launch a system or automation?',
-        a: 'An automation script or corporate website takes 2 to 4 weeks. A custom web platform (such as a maintenance CRM or operational portal) typically takes 6 to 10 weeks. We provide a written schedule in the proposal.',
+        a: 'An automation script or landing page takes 2 to 4 weeks. A custom system like a CRM, ERP, or point of sale takes 6 to 10 weeks. We provide a written schedule in the proposal.',
       },
       {
         q: 'Do I own the source code and platform once finished?',
-        a: 'Yes. Upon completion we hand over the repositories, administrator credentials, databases, and a recorded training session so your team can operate it independently.',
+        a: 'Yes. Upon completion we hand over the source code, admin credentials, and databases. We also include recorded training so your team can operate it independently.',
       },
       {
         q: 'Can you connect the solution to the ERP or software we already use?',
-        a: 'Yes. We build integrations via APIs or automated Python agents (Playwright) capable of extracting and processing data even from legacy ERP systems without modern APIs.',
+        a: 'Yes. We connect your tools via APIs or Python bots. We can extract and process data even from legacy systems without modern APIs.',
       },
       {
         q: 'What happens after launch if we need support or new features?',
-        a: 'Every project includes a post-launch warranty. Afterward, you can manage the platform in-house or subscribe to a monthly maintenance, backup, and continuous improvement retainer with no lock-in contracts.',
+        a: 'Every project includes a post-launch warranty. Afterward, you can manage the platform yourself or subscribe to a monthly maintenance retainer with no lock-in contracts.',
       },
       {
         q: 'Do you work only in Morelos or across all of Mexico?',
-        a: 'Our engineering base is in Cuernavaca and Jiutepec, Morelos (where we provide on-site plant and office service across central Mexico), and we work remotely with companies nationwide.',
+        a: 'Our engineering base is in Jiutepec and Cuernavaca. We provide on-site service in Morelos (Jiutepec, Cuernavaca, and nearby areas) and work remotely across Mexico.',
       },
       {
         q: 'Do you issue official Mexican tax invoices (CFDI)?',
-        a: 'Yes, all software development, infrastructure, and support retainer projects are formally invoiced in Mexico (CFDI 4.0) under a service agreement and Non-Disclosure Agreement (NDA).',
+        a: 'Yes, all projects are formally invoiced in Mexico with CFDI. We work under a formal service agreement and a Non-Disclosure Agreement (NDA).',
       },
     ],
   },
@@ -112,7 +112,7 @@ export function Faq() {
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer focus-visible:outline-none"
+                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-400"
                 >
                   <span className="font-display text-base sm:text-lg font-medium text-white">
                     {item.q}

@@ -24,7 +24,7 @@ const COPY = {
       },
       {
         h: '5. Servicios Presenciales en Morelos',
-        p: 'Los servicios de instalación física (CCTV, cableado estructurado, cómputo) están disponibles exclusivamente para clientes ubicados dentro del estado de Morelos, México (incluyendo Cuernavaca, Jiutepec, CIVAC y zonas industriales aledañas). Cualquier visita técnica fuera de esta cobertura requiere una cotización especial y no está garantizada.',
+        p: 'Los servicios de instalación física (CCTV, cableado estructurado, cómputo) están disponibles exclusivamente para clientes ubicados dentro del estado de Morelos, México (incluyendo Jiutepec, Cuernavaca y alrededores). Cualquier visita técnica fuera de esta cobertura requiere una cotización especial y no está garantizada.',
       },
       {
         h: '6. Limitación de Responsabilidad',
@@ -62,7 +62,7 @@ const COPY = {
       },
       {
         h: '5. On-Site Services in Morelos',
-        p: 'Physical installation services (CCTV, structured cabling, computers) are available exclusively to clients located within Morelos state, Mexico (including Cuernavaca, Jiutepec, CIVAC, and nearby industrial zones). Any technical visit outside this coverage requires a special quote and is not guaranteed.',
+        p: 'Physical installation services (CCTV, structured cabling, computers) are available exclusively to clients located within Morelos state, Mexico (including Jiutepec, Cuernavaca, and nearby areas). Any technical visit outside this coverage requires a special quote and is not guaranteed.',
       },
       {
         h: '6. Limitation of Liability',

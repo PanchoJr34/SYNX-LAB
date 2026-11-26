@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'framer-motion'
 import {
   Activity,
   ArrowRight,
@@ -128,20 +128,7 @@ function SectionDivider() {
   )
 }
 
-function Watermark({ children }) {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none relative -mb-4 overflow-hidden select-none md:-mb-7"
-    >
-      <p className="whitespace-nowrap text-[clamp(2.5rem,6vw,4.75rem)] font-black uppercase leading-none tracking-tight text-white/[0.03]">
-        {children}
-      </p>
-    </div>
-  )
-}
-
-function HeroQuickQuoteCard({ serviceName, whatsappHref, isEn }) {
+function HeroQuickQuoteCard({ serviceName, isEn }) {
   const formId = useId()
   const [form, setForm] = useState({
     name: '',
@@ -179,105 +166,107 @@ function HeroQuickQuoteCard({ serviceName, whatsappHref, isEn }) {
   }
 
   return (
-    <div className="rounded-2xl bg-[#eef0ff] text-zinc-900 p-6 md:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.65)] border border-indigo-200">
-      <h2 className="font-display text-lg sm:text-xl font-extrabold uppercase tracking-tight text-[#23226b]">
-        {isEn ? 'QUOTE YOUR PROJECT TODAY!' : '¡COTIZA TU PROYECTO HOY!'}
+    <div className="rounded-2xl border border-white/10 bg-[#0d0d17] p-6 md:p-8">
+      <h2 className="font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
+        {isEn ? 'Tell us what you need' : 'Cuéntanos qué necesitas'}
       </h2>
-      <p className="mt-1 text-xs text-zinc-600">
+      <p className="mt-1 text-sm text-zinc-400">
         {isEn
-          ? `Direct engineering quote for: ${serviceName}`
-          : `Atención directa de ingeniería para: ${serviceName}`}
+          ? `Direct reply from our engineers for: ${serviceName}`
+          : `Te responde directo un ingeniero para: ${serviceName}`}
       </p>
 
-      <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+      <form onSubmit={handleSubmit} className="mt-5 space-y-4">
         <div>
+          <label htmlFor={`${formId}-name`} className="mb-1.5 block text-sm text-zinc-300">
+            {isEn ? 'Full name *' : 'Tu nombre *'}
+          </label>
           <input
             id={`${formId}-name`}
             type="text"
             required
-            placeholder={isEn ? 'Full Name *' : 'Nombre Completo *'}
+            autoComplete="name"
             value={form.name}
             onChange={handleChange('name')}
-            className="w-full rounded-lg border border-indigo-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none focus:border-[#5856d6] focus:ring-2 focus:ring-[#5856d6]/20"
+            className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-base text-white placeholder:text-zinc-500 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/30"
           />
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <input
-            id={`${formId}-email`}
-            type="email"
-            required
-            placeholder="Email *"
-            value={form.email}
-            onChange={handleChange('email')}
-            className="w-full rounded-lg border border-indigo-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none focus:border-[#5856d6] focus:ring-2 focus:ring-[#5856d6]/20"
-          />
-          <input
-            id={`${formId}-phone`}
-            type="tel"
-            required
-            placeholder={isEn ? 'Phone / WhatsApp *' : 'Teléfono *'}
-            value={form.phone}
-            onChange={handleChange('phone')}
-            className="w-full rounded-lg border border-indigo-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none focus:border-[#5856d6] focus:ring-2 focus:ring-[#5856d6]/20"
-          />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor={`${formId}-email`} className="mb-1.5 block text-sm text-zinc-300">
+              Email *
+            </label>
+            <input
+              id={`${formId}-email`}
+              type="email"
+              required
+              autoComplete="email"
+              value={form.email}
+              onChange={handleChange('email')}
+              className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-base text-white placeholder:text-zinc-500 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/30"
+            />
+          </div>
+          <div>
+            <label htmlFor={`${formId}-phone`} className="mb-1.5 block text-sm text-zinc-300">
+              {isEn ? 'Phone or WhatsApp *' : 'Teléfono o WhatsApp *'}
+            </label>
+            <input
+              id={`${formId}-phone`}
+              type="tel"
+              required
+              autoComplete="tel"
+              value={form.phone}
+              onChange={handleChange('phone')}
+              className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-base text-white placeholder:text-zinc-500 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/30"
+            />
+          </div>
         </div>
 
         <div>
+          <label htmlFor={`${formId}-company`} className="mb-1.5 block text-sm text-zinc-300">
+            {isEn ? 'Company name' : 'Empresa'}
+          </label>
           <input
             id={`${formId}-company`}
             type="text"
-            placeholder={isEn ? 'Company Name' : 'Nombre de Empresa'}
+            autoComplete="organization"
             value={form.company}
             onChange={handleChange('company')}
-            className="w-full rounded-lg border border-indigo-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none focus:border-[#5856d6] focus:ring-2 focus:ring-[#5856d6]/20"
+            className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-base text-white placeholder:text-zinc-500 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/30"
           />
         </div>
 
         <div>
+          <label htmlFor={`${formId}-details`} className="mb-1.5 block text-sm text-zinc-300">
+            {isEn ? 'What do you need? *' : '¿Qué necesitas? *'}
+          </label>
           <textarea
             id={`${formId}-details`}
             required
-            rows={2}
-            placeholder={
-              isEn
-                ? 'Tell us what you need...'
-                : 'Cuéntanos qué necesitas implementar...'
-            }
+            rows={3}
             value={form.details}
             onChange={handleChange('details')}
-            className="w-full resize-none rounded-lg border border-indigo-200 bg-white p-3.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none focus:border-[#5856d6] focus:ring-2 focus:ring-[#5856d6]/20"
+            className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-base text-white placeholder:text-zinc-500 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/30 resize-none"
           />
         </div>
 
         <button
           type="submit"
-          className="w-full rounded-lg bg-[#5856d6] hover:bg-[#4745c4] py-3 px-5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
+          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
         >
           {sent ? (
             <>
               <CheckCircle2 size={16} />
-              <span>{isEn ? 'OPENED IN WHATSAPP' : 'LISTO EN WHATSAPP'}</span>
+              <span>{isEn ? 'Opened in WhatsApp' : 'Listo en WhatsApp'}</span>
             </>
           ) : (
             <>
-              <span>{isEn ? 'SEND MESSAGE' : 'ENVIAR MENSAJE'}</span>
+              <span>{isEn ? 'Send' : 'Enviar'}</span>
               <ArrowRight size={15} />
             </>
           )}
         </button>
-
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 py-2.5 px-4 text-xs sm:text-sm font-semibold text-white transition-colors"
-        >
-          <WhatsAppSvg className="h-4 w-4" />
-          <span>
-            {isEn ? 'Contact us via WhatsApp' : 'Contáctanos vía WhatsApp'}
-          </span>
-        </a>
       </form>
     </div>
   )
@@ -311,42 +300,43 @@ export default function ServicePage({ path }) {
   const whySynxItems = isEn
     ? [
         {
-          title: 'Software + Hardware',
-          text: 'We build cloud apps and also install your network, SITE, and scanners.',
+          title: 'Software and hardware',
+          text: 'We build your cloud system and also install your network, server room (SITE), and scanners.',
         },
         {
           title: 'Built for Mexico',
-          text: 'We master CFDI 4.0, NOM-059 / ISO 9001 audits, and plant operations.',
+          text: 'We work with CFDI 4.0, NOM-059 and ISO 9001 audits, and daily plant operations.',
         },
         {
-          title: 'Yours, no rent',
-          text: 'We hand over source code, credentials, and manuals. Zero lock-in.',
+          title: 'Yours, no per-seat rent',
+          text: 'We hand over the source code, credentials, and manuals so you own your system.',
         },
         {
-          title: 'Engineer-to-client',
-          text: 'No sales middlemen; you talk directly with the people writing the code.',
+          title: 'Direct with engineers',
+          text: 'You talk straight to the engineers building your project, from quote to launch.',
         },
       ]
     : [
         {
-          title: 'Software + Fierros',
-          text: 'Programamos la nube y también instalamos tu red, SITE y escáneres.',
+          title: 'Software y fierros',
+          text: 'Programamos tu sistema en la nube y también instalamos tu red, cuarto de servidores (SITE) y escáneres.',
         },
         {
-          title: 'Hecho para México',
-          text: 'Dominamos CFDI 4.0, auditorías NOM-059 / ISO 9001 y operación en planta.',
+          title: 'Pensado para operar en México',
+          text: 'Trabajamos con CFDI 4.0, auditorías NOM-059 e ISO 9001 y operación diaria en planta.',
         },
         {
-          title: 'Tuyo, sin rentas',
-          text: 'Te entregamos código fuente, accesos y manuales. Cero amarres.',
+          title: 'Tuyo, sin rentas por usuario',
+          text: 'Te entregamos el código fuente, los accesos y los manuales para que seas dueño de tu sistema.',
         },
         {
-          title: 'Trato de ingeniero a cliente',
-          text: 'Sin vendedores intermediarios; hablas con quien escribe el código.',
+          title: 'Trato directo con quien programa',
+          text: 'Hablas directo con los ingenieros que construyen tu proyecto, desde la cotización hasta la entrega.',
         },
       ]
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="pt-24 sm:pt-28">
       {/* 1. HERO DIVIDIDO EN 2 COLUMNAS (60% Izquierda + 40% Tarjeta de Cotización Rápida #eef0ff a la derecha) */}
       <section className="relative py-12 md:py-16 overflow-hidden">
@@ -369,7 +359,7 @@ export default function ServicePage({ path }) {
                 e.preventDefault()
                 navigate('/')
               }}
-              className="hover:text-white transition-colors"
+              className="inline-flex min-h-[44px] items-center hover:text-white transition-colors sm:min-h-0"
             >
               {isEn ? 'Home' : 'Inicio'}
             </a>
@@ -380,7 +370,7 @@ export default function ServicePage({ path }) {
                 e.preventDefault()
                 navigate('/servicios')
               }}
-              className="hover:text-white transition-colors"
+              className="inline-flex min-h-[44px] items-center hover:text-white transition-colors sm:min-h-0"
             >
               {isEn ? 'Services' : 'Servicios'}
             </a>
@@ -398,15 +388,14 @@ export default function ServicePage({ path }) {
               transition={{ duration: 0.35, ease: 'easeOut' }}
               className="lg:col-span-7"
             >
-              <p className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-indigo-300">
+              <p className="flex items-center gap-3 text-sm font-medium text-zinc-400 sm:text-base">
+                <span aria-hidden="true" className="h-px w-8 bg-indigo-400/70" />
                 {t.eyebrow}
               </p>
 
               <h1 className="mt-4 font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.1] text-balance">
                 {t.titleStart}
-                <span className="bg-gradient-to-br from-white via-zinc-100 to-indigo-300 bg-clip-text text-transparent">
-                  {t.titleHighlight}
-                </span>
+                {t.titleHighlight}
               </h1>
 
               <p className="mt-5 text-base sm:text-lg leading-relaxed text-zinc-300 max-w-2xl">
@@ -414,25 +403,7 @@ export default function ServicePage({ path }) {
               </p>
 
               {/* 2 Insignias de Respaldo + Miniatura 3D del Servicio */}
-              <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 backdrop-blur-md">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#5856d6]/25 text-indigo-300">
-                    <Award size={19} />
-                  </span>
-                  <div>
-                    <p className="text-xs font-bold text-white">
-                      {isEn
-                        ? '1st Place ANFEI Innovation'
-                        : '1er Lugar Innovación ANFEI'}
-                    </p>
-                    <p className="text-[11px] text-zinc-400">
-                      {isEn
-                        ? 'Award-winning Mexican engineering'
-                        : 'Ingeniería mexicana premiada'}
-                    </p>
-                  </div>
-                </div>
-
+              <div className="mt-7 grid grid-cols-1 gap-3 sm:max-w-sm">
                 <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 backdrop-blur-md">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#5856d6]/25 text-indigo-300">
                     <ShieldCheck size={19} />
@@ -440,13 +411,13 @@ export default function ServicePage({ path }) {
                   <div>
                     <p className="text-xs font-bold text-white">
                       {isEn
-                        ? 'ISO 9001 / NOM-059 Ready'
-                        : 'Cumplimiento ISO 9001 / NOM-059'}
+                        ? 'Ready for ISO 9001 and NOM-059'
+                        : 'Listo para ISO 9001 y NOM-059'}
                     </p>
-                    <p className="text-[11px] text-zinc-400">
+                    <p className="text-xs text-zinc-400">
                       {isEn
-                        ? 'You own it · CFDI 4.0 Invoicing'
-                        : 'Es tuyo · Facturación CFDI 4.0'}
+                        ? 'You own the code · CFDI 4.0 invoicing'
+                        : 'Código tuyo · Factura CFDI 4.0'}
                     </p>
                   </div>
                 </div>
@@ -456,7 +427,7 @@ export default function ServicePage({ path }) {
                 <a
                   href="#contact"
                   onClick={scrollToForm}
-                  className="group inline-flex items-center gap-2 rounded-xl bg-[#5856d6] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_-8px_rgba(88,86,214,0.65)] transition-all hover:bg-[#4745c4]"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-500"
                 >
                   <span>{isEn ? 'Quote now' : 'Cotizar ahora'}</span>
                   <ArrowRight
@@ -469,9 +440,9 @@ export default function ServicePage({ path }) {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-5 py-3.5 text-sm font-semibold text-emerald-300 transition-colors hover:border-emerald-400/60 hover:bg-emerald-500/20 hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-zinc-200 transition-colors hover:border-white/30"
                 >
-                  <WhatsAppSvg className="h-4 w-4 text-emerald-400" />
+                  <WhatsAppSvg className="h-4 w-4" />
                   <span>
                     {isEn ? 'Message us on WhatsApp' : 'Escríbenos por WhatsApp'}
                   </span>
@@ -494,11 +465,10 @@ export default function ServicePage({ path }) {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: 0.08, ease: 'easeOut' }}
-              className="lg:col-span-5"
+              className="hidden lg:col-span-5 lg:block"
             >
               <HeroQuickQuoteCard
                 serviceName={t.breadcrumbName}
-                whatsappHref={whatsappHref}
                 isEn={isEn}
               />
             </motion.div>
@@ -509,7 +479,7 @@ export default function ServicePage({ path }) {
       <SectionDivider />
 
       {/* 2. SECCIÓN "¿QUÉ INCLUYE ESTE SERVICIO?" (Grid de 6 tarjetas con foto/imagen arriba + título + texto corto, estilo 01:00) */}
-      <section className="relative py-20 md:py-24 overflow-hidden">
+      <section id="incluye" className="relative scroll-mt-24 py-20 md:py-24 overflow-hidden">
         <FloatingShape
           src="/images/shapes/shape-2.webp"
           variant="star"
@@ -518,8 +488,6 @@ export default function ServicePage({ path }) {
         />
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-          <Watermark>{isEn ? 'DELIVERABLES' : 'QUÉ INCLUYE'}</Watermark>
-
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -562,7 +530,7 @@ export default function ServicePage({ path }) {
                       <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-white text-balance">
                         {item.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-zinc-400 line-clamp-2">
+                      <p className="mt-2 text-sm leading-relaxed text-zinc-400">
                         {item.text}
                       </p>
                     </div>
@@ -584,7 +552,7 @@ export default function ServicePage({ path }) {
               <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
                 <div className="lg:col-span-6">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-400">
-                    {isEn ? 'ON THE PLANT FLOOR' : 'EN EL PISO DE PLANTA'}
+                    {isEn ? 'On the plant floor' : 'En el piso de planta'}
                   </p>
                   <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white md:text-4xl leading-[1.12] text-balance">
                     {isEn
@@ -593,8 +561,8 @@ export default function ServicePage({ path }) {
                   </h2>
                   <p className="mt-4 text-base sm:text-lg leading-relaxed text-zinc-300">
                     {isEn
-                      ? 'The operator points the phone at the QR on the machine and the system already knows which one it is. No app to install and no paper to chase later. Maintenance gets the alert right away and you see the response time.'
-                      : 'El operador apunta el celular al QR de la máquina y el sistema ya sabe cuál es. No instala nada ni persigue hojas de papel después. Mantenimiento recibe el aviso al momento y tú ves cuánto tardó la atención.'}
+                      ? 'The operator points a phone at the QR on the machine and the system identifies it right away. Everything runs in the browser, leaving paper forms behind. Maintenance gets the alert immediately and you see the response time.'
+                      : 'El operador apunta el celular al QR de la máquina y el sistema la identifica al instante. Todo abre en el navegador, así olvidas las hojas de papel. Mantenimiento recibe el aviso al momento y tú ves el tiempo de respuesta.'}
                   </p>
                 </div>
                 <div className="lg:col-span-6">
@@ -631,7 +599,7 @@ export default function ServicePage({ path }) {
                 {t.hardwareBlock.items.map((hw) => (
                   <SpotlightCard
                     key={hw.title}
-                    className="h-full rounded-2xl bg-white/[0.03] backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)] p-6 md:p-7"
+                    className="h-full rounded-2xl bg-white/[0.03] md:backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)] p-6 md:p-7"
                   >
                     <h3 className="font-display text-lg font-semibold text-white">
                       {hw.title}
@@ -655,7 +623,7 @@ export default function ServicePage({ path }) {
               <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
                 <div className="lg:col-span-6">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-400">
-                    {isEn ? 'AI IN OPERATIONS' : 'IA EN OPERACIONES'}
+                    {isEn ? 'In daily operations' : 'En tu operación diaria'}
                   </p>
                   <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white md:text-5xl leading-[1.12] text-balance">
                     {isEn
@@ -688,7 +656,7 @@ export default function ServicePage({ path }) {
                       <SmartImage
                         src="/images/photos/ia-dashboard.webp"
                         fallbackSrc="/images/services/srv-ia.webp"
-                        alt="IA en Operaciones · SYNX LAB"
+                        alt={isEn ? 'Operations automation and AI dashboard' : 'Panel de automatización e IA en operaciones'}
                         imgClassName="h-full w-full object-cover"
                       />
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11111a] via-transparent to-transparent" />
@@ -756,7 +724,7 @@ export default function ServicePage({ path }) {
                   <SmartImage
                     src="/images/mockups/trio-devices.webp"
                     fallbackSrc="/images/services/srv-ecommerce.webp"
-                    alt={isEn ? 'Multi-device web & e-commerce platform' : 'Plataforma web y e-commerce multi-dispositivo'}
+                    alt={isEn ? 'Website and online store on phone and desktop' : 'Sitio web y tienda en línea en celular y computadora'}
                     imgClassName="h-full w-full object-cover"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11111a] via-transparent to-transparent" />
@@ -782,20 +750,25 @@ export default function ServicePage({ path }) {
               </motion.div>
 
               <div className="mt-10 rounded-2xl bg-white/[0.02] border border-white/10 overflow-hidden backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
-                <div className="overflow-x-auto">
+                <div
+                  tabIndex={0}
+                  role="region"
+                  aria-label="Tabla comparativa"
+                  className="overflow-x-auto overscroll-x-contain"
+                >
                   <table className="w-full min-w-[680px] border-collapse text-left text-sm">
                     <thead>
                       <tr className="border-b border-white/15 bg-white/[0.02]">
-                        <th className="py-4 px-6 font-medium text-zinc-400">
+                        <th className="py-4 px-3.5 sm:px-6 font-medium text-zinc-400">
                           {t.ecommerceComparison.columns[0]}
                         </th>
-                        <th className="py-4 px-6 font-semibold text-white">
+                        <th className="py-4 px-3.5 sm:px-6 font-semibold text-white">
                           {t.ecommerceComparison.columns[1]}
                         </th>
-                        <th className="py-4 px-6 font-semibold text-white">
+                        <th className="py-4 px-3.5 sm:px-6 font-semibold text-white">
                           {t.ecommerceComparison.columns[2]}
                         </th>
-                        <th className="py-4 px-6 font-semibold text-indigo-200 bg-indigo-500/[0.12] border-l border-indigo-500/20">
+                        <th className="py-4 px-3.5 sm:px-6 font-semibold text-indigo-200 bg-indigo-500/[0.12] border-l border-indigo-500/20">
                           {t.ecommerceComparison.columns[3]}
                         </th>
                       </tr>
@@ -806,12 +779,12 @@ export default function ServicePage({ path }) {
                           key={row.criterion}
                           className="border-b border-white/10 last:border-b-0 hover:bg-white/[0.04] transition-colors"
                         >
-                          <td className="py-4 px-6 font-medium text-zinc-300">
+                          <td className="py-4 px-3.5 sm:px-6 font-medium text-zinc-300">
                             {row.criterion}
                           </td>
-                          <td className="py-4 px-6 text-zinc-400">{row.col1}</td>
-                          <td className="py-4 px-6 text-zinc-400">{row.col2}</td>
-                          <td className="py-4 px-6 font-semibold text-white bg-indigo-500/[0.08] border-l border-indigo-500/15">
+                          <td className="py-4 px-3.5 sm:px-6 text-zinc-400">{row.col1}</td>
+                          <td className="py-4 px-3.5 sm:px-6 text-zinc-400">{row.col2}</td>
+                          <td className="py-4 px-3.5 sm:px-6 font-semibold text-white bg-indigo-500/[0.08] border-l border-indigo-500/15">
                             {row.col3}
                           </td>
                         </tr>
@@ -833,9 +806,9 @@ export default function ServicePage({ path }) {
                   {t.mexicoIntegrations.items.map((item) => (
                     <SpotlightCard
                       key={item.title}
-                      className="h-full rounded-2xl bg-white/[0.03] backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)] p-6 md:p-7"
+                      className="h-full rounded-2xl bg-white/[0.03] md:backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)] p-6 md:p-7"
                     >
-                      <span className="inline-block rounded-md border border-indigo-500/30 bg-indigo-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-indigo-300">
+                      <span className="inline-block rounded-md border border-indigo-500/30 bg-indigo-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-indigo-300">
                         {item.badge}
                       </span>
                       <h4 className="mt-4 font-display text-lg font-semibold text-white">
@@ -853,28 +826,28 @@ export default function ServicePage({ path }) {
               <div className="mt-16">
                 <div className="max-w-3xl">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-400">
-                    {isEn ? 'PERFORMANCE & VISIBILITY' : 'RENDIMIENTO Y VISIBILIDAD'}
+                    {isEn ? 'Speed and Google visibility' : 'Velocidad y visibilidad en Google'}
                   </p>
                   <h3 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-white">
-                    {isEn ? 'Mobile Speed & Technical SEO' : 'Velocidad Móvil y SEO Técnico'}
+                    {isEn ? 'Fast on phones, clear for Google' : 'Carga rápida en celular y buena base para Google'}
                   </h3>
                   <p className="mt-3 text-sm sm:text-base leading-relaxed text-zinc-300">
                     {isEn
-                      ? 'Every millisecond counts. We optimize Core Web Vitals, JSON-LD structured data, responsive images, and edge CDN delivery for near-instant mobile load times and top Google rankings.'
-                      : 'Cada milisegundo cuenta. Optimizamos Core Web Vitals, datos estructurados JSON-LD, imágenes adaptativas y entrega en CDN para que tu tienda cargue al instante y domine en Google.'}
+                      ? 'We tune mobile loading speed, image sizes, and delivery from nearby servers (CDN). We also add structured product data so Google reads your catalog and prices clearly.'
+                      : 'Ajustamos la velocidad en celular, las imágenes y la entrega desde servidores cercanos (CDN). También dejamos datos estructurados para que Google entienda tus productos y precios.'}
                   </p>
                   <ul className="mt-5 space-y-3 text-sm sm:text-base text-zinc-200">
                     <li className="flex items-start gap-3">
                       <Check size={18} strokeWidth={2.3} className="mt-1 shrink-0 text-indigo-400" />
-                      <span>{isEn ? 'Lighthouse score 95+ on Mobile & Desktop' : 'Puntuación Lighthouse 95+ en Móvil y Escritorio'}</span>
+                      <span>{isEn ? 'Lighthouse score 95+ on mobile and desktop' : 'Puntuación Lighthouse 95+ en celular y computadora'}</span>
                     </li>
                     <li className="flex items-start gap-3">
                       <Check size={18} strokeWidth={2.3} className="mt-1 shrink-0 text-indigo-400" />
-                      <span>{isEn ? 'Full Schema.org Product, Offer & Breadcrumbs' : 'Schema.org completo de Producto, Ofertas y Rutas'}</span>
+                      <span>{isEn ? 'Schema.org data for products, prices, and breadcrumbs' : 'Datos Schema.org de producto, precios y rutas de navegación'}</span>
                     </li>
                     <li className="flex items-start gap-3">
                       <Check size={18} strokeWidth={2.3} className="mt-1 shrink-0 text-indigo-400" />
-                      <span>{isEn ? 'Edge CDN delivery on Cloudflare' : 'Despliegue distribuido en el borde sobre Cloudflare'}</span>
+                      <span>{isEn ? 'Fast delivery from nearby servers on Cloudflare' : 'Entrega desde servidores cercanos con Cloudflare'}</span>
                     </li>
                   </ul>
                 </div>
@@ -911,7 +884,7 @@ export default function ServicePage({ path }) {
                   <SmartImage
                     src="/images/photos/site-redes.webp"
                     fallbackSrc="/images/services/srv-infra.webp"
-                    alt={isEn ? 'Server Room SITE & ISO 9001 Networks' : 'SITE de Servidores y Redes Certificadas ISO 9001'}
+                    alt={isEn ? 'Server room (SITE) and plant networks' : 'Cuarto de servidores (SITE) y redes en planta'}
                     imgClassName="h-full w-full object-cover"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11111a] via-transparent to-transparent" />
@@ -919,7 +892,7 @@ export default function ServicePage({ path }) {
               </div>
 
               <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
-                <SpotlightCard className="rounded-2xl bg-white/[0.03] backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)] p-7 md:p-8">
+                <SpotlightCard className="rounded-2xl bg-white/[0.03] md:backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)] p-7 md:p-8">
                   <h3 className="font-display text-2xl font-bold text-white">
                     {t.infraPillars.leftTitle}
                   </h3>
@@ -940,7 +913,7 @@ export default function ServicePage({ path }) {
                   </ul>
                 </SpotlightCard>
 
-                <SpotlightCard className="rounded-2xl bg-white/[0.03] backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)] p-7 md:p-8">
+                <SpotlightCard className="rounded-2xl bg-white/[0.03] md:backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)] p-7 md:p-8">
                   <h3 className="font-display text-2xl font-bold text-white">
                     {t.infraPillars.rightTitle}
                   </h3>
@@ -1016,9 +989,9 @@ export default function ServicePage({ path }) {
                 {t.supportModalities.cards.map((card) => (
                   <SpotlightCard
                     key={card.title}
-                    className="rounded-2xl bg-white/[0.03] backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)] p-7 md:p-8"
+                    className="rounded-2xl bg-white/[0.03] md:backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)] p-7 md:p-8"
                   >
-                    <span className="inline-block rounded-md border border-indigo-500/30 bg-indigo-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-indigo-300">
+                    <span className="inline-block rounded-md border border-indigo-500/30 bg-indigo-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-indigo-300">
                       {card.badge}
                     </span>
                     <h3 className="mt-4 font-display text-2xl font-bold text-white">
@@ -1052,7 +1025,7 @@ export default function ServicePage({ path }) {
       )}
 
       {/* 4. PROCESO EN 5 PASOS GRANDES NUMERADOS (1 a 5 con número gigante degradado azul-violeta como en 01:12) */}
-      <section className="relative py-20 md:py-24 overflow-hidden">
+      <section id="proceso" className="relative scroll-mt-24 py-20 md:py-24 overflow-hidden">
         <FloatingShape
           src="/images/shapes/shape-3.webp"
           variant="hex"
@@ -1061,25 +1034,23 @@ export default function ServicePage({ path }) {
         />
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-          <Watermark>{isEn ? 'PROCESS' : 'PROCESO'}</Watermark>
-
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-400">
-              {isEn ? 'HOW WE WORK' : 'CÓMO TRABAJAMOS'}
+              {isEn ? 'How we work' : 'Así trabajamos'}
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white md:text-5xl leading-[1.12] text-balance">
               {isEn
-                ? 'From idea to a running solution in 5 steps'
-                : 'De la idea a la solución funcionando en 5 pasos'}
+                ? 'Five steps, from your idea to running live'
+                : 'Cinco pasos, de tu idea a que funcione'}
             </h2>
             <p className="mt-4 text-base sm:text-lg leading-relaxed text-zinc-400">
               {isEn
-                ? 'No bureaucracy or surprise charges. You always talk directly with the engineers building your project.'
-                : 'Sin burocracia ni cobros sorpresa. Hablas siempre directo con los ingenieros que construyen tu proyecto.'}
+                ? 'You get a written scope before we start. You always talk straight to the engineers building your project.'
+                : 'Cotizamos por escrito antes de empezar. Hablas siempre directo con los ingenieros que construyen tu proyecto.'}
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {t.steps.map((step, i) => (
               <motion.div
                 key={step.number}
@@ -1091,27 +1062,22 @@ export default function ServicePage({ path }) {
                   delay: i * 0.06,
                   ease: 'easeOut',
                 }}
-                className="h-full"
+                className={`h-full ${
+                  i === t.steps.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''
+                }`}
               >
-                <SpotlightCard className="group h-full rounded-2xl bg-[#11111a] border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.45)] p-6 sm:p-7">
+                <SpotlightCard className="h-full rounded-2xl bg-[#0d0d17] border border-white/10 p-5">
                   <div className="flex h-full flex-col justify-start">
                     <img
                       src={PROCESS_ICONS[i]}
                       alt=""
-                      loading="lazy"
+                      width={56}
+                      height={56}
                       decoding="async"
-                      className="h-24 w-24 mx-auto mb-4 object-contain mix-blend-lighten transition-transform duration-300 group-hover:-translate-y-1"
-                      style={{
-                        maskImage: 'radial-gradient(circle, black 58%, transparent 100%)',
-                        WebkitMaskImage: 'radial-gradient(circle, black 58%, transparent 100%)',
-                      }}
+                      className="mb-4 h-14 w-14 rounded-xl object-cover"
                     />
 
-                    <span className="font-mono text-xs font-bold tracking-widest text-indigo-400">
-                      {step.number}
-                    </span>
-
-                    <h3 className="mt-2 font-display text-lg font-bold text-white leading-snug">
+                    <h3 className="font-display text-lg font-bold text-white leading-snug">
                       {step.title}
                     </h3>
 
@@ -1128,8 +1094,8 @@ export default function ServicePage({ path }) {
           <div className="mt-20">
             <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
               {isEn
-                ? 'What determines the cost of this service?'
-                : '¿De qué depende el costo de este servicio?'}
+                ? 'What sets the cost?'
+                : '¿De qué depende el costo?'}
             </h3>
             <p className="mt-2 text-sm sm:text-base text-zinc-400">
               {isEn
@@ -1162,12 +1128,12 @@ export default function ServicePage({ path }) {
 
           <div className="mt-16">
             <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
-              {isEn ? 'Why work with SYNX LAB' : 'Por qué trabajar con SYNX LAB'}
+              {isEn ? 'What to expect from us' : 'Qué esperar de nosotros'}
             </h3>
             <p className="mt-2 text-sm sm:text-base text-zinc-400">
               {isEn
-                ? 'What makes us different from a traditional agency:'
-                : 'Lo que nos hace diferentes a una agencia tradicional:'}
+                ? 'How we work:'
+                : 'Así trabajamos:'}
             </p>
 
             <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -1198,11 +1164,11 @@ export default function ServicePage({ path }) {
       <SectionDivider />
 
       {/* 6. PREGUNTAS FRECUENTES DEL SERVICIO (Acordeón estilo 01:28) */}
-      <section className="relative py-20 md:py-24">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+      <section id="faq" className="relative scroll-mt-24 py-20 md:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-400">
-              {isEn ? 'FREQUENTLY ASKED QUESTIONS' : 'PREGUNTAS FRECUENTES'}
+              {isEn ? 'Questions and answers' : 'Preguntas frecuentes'}
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white md:text-4xl leading-[1.12]">
               {isEn
@@ -1211,7 +1177,7 @@ export default function ServicePage({ path }) {
             </h2>
           </div>
 
-          <div className="mt-10 divide-y divide-white/10 rounded-2xl border border-white/10 bg-[#11111a] shadow-[0_8px_32px_rgba(0,0,0,0.45)] overflow-hidden">
+          <div className="mt-10 max-w-3xl divide-y divide-white/10 rounded-2xl border border-white/10 bg-[#11111a] shadow-[0_8px_32px_rgba(0,0,0,0.45)] overflow-hidden">
             {t.faqs.map((item, idx) => {
               const isOpen = openFaq === idx
               return (
@@ -1270,12 +1236,12 @@ export default function ServicePage({ path }) {
       <SectionDivider />
 
       {/* 7. EXPLORAR OTRAS LÍNEAS DE NEGOCIO */}
-      <section className="relative py-14">
+      <section className="relative py-20 md:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-400">
             {isEn
-              ? 'EXPLORE OTHER SERVICES'
-              : 'EXPLORAR OTROS SERVICIOS DE SYNX LAB'}
+              ? 'Other services'
+              : 'Otros servicios de SYNX LAB'}
           </p>
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {allServiceRoutes.map(([routePath, srv]) => {
@@ -1307,5 +1273,6 @@ export default function ServicePage({ path }) {
       {/* 8. SECCIÓN DE CONTACTO FINAL DE ALTO CONTRASTE PRE-SELECCIONADA */}
       <CallToAction defaultNeedIndex={service.defaultNeedIndex} />
     </div>
+    </MotionConfig>
   )
 }

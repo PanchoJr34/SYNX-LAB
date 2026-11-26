@@ -10,64 +10,64 @@ const SERVICE_ITEMS = {
   es: [
     {
       id: 'software-planta',
-      title: 'Software a la Medida y Planta',
+      title: 'Software a la medida y plantas',
       to: '/servicios/software-a-la-medida',
     },
     {
       id: 'automatizacion-ia',
-      title: 'Automatización e IA Aplicada',
+      title: 'Automatización e IA',
       to: '/servicios/automatizacion-ia',
     },
     {
       id: 'desarrollo-web',
-      title: 'Desarrollo Web y Tiendas en Línea',
+      title: 'Sitios web y tiendas en línea',
       to: '/servicios/desarrollo-web-ecommerce',
     },
     {
       id: 'catalogos-3d',
-      title: 'Catálogos 3D y Realidad Aumentada',
+      title: 'Catálogos 3D y realidad aumentada',
       to: '/servicios/catalogos-3d-ar',
     },
     {
       id: 'infraestructura-ti',
-      title: 'Infraestructura TI e ISO 9001',
+      title: 'Redes, TI e ISO 9001',
       to: '/servicios/infraestructura-iso-9001',
     },
     {
       id: 'mantenimiento-soporte',
-      title: 'Mantenimiento y Soporte Técnico',
+      title: 'Mantenimiento y soporte técnico',
       to: '/servicios/mantenimiento-soporte',
     },
   ],
   en: [
     {
       id: 'software-planta',
-      title: 'Custom Software & Plant Floor',
+      title: 'Custom software and plant floor',
       to: '/servicios/software-a-la-medida',
     },
     {
       id: 'automatizacion-ia',
-      title: 'Process Automation & AI',
+      title: 'Automation and AI',
       to: '/servicios/automatizacion-ia',
     },
     {
       id: 'desarrollo-web',
-      title: 'Web Development & E-Commerce',
+      title: 'Websites and online stores',
       to: '/servicios/desarrollo-web-ecommerce',
     },
     {
       id: 'catalogos-3d',
-      title: '3D Catalogs & Augmented Reality',
+      title: '3D catalogs and augmented reality',
       to: '/servicios/catalogos-3d-ar',
     },
     {
       id: 'infraestructura-ti',
-      title: 'IT Infrastructure & ISO 9001',
+      title: 'IT, networks and ISO 9001',
       to: '/servicios/infraestructura-iso-9001',
     },
     {
       id: 'mantenimiento-soporte',
-      title: 'Maintenance & Tech Support',
+      title: 'Maintenance and tech support',
       to: '/servicios/mantenimiento-soporte',
     },
   ],
@@ -77,24 +77,22 @@ const NAV_COPY = {
   es: {
     links: [
       { label: 'Servicios', href: '#servicios', hasDropdown: true },
-      { label: 'Portafolio', href: '#projects' },
-      { label: 'Equipo', href: '#equipo' },
+      { label: 'Proyectos', href: '#projects' },
       { label: 'Por qué SYNX', href: '#respaldo' },
       { label: 'Mentorías', to: '/mentorias' },
     ],
-    cta: 'Cotizar proyecto',
+    cta: 'Cotiza tu proyecto',
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
   },
   en: {
     links: [
       { label: 'Services', href: '#servicios', hasDropdown: true },
-      { label: 'Portfolio', href: '#projects' },
-      { label: 'Team', href: '#equipo' },
+      { label: 'Projects', href: '#projects' },
       { label: 'Why SYNX', href: '#respaldo' },
       { label: 'Mentoring', to: '/mentorias' },
     ],
-    cta: 'Quote project',
+    cta: 'Get a quote',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
   },
@@ -110,6 +108,7 @@ export default function Navbar() {
   const { language, setLanguage } = useAppSettings()
   const currentPath = useRoute()
   const shouldReduceMotion = useReducedMotion()
+  const headerRef = useRef(null)
   const navRef = useRef(null)
   const dropdownTimeoutRef = useRef(null)
 
@@ -127,7 +126,7 @@ export default function Navbar() {
 
   useEffect(() => {
     if (currentPath !== '/') return undefined
-    const sectionIds = ['servicios', 'projects', 'equipo', 'respaldo', 'contact']
+    const sectionIds = ['servicios', 'projects', 'perspectivas', 'respaldo', 'contact']
 
     const onScrollSpy = () => {
       const scrollPos = window.scrollY + 220
@@ -158,11 +157,27 @@ export default function Navbar() {
     const onResize = () => {
       if (window.innerWidth >= 1024) setOpen(false)
     }
+    const onPointerDown = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setOpen(false)
+        setServicesOpen(false)
+      }
+    }
+    let prevOverflow
+    if (open) {
+      prevOverflow = document.body.style.overflow
+      document.body.style.overflow = 'hidden'
+    }
     window.addEventListener('keydown', onKeyDown)
     window.addEventListener('resize', onResize, { passive: true })
+    document.addEventListener('pointerdown', onPointerDown)
     return () => {
+      if (open) {
+        document.body.style.overflow = prevOverflow ?? ''
+      }
       window.removeEventListener('keydown', onKeyDown)
       window.removeEventListener('resize', onResize)
+      document.removeEventListener('pointerdown', onPointerDown)
     }
   }, [open, servicesOpen])
 
@@ -192,14 +207,17 @@ export default function Navbar() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-4 sm:top-5 z-50 flex justify-center px-3 sm:px-6">
+    <header
+      ref={headerRef}
+      className="fixed inset-x-0 top-[calc(1rem+env(safe-area-inset-top,0px))] sm:top-[calc(1.25rem+env(safe-area-inset-top,0px))] z-50 flex justify-center pl-[calc(0.75rem+env(safe-area-inset-left,0px))] pr-[calc(0.75rem+env(safe-area-inset-right,0px))] sm:pl-[calc(1.5rem+env(safe-area-inset-left,0px))] sm:pr-[calc(1.5rem+env(safe-area-inset-right,0px))]"
+    >
       <motion.nav
         ref={navRef}
         onMouseLeave={() => setHoveredKey(null)}
         initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: 'easeOut' }}
-        aria-label="Navegación principal"
+        aria-label={language === 'en' ? 'Main navigation' : 'Navegación principal'}
         className={cn(
           'relative flex w-full max-w-5xl items-center justify-between rounded-full transition-all duration-300',
           'bg-[#0b0b10]/95 backdrop-blur-xl border border-white/10',
@@ -335,14 +353,14 @@ export default function Navbar() {
           <div
             role="group"
             aria-label="Seleccionar idioma"
-            className="relative inline-flex items-center rounded-full border border-white/10 bg-zinc-900/90 p-0.5 text-[11px] font-medium"
+            className="relative inline-flex items-center rounded-full border border-white/10 bg-zinc-900/90 p-0.5 text-xs font-medium"
           >
             <button
               type="button"
               onClick={() => setLanguage('es')}
               aria-pressed={language === 'es'}
               className={cn(
-                'relative z-10 rounded-full px-2.5 py-0.5 transition-colors duration-200 cursor-pointer',
+                'relative z-10 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-2.5 py-0.5 transition-colors duration-200 cursor-pointer sm:min-h-0 sm:min-w-0',
                 language === 'es'
                   ? 'bg-white text-zinc-950 font-semibold'
                   : 'text-zinc-400 hover:text-white'
@@ -355,7 +373,7 @@ export default function Navbar() {
               onClick={() => setLanguage('en')}
               aria-pressed={language === 'en'}
               className={cn(
-                'relative z-10 rounded-full px-2.5 py-0.5 transition-colors duration-200 cursor-pointer',
+                'relative z-10 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-2.5 py-0.5 transition-colors duration-200 cursor-pointer sm:min-h-0 sm:min-w-0',
                 language === 'en'
                   ? 'bg-white text-zinc-950 font-semibold'
                   : 'text-zinc-400 hover:text-white'
@@ -383,7 +401,7 @@ export default function Navbar() {
             aria-label={open ? t.closeMenu : t.openMenu}
             aria-expanded={open}
             aria-controls="mobile-nav-panel"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-zinc-900 text-zinc-200 transition-colors hover:border-white/25 hover:text-white lg:hidden cursor-pointer"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-zinc-900 text-zinc-200 transition-colors hover:border-white/25 hover:text-white lg:hidden cursor-pointer"
           >
             {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
@@ -399,7 +417,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="absolute inset-x-3 top-[calc(100%+0.6rem)] mx-auto max-w-5xl rounded-2xl border border-white/15 bg-[#0b0b10] p-4 shadow-[0_24px_48px_rgba(0,0,0,0.95)] sm:inset-x-6 lg:hidden"
+            className="absolute left-[calc(0.75rem+env(safe-area-inset-left,0px))] right-[calc(0.75rem+env(safe-area-inset-right,0px))] top-[calc(100%+0.6rem)] mx-auto max-h-[calc(100dvh-6rem)] max-w-5xl overflow-y-auto overscroll-contain rounded-2xl border border-white/15 bg-[#0b0b10] p-4 shadow-[0_24px_48px_rgba(0,0,0,0.95)] sm:left-[calc(1.5rem+env(safe-area-inset-left,0px))] sm:right-[calc(1.5rem+env(safe-area-inset-right,0px))] lg:hidden"
           >
             <ul className="flex flex-col gap-1">
               {t.links.map((link) => {
@@ -410,7 +428,7 @@ export default function Navbar() {
                       <button
                         type="button"
                         onClick={() => setMobileServicesOpen((v) => !v)}
-                        className="flex w-full items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:bg-white/[0.06] hover:text-white"
+                        className="flex min-h-[44px] w-full items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:bg-white/[0.06] hover:text-white"
                       >
                         <span>{link.label}</span>
                         <ChevronDown
@@ -428,7 +446,7 @@ export default function Navbar() {
                               key={item.id}
                               href={item.to}
                               onClick={handleRouteJump(item.to)}
-                              className="block rounded-lg px-3 py-2 text-xs text-zinc-300 hover:bg-white/[0.06] hover:text-white"
+                              className="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white"
                             >
                               {item.title}
                             </a>
@@ -448,7 +466,7 @@ export default function Navbar() {
                           ? handleRouteJump(link.to)
                           : handleHashJump(link.href)
                       }
-                      className="flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:bg-white/[0.06] hover:text-white"
+                      className="flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:bg-white/[0.06] hover:text-white"
                     >
                       <span>{link.label}</span>
                       <ArrowRight size={14} className="text-zinc-500" />

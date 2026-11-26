@@ -315,10 +315,19 @@ export default function PlantFloorTwinCanvas({
     const io = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting
+        wake()
       },
       { threshold: 0.04 },
     )
     io.observe(container)
+
+    // Single rAF clock: stops while offscreen or the tab is hidden.
+    function wake() {
+      if (rafId || !visible || document.hidden) return
+      lastNow = performance.now()
+      rafId = requestAnimationFrame(tick)
+    }
+    document.addEventListener('visibilitychange', wake)
 
     const onPointerDown = (e) => {
       const s = stateRef.current
@@ -389,10 +398,13 @@ export default function PlantFloorTwinCanvas({
     canvas.addEventListener('pointerleave', onPointerLeave)
 
     const tick = (now) => {
+      if (!visible || document.hidden) {
+        rafId = 0
+        return
+      }
       rafId = requestAnimationFrame(tick)
       const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000))
       lastNow = now
-      if (!visible) return
 
       const s = stateRef.current
       if (!reduced) s.time += dt
@@ -684,6 +696,7 @@ export default function PlantFloorTwinCanvas({
     rafId = requestAnimationFrame(tick)
     return () => {
       cancelAnimationFrame(rafId)
+      document.removeEventListener('visibilitychange', wake)
       ro.disconnect()
       io.disconnect()
       canvas.removeEventListener('pointerdown', onPointerDown)
@@ -702,7 +715,7 @@ export default function PlantFloorTwinCanvas({
       <canvas
         ref={canvasRef}
         aria-label="Gemelo digital 3D interactivo de planta industrial"
-        className={`block h-full w-full touch-none ${
+        className={`block h-full w-full touch-pan-y md:touch-none ${
           hoveredStation ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing'
         }`}
       />

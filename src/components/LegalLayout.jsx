@@ -11,7 +11,7 @@ export default function LegalLayout({ title, updated, children }) {
   const { language } = useAppSettings()
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-obsidian text-silver">
+    <div className="relative min-h-svh overflow-x-clip text-silver">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[600px] bg-[radial-gradient(ellipse_80%_50%_at_50%_0%,rgba(124,58,237,0.18)_0%,transparent_70%)]"
@@ -22,7 +22,7 @@ export default function LegalLayout({ title, updated, children }) {
         <div className="mx-auto max-w-3xl">
           <Link
             to="/"
-            className="mb-8 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400 transition-colors hover:text-champagne-deep"
+            className="mb-8 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400 transition-colors hover:text-champagne-deep sm:min-h-0"
           >
             <ArrowLeft size={15} />
             {BACK_LABEL[language]}
@@ -33,7 +33,7 @@ export default function LegalLayout({ title, updated, children }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <h1 className="font-display text-3xl font-bold tracking-tight text-silver sm:text-4xl">
+            <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
               {title}
             </h1>
             <p className="mt-2 text-xs text-silver-muted">{updated}</p>

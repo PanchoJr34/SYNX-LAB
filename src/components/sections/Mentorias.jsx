@@ -12,7 +12,7 @@ const MENTORIAS_IMAGES = [
   '/images/mentorias/mentoria-tesis.webp',
   '/images/mentorias/mentoria-codigo.webp',
   // TODO: cambiar a mentoria-mvp.webp
-  '/images/projects/proy-agente-ia.webp',
+  '/images/mentorias/mentoria-mvp.webp',
 ]
 
 function WhatsAppSvg({ className = 'w-4 h-4' }) {
@@ -30,70 +30,70 @@ function WhatsAppSvg({ className = 'w-4 h-4' }) {
 
 const COPY = {
   es: {
-    eyebrow: 'MENTORÍAS 1 A 1',
+    eyebrow: 'Mentorías 1 a 1',
     titleStart: '¿Atorado con tu tesis, estadía o ',
     titleHighlight: 'proyecto de programación?',
     subtitle:
-      'Nos conectamos contigo a revisar tu código en vivo, armar bien tu arquitectura y dejar tu sistema corriendo para que defiendas tu proyecto con seguridad.',
-    whatWeWorkOn: 'Lo que avanzamos juntos en cada sesión:',
+      'Nos conectamos contigo para revisar tu código en vivo. Ordenamos tu proyecto y lo dejamos funcionando para que lo defiendas con seguridad.',
+    whatWeWorkOn: 'Qué avanzamos en cada sesión:',
     ctaLabel: 'Agendar sesión por WhatsApp',
     modalities: [
       {
         id: 'tesis',
-        tabLabel: 'Tesis y Estadías',
-        title: 'Tesis y Estadías',
+        tabLabel: 'Tesis y estadías',
+        title: 'Tesis y estadías',
         audience:
-          'Para estudiantes de TI o Sistemas que quieren entregar un proyecto funcional y pasar su defensa sin nervios.',
+          'Para estudiantes de TI o Sistemas que necesitan entregar un sistema funcionando y llegar tranquilos a su defensa.',
         checks: [
-          'Aterrizamos tu tema, base de datos MySQL y arquitectura MVC',
+          'Aterrizamos tu tema, tu base de datos MySQL y el orden del código (MVC)',
           'Te guiamos paso a paso en React, Laravel, Python, PHP o Node.js',
-          'Alineamos tu documento de tesis con lo que realmente hace tu sistema',
-          'Lo subimos a un servidor real y practicamos las preguntas del jurado',
+          'Alineamos tu documento de tesis con lo que hace tu sistema',
+          'Lo subimos a un servidor real y ensayamos las preguntas del jurado',
         ],
       },
       {
         id: 'universitarios',
-        tabLabel: 'Proyectos Universitarios',
-        title: 'Proyectos Universitarios',
+        tabLabel: 'Proyectos universitarios',
+        title: 'Proyectos universitarios',
         audience:
-          'Sesiones prácticas para resolver bugs que no te dejan avanzar o entregar tu proyecto final a tiempo.',
+          'Sesiones prácticas para destrabar errores que te frenan y entregar tu proyecto final a tiempo.',
         checks: [
-          'Destrabamos errores en vivo compartiendo pantalla',
-          'Te ayudamos con logins, roles, gráficas y reportes en PDF o Excel',
-          'Te explicamos cada parte para que sepas defender tu código frente al profe',
+          'Corregimos errores en vivo compartiendo pantalla',
+          'Armamos contigo logins, roles, gráficas y reportes en PDF o Excel',
+          'Te explicamos cada parte para que sepas responderle a tu profe',
         ],
       },
       {
         id: 'mvps',
-        tabLabel: 'MVPs e Inteligencia Artificial',
-        title: 'MVPs e Inteligencia Artificial',
+        tabLabel: 'Primer proyecto (MVP) e IA',
+        title: 'Primer proyecto (MVP) e IA',
         audience:
-          'Para devs o emprendedores que quieren lanzar su primera plataforma o automatizar tareas con IA.',
+          'Para programadores o emprendedores que quieren sacar su primera app o automatizar tareas con IA.',
         checks: [
-          'Bots de extracción web y automatización con Python y Playwright',
-          'Conexión de APIs de IA (OpenAI, Claude, Gemini) en tu propia web',
-          'Despliegue limpio en Cloudflare, AWS, Docker o VPS con tu dominio',
+          'Robots para extraer datos web y automatizar tareas con Python y Playwright',
+          'Conexión con modelos de IA (OpenAI, Claude o Gemini) desde tu propia web',
+          'Publicación ordenada en Cloudflare, AWS, Docker o VPS con tu dominio',
         ],
       },
     ],
   },
   en: {
-    eyebrow: '1-ON-1 MENTORING',
-    titleStart: 'Stuck on your thesis, internship, or ',
+    eyebrow: '1-on-1 mentoring',
+    titleStart: 'Stuck on your thesis, capstone, or ',
     titleHighlight: 'coding project?',
     subtitle:
-      'We hop on a call with you to review your code live, structure your architecture properly, and get your system running so you can defend your project with confidence.',
-    whatWeWorkOn: 'What we build together in each session:',
-    ctaLabel: 'Schedule session on WhatsApp',
+      'We jump on a live call to review your code together. We organize your project and get it running so you can defend it with confidence.',
+    whatWeWorkOn: 'What we work on in each session:',
+    ctaLabel: 'Book a session on WhatsApp',
     modalities: [
       {
         id: 'tesis',
-        tabLabel: 'Thesis & Capstones',
-        title: 'Thesis & Capstones',
+        tabLabel: 'Thesis and capstones',
+        title: 'Thesis and capstones',
         audience:
-          'For IT or CS students who want to ship a working project and pass their defense without stress.',
+          'For IT and CS students who want a working system and a calm, well-prepared defense.',
         checks: [
-          'We scope your topic, MySQL database, and MVC architecture',
+          'We scope your topic, MySQL database, and code structure (MVC)',
           'Step-by-step guidance in React, Laravel, Python, PHP, or Node.js',
           'We align your written thesis with what your system actually does',
           'We deploy to a live server and practice committee questions',
@@ -101,26 +101,26 @@ const COPY = {
       },
       {
         id: 'universitarios',
-        tabLabel: 'University Projects',
-        title: 'University Projects',
+        tabLabel: 'University projects',
+        title: 'University projects',
         audience:
-          'Hands-on sessions to squash bugs holding you back or turn in your final project on time.',
+          'Hands-on sessions to fix bugs holding you back and turn in your final project on time.',
         checks: [
-          'We fix bugs live over screen share',
+          'We debug live while sharing your screen',
           'We help with logins, roles, charts, and PDF or Excel reports',
-          'We explain every part so you can defend your code in front of your professor',
+          'We walk through every file so you can answer your professor',
         ],
       },
       {
         id: 'mvps',
-        tabLabel: 'MVPs & Artificial Intelligence',
-        title: 'MVPs & Artificial Intelligence',
+        tabLabel: 'First product (MVP) and AI',
+        title: 'First product (MVP) and AI',
         audience:
-          'For devs or founders looking to launch their first platform or automate tasks with AI.',
+          'For devs and founders launching their first working product or automating tasks with AI.',
         checks: [
           'Web scraping and automation bots with Python and Playwright',
-          'Connecting AI APIs (OpenAI, Claude, Gemini) into your own web app',
-          'Clean deployment on Cloudflare, AWS, Docker, or VPS with your domain',
+          'Connecting AI models (OpenAI, Claude, Gemini) to your own web app',
+          'Deploying to Cloudflare, AWS, Docker, or a VPS on your own domain',
         ],
       },
     ],
@@ -174,7 +174,7 @@ export function Mentorias() {
           <div
             role="tablist"
             aria-label={t.eyebrow}
-            className="mt-8 inline-flex flex-wrap justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
+            className="mt-8 flex max-w-full snap-x gap-1.5 overflow-x-auto rounded-xl sm:inline-flex sm:flex-wrap sm:justify-center sm:overflow-visible border border-white/10 bg-white/[0.03] backdrop-blur-xl p-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
           >
             {t.modalities.map((mod, idx) => {
               const isSelected = activeTab === idx
@@ -185,7 +185,7 @@ export function Mentorias() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveTab(idx)}
-                  className={`relative rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                  className={`relative inline-flex min-h-[44px] shrink-0 snap-start whitespace-nowrap items-center justify-center rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
                     isSelected
                       ? 'bg-indigo-600 text-white shadow-[0_0_20px_rgba(79,70,229,0.4)]'
                       : 'text-zinc-400 hover:text-white hover:bg-white/[0.05]'
@@ -200,7 +200,7 @@ export function Mentorias() {
 
         {/* Panel único horizontal de cristal con transición animada suave opacity + translateX */}
         <div className="mt-10">
-          <SpotlightCard className="rounded-2xl bg-white/[0.03] backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)] p-8 md:p-10">
+          <SpotlightCard className="rounded-2xl bg-white/[0.03] md:backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)] p-5 sm:p-8 md:p-10">
             <motion.div
               key={current.id}
               role="tabpanel"
@@ -270,7 +270,7 @@ export function Mentorias() {
               {/* Columna derecha (4 cols): Imagen real de mentoría con borde redondeado */}
               <div className="flex items-center justify-center md:col-span-12 lg:col-span-4">
                 <div className="relative w-full overflow-hidden rounded-xl border border-white/10 bg-[#11111a] shadow-2xl">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden">
+                  <div className="relative aspect-[16/9] w-full lg:aspect-[4/3] overflow-hidden">
                     <SmartImage
                       src={MENTORIAS_IMAGES[activeTab]}
                       alt={current.title}

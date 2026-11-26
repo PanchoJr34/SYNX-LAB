@@ -1,66 +1,71 @@
 import { useId, useRef, useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import {
   ArrowRight,
   CheckCircle2,
+  Loader2,
   Mail,
   MessageCircle,
   Phone,
+  AlertCircle,
 } from 'lucide-react'
 import { useAppSettings } from '../context/AppSettings'
 import { Link } from '../router'
 import { PRIMARY_WHATSAPP } from '../whatsapp'
 import FloatingShape from './reactbits/FloatingShape'
+import { NEED_OPTIONS } from '../content/contactServices'
 
 const COPY = {
   es: {
-    watermark: 'CONTACTO',
-    eyebrow: 'HABLEMOS DE TU PROYECTO',
+    eyebrow: 'Hablemos de tu proyecto',
     heading: 'Solicita una cotización',
     subheading:
-      'Platícanos qué quieres automatizar o desarrollar en tu empresa. Te respondemos el mismo día directo desde ingeniería.',
+      'Cuéntanos qué quieres automatizar o desarrollar en tu empresa. Te respondemos el mismo día directo desde ingeniería.',
+    contactTitle: 'Escríbenos por donde prefieras',
     leftBlocks: [
       {
         icon: Mail,
-        title: 'Envíanos email',
-        text: 'Estaremos encantados de ayudarte con los detalles de tu proyecto.',
+        title: 'Email',
         linkLabel: 'soyfrancisco.js31@gmail.com',
         href: 'mailto:soyfrancisco.js31@gmail.com',
       },
       {
         icon: Phone,
-        title: 'Llámanos',
-        text: 'Trato directo con nuestro equipo de ingeniería en Morelos.',
+        title: 'Teléfono',
         linkLabel: '777 996 4947',
         href: 'tel:+527779964947',
       },
       {
         icon: MessageCircle,
         title: 'WhatsApp',
-        text: 'Respuesta rápida para agendar diagnóstico o resolver dudas.',
-        linkLabel: 'Enviar mensaje por WhatsApp →',
+        linkLabel: 'Enviar mensaje por WhatsApp',
         href: PRIMARY_WHATSAPP.href,
         external: true,
       },
     ],
-    formHeader:
-      'LLENA LA SIGUIENTE FORMA DE CONTACTO Y EN BREVE TE CONTACTAREMOS',
-    nameLabel: 'Nombre Completo',
-    emailLabel: 'Email',
-    phoneLabel: 'Teléfono',
-    companyLabel: 'Nombre de Empresa',
-    needLabel: '¿Qué servicio te interesa cotizar?',
-    needOptions: [
-      'Sistema web a la medida (CRM, Planta, RRHH, Inventario)',
-      'Automatización de procesos / Agentes de IA',
-      'Sitio web corporativo o Tienda en línea (E-Commerce)',
-      'Catálogo 3D / Realidad Aumentada / Simulador',
-      'Infraestructura TI, Redes o Consultoría ISO 9001',
-      'Mantenimiento, soporte técnico y capacitación',
-    ],
-    messageLabel: 'Cuéntanos los detalles de tu proyecto',
-    submitBtn: 'ENVIAR MENSAJE',
-    sentBtn: 'MENSAJE LISTO EN WHATSAPP',
+    trust: 'Estamos en Jiutepec y Cuernavaca, Morelos, y trabajamos con todo México a distancia.',
+    formHeading: 'Cuéntanos de tu proyecto',
+    formSub: 'Te respondemos el mismo día por WhatsApp.',
+    nameLabel: 'Nombre completo',
+    namePh: 'Ej. Roberto Méndez',
+    emailLabel: 'Correo electrónico',
+    emailPh: 'correo@tuempresa.com',
+    phoneLabel: 'Teléfono o WhatsApp',
+    phonePh: '777 000 0000',
+    companyLabel: 'Empresa',
+    companyPh: 'Nombre de tu empresa',
+    optional: '(opcional)',
+    needLabel: '¿Qué servicio te interesa?',
+    needOptions: NEED_OPTIONS.es,
+    messageLabel: '¿Qué quieres lograr?',
+    messagePh:
+      'Cuéntanos qué proceso quieres digitalizar o qué sistema necesitas…',
+    errRequired: 'Este campo es obligatorio.',
+    errEmail: 'Escribe un correo válido, por ejemplo nombre@empresa.com.',
+    errPhone: 'Escribe un teléfono válido de al menos 10 dígitos.',
+    submitBtn: 'Enviar por WhatsApp',
+    sendingBtn: 'Preparando mensaje…',
+    sentBtn: 'Mensaje listo en WhatsApp',
     disclaimer:
       'Tus datos están protegidos bajo convenio de confidencialidad.',
     termsPrefix: 'Al enviar aceptas los',
@@ -69,53 +74,56 @@ const COPY = {
     privacyLink: 'Aviso de privacidad',
   },
   en: {
-    watermark: 'CONTACT',
-    eyebrow: 'LET’S TALK ABOUT YOUR PROJECT',
+    eyebrow: 'Let’s talk about your project',
     heading: 'Request a quote',
     subheading:
       'Tell us what you want to automate or build in your company. We reply the same day directly from our engineering team.',
+    contactTitle: 'Reach us however you prefer',
     leftBlocks: [
       {
         icon: Mail,
-        title: 'Send us an email',
-        text: 'We will be glad to help you with all the details of your project.',
+        title: 'Email',
         linkLabel: 'soyfrancisco.js31@gmail.com',
         href: 'mailto:soyfrancisco.js31@gmail.com',
       },
       {
         icon: Phone,
-        title: 'Call us',
-        text: 'Direct communication with our engineering team in Morelos.',
+        title: 'Phone',
         linkLabel: '777 996 4947',
         href: 'tel:+527779964947',
       },
       {
         icon: MessageCircle,
         title: 'WhatsApp',
-        text: 'Fast response to schedule a diagnosis call or answer questions.',
-        linkLabel: 'Send message on WhatsApp →',
+        linkLabel: 'Send a message on WhatsApp',
         href: PRIMARY_WHATSAPP.href,
         external: true,
       },
     ],
-    formHeader:
-      'FILL OUT THE CONTACT FORM BELOW AND WE WILL GET IN TOUCH SHORTLY',
-    nameLabel: 'Full Name',
+    trust:
+      'Based in Jiutepec and Cuernavaca, Morelos, working with all of Mexico remotely.',
+    formHeading: 'Tell us about your project',
+    formSub: 'We reply the same day on WhatsApp.',
+    nameLabel: 'Full name',
+    namePh: 'e.g. Roberto Méndez',
     emailLabel: 'Email',
-    phoneLabel: 'Phone',
-    companyLabel: 'Company Name',
-    needLabel: 'Which service would you like to quote?',
-    needOptions: [
-      'Custom web system (CRM, Plant Floor, HR, Inventory)',
-      'Process automation / AI Agents',
-      'Corporate website or Online Store (E-Commerce)',
-      '3D Catalog / Augmented Reality / Simulator',
-      'IT Infrastructure, Networks or ISO 9001 Consulting',
-      'Maintenance, tech support & training',
-    ],
-    messageLabel: 'Tell us the details of your project',
-    submitBtn: 'SEND MESSAGE',
-    sentBtn: 'MESSAGE OPENED IN WHATSAPP',
+    emailPh: 'you@company.com',
+    phoneLabel: 'Phone or WhatsApp',
+    phonePh: '777 000 0000',
+    companyLabel: 'Company',
+    companyPh: 'Your company name',
+    optional: '(optional)',
+    needLabel: 'Which service are you interested in?',
+    needOptions: NEED_OPTIONS.en,
+    messageLabel: 'What do you want to achieve?',
+    messagePh:
+      'Tell us which process you want to digitize or what system you need…',
+    errRequired: 'This field is required.',
+    errEmail: 'Enter a valid email, for example name@company.com.',
+    errPhone: 'Enter a valid phone number with at least 10 digits.',
+    submitBtn: 'Send via WhatsApp',
+    sendingBtn: 'Preparing message…',
+    sentBtn: 'Message ready in WhatsApp',
     disclaimer:
       'Your information is protected under our confidentiality policy.',
     termsPrefix: 'By submitting you agree to our',
@@ -125,10 +133,44 @@ const COPY = {
   },
 }
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+
+const inputBase =
+  'block w-full min-h-12 rounded-xl border bg-white/[0.04] px-4 text-base text-white placeholder:text-zinc-500 outline-none transition-[border-color,box-shadow,background-color] duration-200 motion-reduce:transition-none hover:bg-white/[0.06] focus:bg-white/[0.06] focus:ring-4'
+
+function Field({ id, label, optionalLabel, error, children }) {
+  return (
+    <div>
+      <label
+        htmlFor={id}
+        className="mb-2 block text-sm font-medium text-zinc-200"
+      >
+        {label}
+        {optionalLabel && (
+          <span className="ml-1.5 font-normal text-zinc-500">
+            {optionalLabel}
+          </span>
+        )}
+      </label>
+      {children}
+      {error && (
+        <p
+          id={`${id}-error`}
+          className="mt-1.5 flex items-start gap-1.5 text-sm text-rose-300"
+        >
+          <AlertCircle size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
+          <span>{error}</span>
+        </p>
+      )}
+    </div>
+  )
+}
+
 export function CallToAction({ defaultNeedIndex = 0 }) {
   const { language } = useAppSettings()
   const t = COPY[language] ?? COPY.es
   const formId = useId()
+  const reduceMotion = useReducedMotion()
 
   const [form, setForm] = useState({
     name: '',
@@ -139,8 +181,10 @@ export function CallToAction({ defaultNeedIndex = 0 }) {
     message: '',
     honeypot: '',
   })
-  const [sent, setSent] = useState(false)
-  const sentTimerRef = useRef(null)
+  const [touched, setTouched] = useState({})
+  const [status, setStatus] = useState('idle') // idle | sending | sent
+  const timersRef = useRef([])
+  const formRef = useRef(null)
 
   useEffect(() => {
     const onSelectService = (e) => {
@@ -149,20 +193,59 @@ export function CallToAction({ defaultNeedIndex = 0 }) {
       }
     }
     window.addEventListener('synx:select-service', onSelectService)
+    const timers = timersRef
     return () => {
       window.removeEventListener('synx:select-service', onSelectService)
-      if (sentTimerRef.current) clearTimeout(sentTimerRef.current)
+      timers.current.forEach(clearTimeout)
     }
   }, [])
 
+  // Si cambia el idioma, mantiene la opción elegida por índice
+  const needIndex = Math.max(
+    0,
+    NEED_OPTIONS.es
+      .concat(NEED_OPTIONS.en)
+      .indexOf(form.need) % t.needOptions.length
+  )
+  const currentNeed = t.needOptions.includes(form.need)
+    ? form.need
+    : t.needOptions[needIndex] ?? t.needOptions[0]
+
   const handleChange = (field) => (e) =>
     setForm((f) => ({ ...f, [field]: e.target.value }))
+  const handleBlur = (field) => () =>
+    setTouched((s) => ({ ...s, [field]: true }))
 
   const sanitize = (value) => (value || '').replace(/[<>]/g, '').trim()
+
+  const validate = (values) => {
+    const errors = {}
+    if (!values.name.trim()) errors.name = t.errRequired
+    if (!values.email.trim()) errors.email = t.errRequired
+    else if (!EMAIL_RE.test(values.email.trim())) errors.email = t.errEmail
+    if (!values.phone.trim()) errors.phone = t.errRequired
+    else if (values.phone.replace(/\D/g, '').length < 10)
+      errors.phone = t.errPhone
+    if (!values.message.trim()) errors.message = t.errRequired
+    return errors
+  }
+
+  const errors = validate(form)
+  const shown = (field) => (touched[field] ? errors[field] : undefined)
 
   const handleSubmit = (e) => {
     e.preventDefault()
     if (form.honeypot) return
+    if (status !== 'idle') return
+
+    const errs = validate(form)
+    const keys = Object.keys(errs)
+    if (keys.length) {
+      setTouched({ name: true, email: true, phone: true, message: true })
+      const first = formRef.current?.querySelector(`[name="${keys[0]}"]`)
+      first?.focus()
+      return
+    }
 
     const lines = [
       `Hola SYNX LAB, solicito cotización y diagnóstico:`,
@@ -170,7 +253,7 @@ export function CallToAction({ defaultNeedIndex = 0 }) {
       `• Empresa: ${sanitize(form.companyName) || 'Por definir'}`,
       `• Correo: ${sanitize(form.email)}`,
       `• Teléfono / WhatsApp: ${sanitize(form.phone)}`,
-      `• Servicio de interés: ${sanitize(form.need)}`,
+      `• Servicio de interés: ${sanitize(currentNeed)}`,
       '',
       `Detalles del proyecto:`,
       sanitize(form.message),
@@ -181,10 +264,39 @@ export function CallToAction({ defaultNeedIndex = 0 }) {
       '_blank',
       'noopener,noreferrer'
     )
-    setSent(true)
-    if (sentTimerRef.current) clearTimeout(sentTimerRef.current)
-    sentTimerRef.current = setTimeout(() => setSent(false), 4000)
+    setStatus('sending')
+    timersRef.current.forEach(clearTimeout)
+    timersRef.current = [
+      setTimeout(() => setStatus('sent'), 600),
+      setTimeout(() => setStatus('idle'), 4600),
+    ]
   }
+
+  const fieldProps = (field, id) => ({
+    id,
+    name: field,
+    value: form[field],
+    onChange: handleChange(field),
+    onBlur: handleBlur(field),
+    'aria-invalid': shown(field) ? 'true' : undefined,
+    'aria-describedby': shown(field) ? `${id}-error` : undefined,
+    className: `${inputBase} ${
+      shown(field)
+        ? 'border-rose-400/60 focus:border-rose-400 focus:ring-rose-400/15'
+        : 'border-white/10 focus:border-indigo-400 focus:ring-indigo-500/20'
+    }`,
+  })
+
+  const enter = reduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 14 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, amount: 0.2 },
+      }
+
+  const btnLabel =
+    status === 'sent' ? t.sentBtn : status === 'sending' ? t.sendingBtn : t.submitBtn
 
   return (
     <section
@@ -208,87 +320,80 @@ export function CallToAction({ defaultNeedIndex = 0 }) {
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Encabezado Centrado con Marca de Agua CONTACTO */}
-        <div className="mx-auto max-w-3xl text-center">
-          <div className="overflow-hidden">
-            <p
-              aria-hidden="true"
-              className="text-[clamp(2.5rem,6vw,4.75rem)] font-black uppercase tracking-tight text-white/[0.03] select-none pointer-events-none leading-none"
-            >
-              {t.watermark}
-            </p>
-          </div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-400">
-            {t.eyebrow}
-          </p>
-          <h2
-            id="contact-heading"
-            className="mt-2 font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]"
-          >
-            {t.heading}
-          </h2>
-          <p className="mt-4 text-base sm:text-lg leading-relaxed text-zinc-400">
-            {t.subheading}
-          </p>
-        </div>
-
-        {/* Layout dividido 4 cols izquierda + 8 cols tarjeta luminosa derecha (Estilo sourcecode.mx 01:16 / 01:38) */}
-        <div className="mt-14 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Columna Izquierda (4 cols): 3 bloques limpios con icono lineal índigo */}
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* Info */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            {...enter}
             transition={{ duration: 0.35, ease: 'easeOut' }}
-            className="space-y-6 lg:col-span-4"
+            className="lg:col-span-5 lg:sticky lg:top-28"
           >
-            {t.leftBlocks.map((block) => {
-              const Icon = block.icon
-              return (
-                <div
-                  key={block.title}
-                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl transition-colors hover:border-indigo-500/40"
-                >
-                  <div className="flex items-start gap-4">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-indigo-500/30 bg-indigo-500/15 text-indigo-400">
-                      <Icon size={22} aria-hidden="true" />
-                    </span>
-                    <div>
-                      <h3 className="font-display text-lg font-bold text-white">
-                        {block.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">
-                        {block.text}
-                      </p>
-                      <a
-                        href={block.href}
-                        target={block.external ? '_blank' : undefined}
-                        rel={block.external ? 'noopener noreferrer' : undefined}
-                        className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors break-all"
-                      >
-                        <span>{block.linkLabel}</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
+            <p className="text-sm font-semibold text-indigo-400">{t.eyebrow}</p>
+            <h2
+              id="contact-heading"
+              className="mt-3 font-display text-3xl font-bold leading-[1.12] tracking-tight text-white text-balance sm:text-5xl"
+            >
+              {t.heading}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-zinc-400 text-pretty sm:text-lg">
+              {t.subheading}
+            </p>
+
+            <h3 className="sr-only">{t.contactTitle}</h3>
+            <ul className="mt-8 divide-y divide-white/10 border-y border-white/10">
+              {t.leftBlocks.map((block) => {
+                const Icon = block.icon
+                return (
+                  <li key={block.title}>
+                    <a
+                      href={block.href}
+                      target={block.external ? '_blank' : undefined}
+                      rel={block.external ? 'noopener noreferrer' : undefined}
+                      className="group flex min-h-[64px] items-center gap-4 py-3 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-lg"
+                    >
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-indigo-500/25 bg-indigo-500/10 text-indigo-300 transition-colors group-hover:bg-indigo-500/20">
+                        <Icon size={20} aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-sm text-zinc-500">
+                          {block.title}
+                        </span>
+                        <span className="block break-words text-base font-medium text-white transition-colors group-hover:text-indigo-300">
+                          {block.linkLabel}
+                        </span>
+                      </span>
+                      <ArrowRight
+                        size={16}
+                        aria-hidden="true"
+                        className="ml-auto shrink-0 text-zinc-600 transition-[transform,color] group-hover:translate-x-0.5 group-hover:text-indigo-300 motion-reduce:transition-none"
+                      />
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+            <p className="mt-5 text-sm leading-relaxed text-zinc-500">
+              {t.trust}
+            </p>
           </motion.div>
 
-          {/* Columna Derecha (8 cols): Tarjeta luminosa de alto contraste (#eaecff) */}
+          {/* Formulario */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            {...enter}
             transition={{ duration: 0.35, delay: 0.06, ease: 'easeOut' }}
-            className="lg:col-span-8"
+            className="lg:col-span-7"
           >
-            <div className="rounded-2xl bg-[#eaecff] p-6 sm:p-8 md:p-10 text-zinc-900 shadow-[0_25px_70px_rgba(0,0,0,0.6)] border border-indigo-200/80">
-              <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.08em] text-[#3b399c]">
-                {t.formHeader}
-              </p>
+            <div className="rounded-2xl border border-white/10 bg-[#0d0d18] p-5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.7)] sm:p-8">
+              <h3 className="font-display text-2xl font-bold tracking-tight text-white">
+                {t.formHeading}
+              </h3>
+              <p className="mt-1.5 text-base text-zinc-400">{t.formSub}</p>
 
-              <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+              <form
+                ref={formRef}
+                onSubmit={handleSubmit}
+                noValidate
+                className="mt-7 space-y-5"
+              >
                 <input
                   type="text"
                   name="website_url"
@@ -300,177 +405,162 @@ export function CallToAction({ defaultNeedIndex = 0 }) {
                   className="absolute left-[-9999px] h-0 w-0 opacity-0 pointer-events-none"
                 />
 
-                {/* Grid 2x2 de inputs blancos limpios */}
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor={`${formId}-name`}
-                      className="mb-1.5 block text-xs font-semibold text-zinc-700"
-                    >
-                      {t.nameLabel} *
-                    </label>
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <Field
+                    id={`${formId}-name`}
+                    label={t.nameLabel}
+                    error={shown('name')}
+                  >
                     <input
-                      id={`${formId}-name`}
+                      {...fieldProps('name', `${formId}-name`)}
                       required
+                      aria-required="true"
                       type="text"
-                      name="name"
                       autoComplete="name"
-                      placeholder="Ej. Roberto Méndez"
-                      value={form.name}
-                      onChange={handleChange('name')}
-                      className="w-full rounded-lg border border-indigo-200 bg-white px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition-all focus:border-[#5856d6] focus:ring-2 focus:ring-[#5856d6]/20"
+                      placeholder={t.namePh}
                     />
-                  </div>
+                  </Field>
 
-                  <div>
-                    <label
-                      htmlFor={`${formId}-email`}
-                      className="mb-1.5 block text-xs font-semibold text-zinc-700"
-                    >
-                      {t.emailLabel} *
-                    </label>
+                  <Field
+                    id={`${formId}-email`}
+                    label={t.emailLabel}
+                    error={shown('email')}
+                  >
                     <input
-                      id={`${formId}-email`}
+                      {...fieldProps('email', `${formId}-email`)}
                       required
+                      aria-required="true"
                       type="email"
-                      name="email"
+                      inputMode="email"
                       autoComplete="email"
-                      placeholder="correo@tuempresa.com"
-                      value={form.email}
-                      onChange={handleChange('email')}
-                      className="w-full rounded-lg border border-indigo-200 bg-white px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition-all focus:border-[#5856d6] focus:ring-2 focus:ring-[#5856d6]/20"
+                      placeholder={t.emailPh}
                     />
-                  </div>
+                  </Field>
 
-                  <div>
-                    <label
-                      htmlFor={`${formId}-phone`}
-                      className="mb-1.5 block text-xs font-semibold text-zinc-700"
-                    >
-                      {t.phoneLabel} *
-                    </label>
+                  <Field
+                    id={`${formId}-phone`}
+                    label={t.phoneLabel}
+                    error={shown('phone')}
+                  >
                     <input
-                      id={`${formId}-phone`}
+                      {...fieldProps('phone', `${formId}-phone`)}
                       required
+                      aria-required="true"
                       type="tel"
-                      name="phone"
+                      inputMode="tel"
                       autoComplete="tel"
-                      placeholder="777 000 0000"
-                      value={form.phone}
-                      onChange={handleChange('phone')}
-                      className="w-full rounded-lg border border-indigo-200 bg-white px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition-all focus:border-[#5856d6] focus:ring-2 focus:ring-[#5856d6]/20"
+                      placeholder={t.phonePh}
                     />
-                  </div>
+                  </Field>
 
-                  <div>
-                    <label
-                      htmlFor={`${formId}-company`}
-                      className="mb-1.5 block text-xs font-semibold text-zinc-700"
-                    >
-                      {t.companyLabel}
-                    </label>
+                  <Field
+                    id={`${formId}-company`}
+                    label={t.companyLabel}
+                    optionalLabel={t.optional}
+                  >
                     <input
-                      id={`${formId}-company`}
+                      {...fieldProps('companyName', `${formId}-company`)}
                       type="text"
-                      name="companyName"
                       autoComplete="organization"
-                      placeholder="Nombre de tu empresa"
-                      value={form.companyName}
-                      onChange={handleChange('companyName')}
-                      className="w-full rounded-lg border border-indigo-200 bg-white px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition-all focus:border-[#5856d6] focus:ring-2 focus:ring-[#5856d6]/20"
+                      placeholder={t.companyPh}
                     />
-                  </div>
+                  </Field>
                 </div>
 
-                {/* Selector de servicio */}
-                <div>
-                  <label
-                    htmlFor={`${formId}-need`}
-                    className="mb-1.5 block text-xs font-semibold text-zinc-700"
-                  >
+                {/* Servicio de interés: chips (radio group nativo, navegable con flechas) */}
+                <fieldset>
+                  <legend className="mb-2 text-sm font-medium text-zinc-200">
                     {t.needLabel}
-                  </label>
-                  <select
-                    id={`${formId}-need`}
-                    name="need"
-                    value={form.need}
-                    onChange={handleChange('need')}
-                    className="w-full rounded-lg border border-indigo-200 bg-white px-4 py-3 text-sm text-zinc-900 outline-none transition-all focus:border-[#5856d6] focus:ring-2 focus:ring-[#5856d6]/20"
+                  </legend>
+                  <div
+                    role="radiogroup"
+                    aria-label={t.needLabel}
+                    className="flex flex-wrap gap-2"
                   >
                     {t.needOptions.map((opt) => (
-                      <option key={opt} value={opt} className="bg-white text-zinc-900">
-                        {opt}
-                      </option>
+                      <label key={opt} className="relative cursor-pointer">
+                        <input
+                          type="radio"
+                          name={`${formId}-need`}
+                          value={opt}
+                          checked={currentNeed === opt}
+                          onChange={() => setForm((f) => ({ ...f, need: opt }))}
+                          className="peer sr-only"
+                        />
+                        <span className="flex min-h-11 items-center rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm leading-snug text-zinc-300 transition-[background-color,border-color,color] duration-200 motion-reduce:transition-none hover:border-white/20 hover:bg-white/[0.08] peer-checked:border-indigo-400/70 peer-checked:bg-indigo-500/20 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-400 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[#0d0d18]">
+                          {opt}
+                        </span>
+                      </label>
                     ))}
-                  </select>
-                </div>
+                  </div>
+                </fieldset>
 
-                {/* Área de mensaje */}
-                <div>
-                  <label
-                    htmlFor={`${formId}-message`}
-                    className="mb-1.5 block text-xs font-semibold text-zinc-700"
-                  >
-                    {t.messageLabel} *
-                  </label>
+                <Field
+                  id={`${formId}-message`}
+                  label={t.messageLabel}
+                  error={shown('message')}
+                >
                   <textarea
-                    id={`${formId}-message`}
-                    name="message"
+                    {...fieldProps('message', `${formId}-message`)}
                     required
-                    rows={3}
-                    placeholder="Describe brevemente qué proceso quieres digitalizar, tienda o sistema que necesitas..."
-                    value={form.message}
-                    onChange={handleChange('message')}
-                    className="w-full resize-none rounded-lg border border-indigo-200 bg-white p-4 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition-all focus:border-[#5856d6] focus:ring-2 focus:ring-[#5856d6]/20"
+                    aria-required="true"
+                    rows={4}
+                    placeholder={t.messagePh}
+                    className={`${fieldProps('message', `${formId}-message`).className} resize-y py-3`}
                   />
-                </div>
+                </Field>
 
-                {/* Botón ancho azul-índigo vibrante */}
                 <button
                   type="submit"
-                  className="w-full rounded-lg bg-[#5856d6] hover:bg-[#4745c4] py-3.5 px-6 text-sm font-semibold uppercase tracking-wider text-white shadow-lg shadow-[#5856d6]/30 transition-all cursor-pointer flex items-center justify-center gap-2"
+                  disabled={status === 'sending'}
+                  className={`flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-base font-semibold text-white outline-none transition-[background-color,transform,box-shadow] duration-200 motion-reduce:transition-none focus-visible:ring-4 focus-visible:ring-indigo-400/40 active:scale-[0.98] motion-reduce:active:scale-100 ${
+                    status === 'sent'
+                      ? 'bg-emerald-600 shadow-lg shadow-emerald-600/20'
+                      : 'bg-[#5856d6] shadow-lg shadow-[#5856d6]/25 hover:bg-[#6866e0]'
+                  } disabled:cursor-wait`}
                 >
                   <AnimatePresence mode="wait" initial={false}>
-                    {sent ? (
-                      <motion.span
-                        key="sent"
-                        initial={{ opacity: 0, y: 4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -4 }}
-                        className="inline-flex items-center gap-2"
-                      >
-                        <CheckCircle2 size={17} />
-                        <span>{t.sentBtn}</span>
-                      </motion.span>
-                    ) : (
-                      <motion.span
-                        key="idle"
-                        initial={{ opacity: 0, y: 4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -4 }}
-                        className="inline-flex items-center gap-2"
-                      >
-                        <span>{t.submitBtn}</span>
-                        <ArrowRight size={16} />
-                      </motion.span>
-                    )}
+                    <motion.span
+                      key={status}
+                      initial={reduceMotion ? false : { opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                      transition={{ duration: 0.15 }}
+                      className="inline-flex items-center gap-2"
+                    >
+                      {status === 'sent' ? (
+                        <CheckCircle2 size={18} aria-hidden="true" />
+                      ) : status === 'sending' ? (
+                        <Loader2
+                          size={18}
+                          aria-hidden="true"
+                          className="animate-spin motion-reduce:animate-none"
+                        />
+                      ) : (
+                        <MessageCircle size={18} aria-hidden="true" />
+                      )}
+                      <span>{btnLabel}</span>
+                    </motion.span>
                   </AnimatePresence>
                 </button>
+                <p className="sr-only" role="status" aria-live="polite">
+                  {status === 'sent' ? t.sentBtn : ''}
+                </p>
 
-                <div className="pt-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-[11px] text-zinc-600">
+                <div className="flex flex-col gap-1 pt-1 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
                   <span>{t.disclaimer}</span>
                   <span>
                     {t.termsPrefix}{' '}
                     <Link
                       to="/terminos"
-                      className="font-semibold text-[#5856d6] underline underline-offset-2"
+                      className="font-medium text-indigo-300 underline underline-offset-2 hover:text-indigo-200"
                     >
                       {t.termsLink}
                     </Link>{' '}
                     {t.and}{' '}
                     <Link
                       to="/privacidad"
-                      className="font-semibold text-[#5856d6] underline underline-offset-2"
+                      className="font-medium text-indigo-300 underline underline-offset-2 hover:text-indigo-200"
                     >
                       {t.privacyLink}
                     </Link>
